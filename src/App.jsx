@@ -1,0 +1,35 @@
+import React from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { AppProvider, useApp } from './context/AppContext';
+import { PageTransition } from './components/common/MotionPrimitives';
+import ToastContainer from './components/common/ToastContainer';
+import LandingPage from './pages/landing/LandingPage';
+import StudentDashboard from './pages/student/StudentDashboard';
+import InstructorDashboard from './pages/instructor/InstructorDashboard';
+import AdminDashboard from './pages/admin/AdminDashboard';
+
+function AppRouter() {
+  const { activeRole } = useApp();
+
+  return (
+    <>
+      <AnimatePresence mode="wait">
+        <PageTransition key={activeRole}>
+          {activeRole === 'landing' && <LandingPage />}
+          {activeRole === 'student' && <StudentDashboard />}
+          {activeRole === 'instructor' && <InstructorDashboard />}
+          {activeRole === 'admin' && <AdminDashboard />}
+        </PageTransition>
+      </AnimatePresence>
+      <ToastContainer />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <AppRouter />
+    </AppProvider>
+  );
+}
