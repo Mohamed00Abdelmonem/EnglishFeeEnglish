@@ -160,24 +160,24 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-brand-surface dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      {/* Crisp Solid Editorial Navbar */}
-      <header className="sticky top-0 z-40 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white">
+      {/* Warm Ivory Translucent Navbar */}
+      <header className="sticky top-0 z-40 bg-efe-nav backdrop-blur-md border-b border-[#EAE2D3] dark:border-slate-800 text-[#111827] dark:text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-7 min-w-0">
             <a href="#" className="shrink-0 flex items-center">
               <EfeLogo size="xs" variant="badge" />
             </a>
-            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-              <a href="#features" className="hover:text-slate-950 dark:hover:text-white transition">
+            <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+              <a href="#features" className="hover:text-[#111827] dark:hover:text-white transition">
                 {tr.landing.nav.features}
               </a>
-              <a href="#levels" className="hover:text-slate-950 dark:hover:text-white transition">
+              <a href="#levels" className="hover:text-[#111827] dark:hover:text-white transition">
                 {tr.landing.nav.levels}
               </a>
-              <a href="#methodology" className="hover:text-slate-950 dark:hover:text-white transition">
+              <a href="#methodology" className="hover:text-[#111827] dark:hover:text-white transition">
                 {tr.landing.nav.methodology}
               </a>
-              <a href="#reviews" className="hover:text-slate-950 dark:hover:text-white transition">
+              <a href="#reviews" className="hover:text-[#111827] dark:hover:text-white transition">
                 {tr.landing.nav.reviews}
               </a>
             </nav>
@@ -198,7 +198,7 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={() => setActiveRole('login')}
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 rounded-lg bg-[#1D35B3] hover:bg-[#16288A] text-white px-4 text-xs font-bold transition"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 rounded-xl bg-[#111827] hover:bg-slate-800 text-white dark:bg-[#FBBF24] dark:hover:bg-amber-300 dark:text-[#111827] px-4 text-xs font-bold transition"
             >
               {tr.auth.signInBtn}
               <ArrowRight className="w-3.5 h-3.5" />
@@ -208,7 +208,7 @@ export default function LandingPage() {
               type="button"
               onClick={() => setMobileNavOpen((o) => !o)}
               aria-label="Toggle navigation links"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 transition"
             >
               {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -222,19 +222,19 @@ export default function LandingPage() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden overflow-hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+              className="lg:hidden overflow-hidden border-t border-[#EAE2D3] dark:border-slate-800 bg-[#FFFDF9] dark:bg-slate-950"
             >
               <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                <a href="#features" onClick={() => setMobileNavOpen(false)} className="hover:text-slate-950 dark:hover:text-white">
+                <a href="#features" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
                   {tr.landing.nav.features}
                 </a>
-                <a href="#levels" onClick={() => setMobileNavOpen(false)} className="hover:text-slate-950 dark:hover:text-white">
+                <a href="#levels" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
                   {tr.landing.nav.levels}
                 </a>
-                <a href="#methodology" onClick={() => setMobileNavOpen(false)} className="hover:text-slate-950 dark:hover:text-white">
+                <a href="#methodology" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
                   {tr.landing.nav.methodology}
                 </a>
-                <a href="#reviews" onClick={() => setMobileNavOpen(false)} className="hover:text-slate-950 dark:hover:text-white">
+                <a href="#reviews" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
                   {tr.landing.nav.reviews}
                 </a>
                 <button
@@ -243,7 +243,7 @@ export default function LandingPage() {
                     setMobileNavOpen(false);
                     setActiveRole('login');
                   }}
-                  className="rounded-lg bg-[#1D35B3] text-white px-3 py-1.5 font-bold"
+                  className="rounded-xl bg-[#111827] dark:bg-[#FBBF24] text-white dark:text-[#111827] px-3.5 py-1.5 font-bold"
                 >
                   {tr.auth.signInBtn}
                 </button>
@@ -253,160 +253,199 @@ export default function LandingPage() {
         </AnimatePresence>
       </header>
 
-      {/* Editorial Hero Section */}
-      <section className="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-12 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+      {/* Luminous Warm Ivory + Matte Charcoal Hero Section */}
+      <section className="bg-efe-stage border-b border-[#EAE2D3] dark:border-slate-800 py-10 sm:py-16 lg:py-20 overflow-x-clip">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6"
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="min-w-0 lg:col-span-6 space-y-5 sm:space-y-6"
           >
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1D35B3] dark:text-[#FBBF24]">
-              <span className="w-5 h-0.5 bg-[#1D35B3] dark:bg-[#FBBF24]" />
+            <div className="inline-flex items-center rounded-full bg-amber-100/90 border border-amber-300/60 text-amber-900 dark:bg-amber-400/15 dark:border-amber-400/30 dark:text-[#FBBF24] px-3.5 py-1.5 text-[11px] sm:text-xs font-bold">
               <span>{tr.landing.hero.eyebrow}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-tight tracking-tight text-slate-950 dark:text-white">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.15] tracking-tight text-[#111827] dark:text-white">
               {tr.landing.hero.title1}
-              <span className="block text-[#1D35B3] dark:text-[#FBBF24] mt-1.5">
+              <span className="inline-block text-[#B45309] dark:text-[#FBBF24] mt-1.5 relative pb-2">
                 {tr.landing.hero.title2}
+                <svg
+                  viewBox="0 0 260 12"
+                  fill="none"
+                  aria-hidden="true"
+                  className="w-44 sm:w-64 h-3 mt-1 text-[#F59E0B]"
+                >
+                  <path
+                    d="M3 8.5C68 2.5 182 2 257 7.5"
+                    stroke="currentColor"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
             </h1>
 
-            <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
               {tr.landing.hero.subtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-1">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setPlacementOpen(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#1D35B3] hover:bg-[#16288A] text-white px-6 sm:px-7 py-3.5 text-sm sm:text-base font-bold transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#111827] px-6 sm:px-7 py-3.5 text-sm sm:text-base font-extrabold transition"
               >
                 {tr.landing.hero.primaryCta}
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setActiveRole('login')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-6 sm:px-7 py-3.5 text-sm sm:text-base font-bold transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#111827] hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/20 dark:border dark:border-white/20 px-6 sm:px-7 py-3.5 text-sm sm:text-base font-bold transition"
               >
-                <Play className="w-4 h-4 text-[#1D35B3] dark:text-[#FBBF24]" />
+                <Play className="w-4 h-4 text-[#FBBF24] fill-[#FBBF24]" />
                 {tr.auth.signInBtn}
-              </button>
+              </motion.button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-brand-emerald" />
+                <CheckCircle2 className="w-4 h-4 text-brand-emerald shrink-0" />
                 {tr.landing.hero.trust1}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-brand-emerald" />
+                <CheckCircle2 className="w-4 h-4 text-brand-emerald shrink-0" />
                 {tr.landing.hero.trust2}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-brand-emerald" />
+                <CheckCircle2 className="w-4 h-4 text-brand-emerald shrink-0" />
                 {tr.landing.hero.trust3}
               </span>
             </div>
+
+            {/* Social Proof Pill */}
+            <div className="inline-flex items-center gap-3 pt-1">
+              <div className="flex -space-x-2 rtl:space-x-reverse">
+                {['OH', 'MT', 'YA', 'HM'].map((initials, i) => (
+                  <span
+                    key={initials}
+                    className={`w-7 h-7 rounded-full border-2 border-[#FFFDF8] dark:border-[#111318] text-[10px] font-extrabold flex items-center justify-center ${
+                      i === 0
+                        ? 'bg-[#FBBF24] text-[#111827]'
+                        : i === 1
+                        ? 'bg-emerald-500 text-white'
+                        : i === 2
+                        ? 'bg-[#1D35B3] text-white'
+                        : 'bg-slate-800 text-white'
+                    }`}
+                  >
+                    {initials}
+                  </span>
+                ))}
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold tabular-nums">
+                <span className="text-[#B45309] dark:text-[#FBBF24] font-extrabold">+2,400</span> active learners ·{' '}
+                <span className="text-[#111827] dark:text-white font-bold">4.9/5</span>
+              </p>
+            </div>
           </motion.div>
 
-          {/* Engineered Student Workspace Preview Panel */}
+          {/* Layered Editorial Photo + Interactive Live Product Collage */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, delay: 0.06, ease: 'easeOut' }}
-            className="min-w-0 lg:col-span-5"
+            transition={{ duration: 0.4, delay: 0.08, ease: 'easeOut' }}
+            className="min-w-0 lg:col-span-6"
           >
-            <div className="rounded-xl bg-[#FAFAFA] dark:bg-slate-900 text-slate-900 dark:text-white shadow-card border border-slate-200 dark:border-slate-800 overflow-hidden">
-              <div className="px-4 sm:px-5 py-3 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                <span>Session 14 · B1 Evening</span>
-                <span className="tabular-nums font-bold text-slate-700 dark:text-slate-200">
-                  6d streak · 1,420 XP
-                </span>
-              </div>
+            <div className="rounded-2xl overflow-hidden border border-[#EAE2D3] dark:border-slate-800 shadow-elevated bg-white dark:bg-slate-900">
+              {/* Top Photographic Stage with Live Readiness Overlay */}
+              <div className="relative">
+                <img
+                  src="/images/landing/hero-efe.png"
+                  alt="Students practicing live English conversation"
+                  className="w-full aspect-[16/10] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#14171F]/80 via-transparent to-transparent" />
 
-              <div className="p-4 sm:p-5 space-y-4">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-lg bg-[#1D35B3] text-white font-bold text-sm flex items-center justify-center shrink-0">
-                    OH
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold truncate">{tr.landing.hero.previewTitle}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      {tr.landing.hero.previewSub}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-lg bg-white dark:bg-slate-800/70 p-3.5 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-brand-primary dark:text-brand-gold">
-                      {tr.landing.hero.readiness}
+                {/* Interactive Floating Readiness Pill */}
+                <button
+                  type="button"
+                  onClick={() => setPreviewStepDone((v) => !v)}
+                  className="absolute top-3 start-3 end-3 sm:end-auto sm:w-72 text-start rounded-xl bg-white/95 dark:bg-[#111318]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/15 p-3 space-y-2 shadow-soft hover:border-[#F59E0B]/60 transition"
+                >
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                    <span className="text-[#B45309] dark:text-[#FBBF24] truncate">
+                      Session #14 · {tr.landing.hero.readiness}
                     </span>
-                    <span className="tabular-nums">{previewStepDone ? '75%' : '50%'}</span>
+                    <span className="text-[#111827] dark:text-white tabular-nums shrink-0">
+                      {previewStepDone ? '75%' : '50%'}
+                    </span>
                   </div>
                   <AnimatedProgressBar
                     percent={previewStepDone ? 75 : 50}
-                    barClass="bg-[#1D35B3] dark:bg-[#FBBF24]"
+                    heightClass="h-1.5"
+                    trackClass="bg-slate-200 dark:bg-white/15"
+                    barClass="bg-gradient-to-r from-[#F59E0B] to-emerald-500"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setPreviewStepDone((v) => !v)}
-                    className="w-full flex items-center justify-between text-left pt-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-primary"
-                  >
-                    <span dir="ltr">Step: Polite Restaurant Phrases</span>
-                    <span className="text-brand-primary dark:text-brand-gold underline">
+                  <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300">
+                    <span dir="ltr" className="truncate">Polite Restaurant Phrases</span>
+                    <span className="text-[#111827] dark:text-[#FBBF24] font-bold shrink-0">
                       {previewStepDone
                         ? lang === 'sa'
                           ? 'جاهز ✓'
                           : lang === 'eg'
                           ? 'تم ✓'
-                          : 'Checked'
+                          : 'Checked ✓'
                         : lang === 'sa'
                         ? 'حدّد تم'
                         : lang === 'eg'
                         ? 'علّم تم'
                         : 'Mark done'}
                     </span>
+                  </div>
+                </button>
+              </div>
+
+              {/* Anchored Matte Charcoal Audio Phrase Bar */}
+              <div className="bg-[#14171F] text-white p-4 sm:p-5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#FBBF24]">
+                      {tr.landing.hero.tryPhrase}
+                    </span>
+                    <AudioEqualizer
+                      active={speakingWord}
+                      bars={7}
+                      heightClass="h-4"
+                      barColor="bg-[#FBBF24]"
+                      idleColor="bg-white/30"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handlePlayPreviewWord}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                      speakingWord
+                        ? 'bg-[#FBBF24] text-[#111827]'
+                        : 'bg-white/10 hover:bg-white/20 border border-white/15 text-white'
+                    }`}
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    {speakingWord ? tr.landing.hero.speaking : tr.landing.hero.listen}
                   </button>
                 </div>
 
-                {/* Audio Phrase Card */}
-                <div className="rounded-lg bg-[#0F172A] text-white p-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-gold">
-                        {tr.landing.hero.tryPhrase}
-                      </span>
-                      <AudioEqualizer
-                        active={speakingWord}
-                        bars={7}
-                        heightClass="h-4"
-                        barColor="bg-brand-gold"
-                        idleColor="bg-white/30"
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handlePlayPreviewWord}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold transition ${
-                        speakingWord
-                          ? 'bg-brand-gold text-brand-navy'
-                          : 'bg-white/15 hover:bg-white/25 text-white'
-                      }`}
-                    >
-                      <Volume2 className="w-3.5 h-3.5" />
-                      {speakingWord ? tr.landing.hero.speaking : tr.landing.hero.listen}
-                    </button>
-                  </div>
-                  <p dir="ltr" className="text-base font-bold text-left">
+                <div>
+                  <p dir="ltr" className="text-sm sm:text-base font-extrabold text-white text-left">
                     “Could I get the dressing on the side?”
                   </p>
-                  <p dir="rtl" className="text-xs text-slate-300 font-arabic text-right">
+                  <p dir="rtl" className="text-xs text-slate-300 font-arabic text-right mt-1">
                     يعني الصوص في طبق لوحده — جملة طبيعية جداً بدل ما تترجم حرفياً!
                   </p>
                 </div>
@@ -414,14 +453,41 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => setActiveRole('login')}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#1D35B3] hover:bg-[#16288A] text-white py-2.5 text-xs font-bold transition"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white py-2.5 text-xs font-bold transition"
                 >
                   {tr.landing.hero.jumpWorkspace}
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#FBBF24]" />
                 </button>
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Animated Impact Metrics Strip */}
+      <section className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-6 sm:py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {[
+              { val: '+2,400', label: 'Active Learners', accent: 'border-s-4 border-s-[#1D35B3]' },
+              { val: '94%', label: 'Avg. Live Attendance', accent: 'border-s-4 border-s-emerald-500' },
+              { val: '7', label: 'Interactive English Games', accent: 'border-s-4 border-s-amber-400' },
+              { val: 'A1 → C1', label: 'Structured CEFR Track', accent: 'border-s-4 border-s-indigo-500' },
+            ].map((stat) => (
+              <StaggerItem key={stat.label}>
+                <div
+                  className={`rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 ${stat.accent} px-4 py-3.5`}
+                >
+                  <p className="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white tabular-nums">
+                    {stat.val}
+                  </p>
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                    {stat.label}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
         </div>
       </section>
 
@@ -449,15 +515,15 @@ export default function LandingPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveShowcase(tab.id)}
-                className={`inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition ${
+                className={`inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
                   active
-                    ? 'bg-[#1D35B3] text-white'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'bg-[#1D35B3] text-white border-b-2 border-b-[#FBBF24] shadow-soft'
+                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-[#1D35B3]/40'
                 }`}
               >
                 <Icon
                   className={`w-4 h-4 ${
-                    active ? 'text-brand-gold' : 'text-brand-primary dark:text-brand-gold'
+                    active ? 'text-[#FBBF24]' : 'text-[#1D35B3] dark:text-[#FBBF24]'
                   }`}
                 />
                 {tab.label}
@@ -549,13 +615,22 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="min-w-0 lg:col-span-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden flex flex-col">
-              <img
-                src={currentTab.image}
-                alt={currentTab.imageAlt}
-                loading="lazy"
-                className="w-full aspect-[16/10] object-cover border-b border-slate-200 dark:border-slate-800"
-              />
+            <div className="min-w-0 lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-elevated overflow-hidden flex flex-col">
+              <div className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                <motion.img
+                  key={currentTab.image}
+                  initial={{ opacity: 0.5, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                  src={currentTab.image}
+                  alt={currentTab.imageAlt}
+                  loading="lazy"
+                  className="w-full aspect-[16/10] object-cover"
+                />
+                <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B1535]/85 backdrop-blur-md border border-white/15 text-[11px] font-bold text-[#FBBF24]">
+                  {currentTab.slideNumber} · {currentTab.label}
+                </span>
+              </div>
               <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/60 flex-1 space-y-2.5 flex flex-col justify-center">
                 {activeShowcase === 'prep' && (
                   <>
@@ -693,27 +768,39 @@ export default function LandingPage() {
           </div>
 
           <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {LEVELS.map((lvl, idx) => (
-              <StaggerItem key={lvl.code}>
-                <div className="h-full rounded-xl bg-brand-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition">
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="px-2.5 py-0.5 rounded-md bg-[#1D35B3] text-white text-xs font-extrabold">
-                        {lvl.code}
-                      </span>
-                      <span className="text-xs font-semibold text-slate-400">Step {idx + 1}</span>
+            {LEVELS.map((lvl, idx) => {
+              const levelThemes = [
+                { border: 'border-t-4 border-t-emerald-500', badge: 'bg-emerald-600 text-white' },
+                { border: 'border-t-4 border-t-sky-500', badge: 'bg-sky-600 text-white' },
+                { border: 'border-t-4 border-t-[#1D35B3]', badge: 'bg-[#1D35B3] text-white' },
+                { border: 'border-t-4 border-t-indigo-600', badge: 'bg-indigo-600 text-white' },
+                { border: 'border-t-4 border-t-amber-500', badge: 'bg-amber-500 text-[#0B1535]' },
+              ];
+              const theme = levelThemes[idx % levelThemes.length];
+              return (
+                <StaggerItem key={lvl.code}>
+                  <div
+                    className={`h-full rounded-xl bg-brand-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${theme.border} p-5 flex flex-col justify-between shadow-card hover:-translate-y-1 hover:shadow-elevated transition-all duration-200`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className={`px-2.5 py-0.5 rounded-md ${theme.badge} text-xs font-extrabold`}>
+                          {lvl.code}
+                        </span>
+                        <span className="text-xs font-semibold text-slate-400">Step {idx + 1}</span>
+                      </div>
+                      <h3 className="text-base font-extrabold">{lvl.name}</h3>
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                        {lvl.focus}
+                      </p>
                     </div>
-                    <h3 className="text-base font-extrabold">{lvl.name}</h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                      {lvl.focus}
+                    <p className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs font-bold text-[#1D35B3] dark:text-[#FBBF24] font-arabic">
+                      {lvl.ar}
                     </p>
                   </div>
-                  <p className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs font-bold text-brand-primary dark:text-brand-gold font-arabic">
-                    {lvl.ar}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
+                </StaggerItem>
+              );
+            })}
           </StaggerContainer>
         </div>
       </section>
@@ -734,18 +821,24 @@ export default function LandingPage() {
             {
               step: '01',
               icon: BookOpenCheck,
+              accent: 'border-t-4 border-t-[#1D35B3]',
+              iconBg: 'bg-blue-50 dark:bg-blue-950/60 text-[#1D35B3] dark:text-blue-300',
               title: 'Prep Before Class (5 mins)',
               desc: 'Explore keywords with audio & answer the ice-breaker so your brain switches to English mode before joining.',
             },
             {
               step: '02',
               icon: MessageCircle,
+              accent: 'border-t-4 border-t-amber-400',
+              iconBg: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-[#FBBF24]',
               title: 'Speak 100% English Live',
               desc: 'No boring lectures or word-by-word translation. Real-life roleplays with instant instructor coaching.',
             },
             {
               step: '03',
               icon: Headphones,
+              accent: 'border-t-4 border-t-emerald-500',
+              iconBg: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400',
               title: 'Practice, Play & Track Growth',
               desc: 'Reinforce what you spoke using voice notes, mini-games, smart notes, and monthly skill analytics.',
             },
@@ -753,9 +846,11 @@ export default function LandingPage() {
             const Icon = item.icon;
             return (
               <StaggerItem key={item.step}>
-                <div className="h-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-3">
+                <div
+                  className={`h-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 ${item.accent} p-6 shadow-card hover:-translate-y-1 hover:shadow-elevated transition-all duration-200 space-y-3`}
+                >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-brand-primary dark:text-brand-gold flex items-center justify-center">
+                    <div className={`w-10 h-10 rounded-lg ${item.iconBg} flex items-center justify-center`}>
                       <Icon className="w-5 h-5" />
                     </div>
                     <span className="text-xl font-bold font-mono text-slate-300 dark:text-slate-700">
@@ -774,7 +869,7 @@ export default function LandingPage() {
       </section>
 
       {/* Reviews */}
-      <section id="reviews" className="bg-slate-900 text-white py-16">
+      <section id="reviews" className="bg-[#111318] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-gold">
@@ -788,7 +883,7 @@ export default function LandingPage() {
           <StaggerContainer className="grid md:grid-cols-3 gap-6">
             {TESTIMONIALS.map((t) => (
               <StaggerItem key={t.name}>
-                <div className="h-full rounded-xl bg-slate-800/60 border border-slate-800 p-6 flex flex-col justify-between space-y-4">
+                <div className="h-full rounded-xl bg-white/5 border border-white/10 hover:border-amber-400/40 transition p-6 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex gap-1 text-brand-gold">
@@ -804,7 +899,7 @@ export default function LandingPage() {
                       “{t.quote}”
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-slate-800">
+                  <div className="pt-3 border-t border-white/10">
                     <p className="text-sm font-bold">{t.name}</p>
                     <p className="text-xs text-slate-400">{t.role}</p>
                   </div>
@@ -812,6 +907,36 @@ export default function LandingPage() {
               </StaggerItem>
             ))}
           </StaggerContainer>
+
+          {/* Final Warm Ivory CTA Banner */}
+          <div className="mt-12 rounded-2xl bg-efe-stage border border-[#EAE2D3] dark:border-slate-800 p-7 sm:p-10 shadow-elevated flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                {tr.landing.hero.eyebrow}
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] dark:text-white">
+                {tr.landing.hero.title1}{' '}
+                <span className="text-[#B45309] dark:text-[#FBBF24]">{tr.landing.hero.title2}</span>
+              </h3>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPlacementOpen(true)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#111827] px-6 py-3.5 text-sm font-extrabold transition"
+              >
+                {tr.landing.hero.primaryCta}
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveRole('login')}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111827] hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/20 dark:border dark:border-white/20 px-6 py-3.5 text-sm font-bold transition"
+              >
+                {tr.auth.signInBtn}
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

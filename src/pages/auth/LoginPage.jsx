@@ -53,13 +53,20 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-[#FAFAFA] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      {/* Editorial Left Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:col-span-5 bg-[#0F172A] text-white p-10 flex-col justify-between border-e border-slate-800">
-        <div>
+      {/* Editorial Photographic Left Panel (Desktop) */}
+      <aside className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-[#111318] text-white p-10 flex-col justify-between border-e border-slate-800">
+        <img
+          src="/images/landing/hero-efe.png"
+          alt="EFE Live English Learning"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[#111318]/80" />
+
+        <div className="relative z-10">
           <EfeLogo size="md" variant="onBlue" />
         </div>
 
-        <div className="space-y-8 max-w-sm">
+        <div className="relative z-10 space-y-8 max-w-sm">
           <div className="space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-brand-gold">
               {tr.auth.badge}
@@ -67,28 +74,28 @@ export default function LoginPage() {
             <h1 className="text-3xl font-extrabold tracking-tight leading-snug">
               {tr.auth.title}
             </h1>
-            <p className="text-sm text-slate-400 leading-relaxed">
+            <p className="text-sm text-blue-100/85 leading-relaxed">
               {tr.auth.subtitle}
             </p>
           </div>
 
-          <div className="space-y-4 pt-4 border-t border-slate-800">
+          <div className="space-y-4 pt-4 border-t border-white/15">
             {[
               { num: '01', text: 'Flipped-classroom prep before live sessions' },
               { num: '02', text: 'Structured homework, audio notes & instant feedback' },
               { num: '03', text: 'Attendance & monthly CEFR progress analytics' },
             ].map((item) => (
               <div key={item.num} className="flex items-start gap-3">
-                <span className="text-xs font-mono font-bold text-slate-500 pt-0.5">
+                <span className="text-xs font-mono font-bold text-[#FBBF24] pt-0.5">
                   {item.num}
                 </span>
-                <p className="text-xs text-slate-300 leading-relaxed">{item.text}</p>
+                <p className="text-xs text-blue-50/90 leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <p className="text-xs text-slate-500">© 2026 EFE — انجلش في انجلش</p>
+        <p className="relative z-10 text-xs text-blue-200/70">© 2026 EFE — انجلش في انجلش</p>
       </aside>
 
       {/* Right Form Panel */}
@@ -120,8 +127,22 @@ export default function LoginPage() {
 
         <main className="flex-1 flex items-center justify-center px-4 sm:px-8 py-6 sm:py-10">
           <div className="w-full max-w-md space-y-6">
-            <div className="lg:hidden flex flex-col items-start gap-3">
-              <EfeLogo size="sm" variant="badge" />
+            {/* Mobile Photographic Brand Banner */}
+            <div className="lg:hidden space-y-3">
+              <div className="h-32 rounded-xl overflow-hidden relative flex items-center px-5 bg-[#111318]">
+                <img
+                  src="/images/landing/hero-efe.png"
+                  alt="EFE"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-[#111318]/80" />
+                <div className="relative z-10 flex items-center justify-between w-full gap-3">
+                  <EfeLogo size="xs" variant="onBlue" />
+                  <span className="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/35 text-[#FBBF24] text-[10px] font-bold">
+                    {tr.auth.badge}
+                  </span>
+                </div>
+              </div>
               <div>
                 <h1 className="text-xl font-extrabold">{tr.auth.title}</h1>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">

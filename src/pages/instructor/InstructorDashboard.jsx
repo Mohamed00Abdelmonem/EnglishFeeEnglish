@@ -6,6 +6,7 @@ import {
   ClipboardEdit,
   FolderKanban,
   LayoutDashboard,
+  MessageSquare,
   Users,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -17,6 +18,7 @@ import ContentStudio from './ContentStudio';
 import SessionPrepManager from './SessionPrepManager';
 import AttendanceSheet from './AttendanceSheet';
 import HomeworkExamManager from './HomeworkExamManager';
+import CommunityPage from '../student/CommunityPage';
 
 export default function InstructorDashboard() {
   const { data, instructorTab, setInstructorTab, currentInstructor, tr } = useApp();
@@ -38,6 +40,7 @@ export default function InstructorDashboard() {
       icon: ClipboardEdit,
       badge: gradingCount,
     },
+    { id: 'community', label: tr.instructorNav.community, shortLabel: tr.instructorNav.communityShort, icon: MessageSquare },
   ];
 
   return (
@@ -56,6 +59,7 @@ export default function InstructorDashboard() {
           {instructorTab === 'prep' && <SessionPrepManager />}
           {instructorTab === 'attendance' && <AttendanceSheet />}
           {instructorTab === 'homework' && <HomeworkExamManager />}
+          {instructorTab === 'community' && <CommunityPage />}
         </PageTransition>
       </AnimatePresence>
     </DashboardShell>

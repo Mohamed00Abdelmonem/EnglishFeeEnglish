@@ -7,7 +7,7 @@ export default function ToastContainer() {
   const { toasts, dismissToast } = useApp();
 
   return (
-    <div className="no-print fixed top-20 right-4 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div className="no-print fixed top-[70px] sm:top-20 inset-x-3 sm:inset-x-auto sm:end-4 z-[70] flex flex-col gap-2 sm:w-full sm:max-w-sm pointer-events-none">
       <AnimatePresence>
         {toasts.map((toast) => {
           const isGold = toast.variant === 'gold';
@@ -19,7 +19,7 @@ export default function ToastContainer() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-              className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-elevated border ${
+              className={`w-full pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-elevated border ${
                 isGold
                   ? 'bg-[#0F172A] text-white border-brand-gold/50'
                   : isInfo
@@ -34,7 +34,7 @@ export default function ToastContainer() {
               ) : (
                 <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
               )}
-              <p className="text-xs sm:text-sm font-semibold flex-1">{toast.message}</p>
+              <p className="text-xs sm:text-sm font-semibold flex-1 min-w-0 break-words">{toast.message}</p>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}

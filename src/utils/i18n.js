@@ -97,6 +97,8 @@ const TRANSLATIONS = {
       gamesShort: 'Games',
       exams: 'Exams & Reports',
       examsShort: 'Exams',
+      community: 'Community',
+      communityShort: 'Chat',
       notes: 'My Notes',
       notesShort: 'Notes',
     },
@@ -130,6 +132,7 @@ const TRANSLATIONS = {
       practiceTitle: 'Practice Hub',
       gamesTitle: 'English Games Arena',
       examsTitle: 'Exams, Attendance & Reports',
+      communityTitle: 'Community & Level Groups',
       notesTitle: 'My Smart Notebook',
     },
     instructorNav: {
@@ -145,6 +148,8 @@ const TRANSLATIONS = {
       attendanceShort: 'Attend',
       homework: 'Grading & Exams',
       homeworkShort: 'Grading',
+      community: 'Community Chat',
+      communityShort: 'Chat',
       roleSubtitle: 'Lead Speaking Coach',
     },
     instructorPages: {
@@ -301,6 +306,8 @@ const TRANSLATIONS = {
       gamesShort: 'ألعاب',
       exams: 'الامتحانات والتقارير',
       examsShort: 'الامتحان',
+      community: 'المجتمع والجروبات',
+      communityShort: 'الشات',
       notes: 'كشكولي الذكي',
       notesShort: 'نوتس',
     },
@@ -334,6 +341,7 @@ const TRANSLATIONS = {
       practiceTitle: 'ركن التدريب العملي',
       gamesTitle: 'ساحة ألعاب الإنجليزي',
       examsTitle: 'الامتحانات والحضور والتقرير الشهري',
+      communityTitle: 'جروبات المستويات وغرف المحادثة',
       notesTitle: 'كشكولي الذكي',
     },
     instructorNav: {
@@ -349,6 +357,8 @@ const TRANSLATIONS = {
       attendanceShort: 'الحضور',
       homework: 'التصحيح والامتحانات',
       homeworkShort: 'التصحيح',
+      community: 'المجتمع والجروبات',
+      communityShort: 'الشات',
       roleSubtitle: 'مدربة محادثة رئيسية',
     },
     instructorPages: {
@@ -505,6 +515,8 @@ const TRANSLATIONS = {
       gamesShort: 'ألعاب',
       exams: 'الاختبارات والتقارير',
       examsShort: 'الاختبار',
+      community: 'المجتمع والمجموعات',
+      communityShort: 'الدردشة',
       notes: 'دفتري الذكي',
       notesShort: 'ملاحظات',
     },
@@ -538,6 +550,7 @@ const TRANSLATIONS = {
       practiceTitle: 'ركن التدريب العملي',
       gamesTitle: 'ساحة ألعاب الإنجليزي',
       examsTitle: 'الاختبارات والحضور والتقرير الشهري',
+      communityTitle: 'مجموعات المستويات وغرف المحادثة',
       notesTitle: 'دفتري الذكي',
     },
     instructorNav: {
@@ -553,6 +566,8 @@ const TRANSLATIONS = {
       attendanceShort: 'الحضور',
       homework: 'التصحيح والاختبارات',
       homeworkShort: 'التصحيح',
+      community: 'المجتمع والمجموعات',
+      communityShort: 'الدردشة',
       roleSubtitle: 'مدربة محادثة رئيسية',
     },
     instructorPages: {

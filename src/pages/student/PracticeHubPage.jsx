@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  FileText,
   Headphones,
   Layers,
   Mic,
@@ -18,12 +19,13 @@ import { useApp } from '../../context/AppContext';
 import { AudioEqualizer, PageTransition } from '../../components/common/MotionPrimitives';
 import { speakText, stopSpeech } from '../../utils/speech';
 import { playCorrectSound, playWrongSound } from '../../utils/sound';
+import ReadingPracticeSection from './ReadingPracticeSection';
 
 export default function PracticeHubPage() {
-  const { data, toggleVocabMastery, addXp, addNote, soundMuted, tr } = useApp();
+  const { data, toggleVocabMastery, addXp, addNote, soundMuted, setStudentTab, tr } = useApp();
   const hub = data.practiceHub;
 
-  const [tab, setTab] = useState('listening');
+  const [tab, setTab] = useState('reading');
 
   // Listening state
   const [clipIdx, setClipIdx] = useState(0);
@@ -116,6 +118,7 @@ export default function PracticeHubPage() {
 
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl">
           {[
+            { id: 'reading', label: 'Reading', icon: FileText },
             { id: 'listening', label: 'Listening', icon: Headphones },
             { id: 'vocab', label: 'Vocab Deck', icon: Layers },
             { id: 'grammar', label: 'Grammar', icon: BookOpen },
@@ -146,9 +149,19 @@ export default function PracticeHubPage() {
         </div>
       </div>
 
-      {/* 1. LISTENING & SHADOWING */}
+      {/* READING & OTHER PRACTICE TABS */}
       <AnimatePresence mode="wait">
       <PageTransition key={tab}>
+      {tab === 'reading' && (
+        <ReadingPracticeSection
+          addXp={addXp}
+          addNote={addNote}
+          soundMuted={soundMuted}
+          onSwitchPracticeTab={setTab}
+          setStudentTab={setStudentTab}
+        />
+      )}
+
       {tab === 'listening' && (
         <div className="grid lg:grid-cols-12 gap-6">
           <div className="min-w-0 lg:col-span-4 space-y-2.5">

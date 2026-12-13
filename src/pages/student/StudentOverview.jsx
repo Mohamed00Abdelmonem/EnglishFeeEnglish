@@ -80,33 +80,36 @@ export default function StudentOverview() {
         </div>
       ))}
 
-      {/* Calm High-Craft Workspace Header */}
-      <section className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-card">
+      {/* Warm Ivory + Crisp Charcoal Student Hero Banner */}
+      <section className="rounded-2xl bg-efe-stage border border-[#EAE2D3] dark:border-slate-800 p-5 sm:p-7 shadow-elevated">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-2">
+          <div className="space-y-2.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-2.5 py-0.5 rounded-md bg-[#EEF2FF] dark:bg-slate-800 text-[#1D35B3] dark:text-[#FBBF24] font-bold">
+              <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200/80 dark:bg-amber-400/15 dark:text-[#FBBF24] dark:border-amber-400/30 font-extrabold">
                 CEFR {currentStudent?.level}
               </span>
-              <span className="text-slate-500 dark:text-slate-400 font-semibold tabular-nums">
-                {currentStudent?.streak} {tr.common.dayStreak} · {currentStudent?.xp?.toLocaleString()} XP
+              <span className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-white/10 border border-[#E5DEC9] dark:border-white/15 text-slate-800 dark:text-slate-100 font-semibold tabular-nums">
+                {currentStudent?.streak} {tr.common.dayStreak}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-white/10 border border-[#E5DEC9] dark:border-white/15 text-slate-900 dark:text-slate-100 font-bold tabular-nums">
+                {currentStudent?.xp?.toLocaleString()} XP
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-white">
               {tr.studentOverview.welcome}, {currentStudent?.name?.split(' ')[0]}
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
+            <p className="text-sm text-slate-600 dark:text-slate-300 font-arabic">
               {tr.studentOverview.welcomeSub}
             </p>
           </div>
 
-          {/* Continue Where You Left Off */}
-          <div className="md:w-80 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+          {/* High-Contrast Embedded Continue Card */}
+          <div className="md:w-80 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-4 shadow-soft border border-[#EAE2D3] dark:border-slate-800 space-y-3 shrink-0">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 {tr.studentOverview.continueLabel}
               </span>
-              <span className="font-extrabold text-[#1D35B3] dark:text-[#FBBF24] tabular-nums">
+              <span className="font-extrabold text-[#111827] dark:text-[#FBBF24] tabular-nums">
                 {prepReadiness}% {tr.studentOverview.ready}
               </span>
             </div>
@@ -115,33 +118,36 @@ export default function StudentOverview() {
               percent={prepReadiness}
               heightClass="h-2"
               trackClass="bg-slate-200 dark:bg-slate-700"
-              barClass="bg-[#1D35B3] dark:bg-[#FBBF24]"
+              barClass="bg-[#111827] dark:bg-[#FBBF24]"
             />
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.98 }}
               onClick={() => setStudentTab('prep')}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#1D35B3] hover:bg-[#16288A] text-white py-2 text-xs font-bold transition"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#111827] py-2.5 text-xs font-extrabold transition"
             >
               {tr.studentOverview.resumePrep}
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </motion.button>
           </div>
         </div>
       </section>
 
-      {/* Clean 4-Card Snapshot Grid (Attendance, Videos, Tasks, Homework) */}
+      {/* Semantic-Accented 4-Card Snapshot Grid */}
       <StaggerContainer inView={false} className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StaggerItem>
           <button
             type="button"
             onClick={() => setStudentTab('exams')}
-            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-card hover:border-slate-300 dark:hover:border-slate-700 transition"
+            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-2 border-t-emerald-500 p-4 sm:p-5 shadow-card hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 {tr.studentOverview.attendanceRate}
               </span>
-              <CalendarCheck2 className="w-4 h-4 text-slate-400 shrink-0" />
+              <span className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <CalendarCheck2 className="w-4 h-4" />
+              </span>
             </div>
             <p className="text-xl sm:text-2xl font-extrabold mt-2 tabular-nums text-slate-950 dark:text-white">
               {studentAttendanceStats.rate}%
@@ -156,13 +162,15 @@ export default function StudentOverview() {
           <button
             type="button"
             onClick={() => setStudentTab('videos')}
-            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-card hover:border-slate-300 dark:hover:border-slate-700 transition"
+            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-2 border-t-[#1D35B3] p-4 sm:p-5 shadow-card hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 {tr.studentOverview.lessonVideos}
               </span>
-              <PlayCircle className="w-4 h-4 text-slate-400 shrink-0" />
+              <span className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#1D35B3] dark:text-blue-300 flex items-center justify-center shrink-0">
+                <PlayCircle className="w-4 h-4" />
+              </span>
             </div>
             <p className="text-xl sm:text-2xl font-extrabold mt-2 tabular-nums text-slate-950 dark:text-white">
               {watchedVideos}/{videos.length}
@@ -175,13 +183,15 @@ export default function StudentOverview() {
           <button
             type="button"
             onClick={() => setStudentTab('tasks')}
-            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-card hover:border-slate-300 dark:hover:border-slate-700 transition"
+            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-2 border-t-amber-500 p-4 sm:p-5 shadow-card hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 {tr.studentOverview.studyTasks}
               </span>
-              <ListChecks className="w-4 h-4 text-slate-400 shrink-0" />
+              <span className="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+                <ListChecks className="w-4 h-4" />
+              </span>
             </div>
             <p className="text-xl sm:text-2xl font-extrabold mt-2 tabular-nums text-slate-950 dark:text-white">
               {tasksLeft}
@@ -194,13 +204,15 @@ export default function StudentOverview() {
           <button
             type="button"
             onClick={() => setStudentTab('assignments')}
-            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-card hover:border-slate-300 dark:hover:border-slate-700 transition"
+            className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-2 border-t-indigo-500 p-4 sm:p-5 shadow-card hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                 {tr.studentOverview.homework}
               </span>
-              <ClipboardList className="w-4 h-4 text-slate-400 shrink-0" />
+              <span className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                <ClipboardList className="w-4 h-4" />
+              </span>
             </div>
             <p className="text-xl sm:text-2xl font-extrabold mt-2 tabular-nums text-slate-950 dark:text-white">
               {pendingCount}

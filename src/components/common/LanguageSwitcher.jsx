@@ -3,7 +3,7 @@ import { Check, ChevronDown, Globe } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { LANGUAGE_OPTIONS } from '../../utils/i18n';
 
-export default function LanguageSwitcher({ variant = 'dropdown', onSelect }) {
+export default function LanguageSwitcher({ variant = 'dropdown', tone = 'default', onSelect }) {
   const { lang, setLang, isRtl } = useApp();
   const [open, setOpen] = useState(false);
   const menuRef = useRef(null);
@@ -51,6 +51,8 @@ export default function LanguageSwitcher({ variant = 'dropdown', onSelect }) {
     );
   }
 
+  const isDarkTrigger = tone === 'onDark';
+
   return (
     <div className="relative" ref={menuRef}>
       <button
@@ -58,14 +60,22 @@ export default function LanguageSwitcher({ variant = 'dropdown', onSelect }) {
         onClick={() => setOpen((o) => !o)}
         aria-label="Select language or dialect"
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+        className={`inline-flex items-center gap-1.5 h-8 sm:h-9 px-2.5 rounded-lg border text-[11px] sm:text-xs font-bold transition ${
+          isDarkTrigger
+            ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700'
+        }`}
       >
-        <Globe className="w-3.5 h-3.5 text-[#1D35B3] dark:text-[#FBBF24]" />
+        <Globe
+          className={`w-3.5 h-3.5 ${
+            isDarkTrigger ? 'text-[#FBBF24]' : 'text-[#1D35B3] dark:text-[#FBBF24]'
+          }`}
+        />
         <span>{currentOpt.short}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
-            open ? 'rotate-180' : ''
-          }`}
+          className={`w-3.5 h-3.5 transition-transform ${
+            isDarkTrigger ? 'text-blue-200' : 'text-slate-400'
+          } ${open ? 'rotate-180' : ''}`}
         />
       </button>
 

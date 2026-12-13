@@ -8,6 +8,7 @@ import {
   Headphones,
   Home,
   ListChecks,
+  MessageSquare,
   NotebookPen,
   PlayCircle,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ import AssignmentsPage from './AssignmentsPage';
 import PracticeHubPage from './PracticeHubPage';
 import GamesArenaPage from './GamesArenaPage';
 import ExamsReportsPage from './ExamsReportsPage';
+import CommunityPage from './CommunityPage';
 import NotebookPage from './NotebookPage';
 
 export default function StudentDashboard() {
@@ -61,6 +63,7 @@ export default function StudentDashboard() {
     { id: 'practice', label: tr.studentNav.practice, shortLabel: tr.studentNav.practiceShort, icon: Headphones },
     { id: 'games', label: tr.studentNav.games, shortLabel: tr.studentNav.gamesShort, icon: Gamepad2 },
     { id: 'exams', label: tr.studentNav.exams, shortLabel: tr.studentNav.examsShort, icon: FileBarChart2 },
+    { id: 'community', label: tr.studentNav.community, shortLabel: tr.studentNav.communityShort, icon: MessageSquare },
     { id: 'notes', label: tr.studentNav.notes, shortLabel: tr.studentNav.notesShort, icon: NotebookPen },
   ];
 
@@ -83,6 +86,7 @@ export default function StudentDashboard() {
             {studentTab === 'practice' && <PracticeHubPage />}
             {studentTab === 'games' && <GamesArenaPage />}
             {studentTab === 'exams' && <ExamsReportsPage />}
+            {studentTab === 'community' && <CommunityPage />}
             {studentTab === 'notes' && <NotebookPage />}
           </PageTransition>
         </AnimatePresence>
