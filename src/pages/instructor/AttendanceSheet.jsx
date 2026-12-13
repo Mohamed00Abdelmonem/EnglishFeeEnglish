@@ -3,7 +3,7 @@ import { CalendarCheck2, Check } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function AttendanceSheet() {
-  const { data, setStudentAttendance, showToast } = useApp();
+  const { data, setStudentAttendance, showToast, tr } = useApp();
 
   const sessions = data.attendanceSessions || [];
   const [selectedGroupId, setSelectedGroupId] = useState('grp-b1-eve');
@@ -29,7 +29,7 @@ export default function AttendanceSheet() {
         <div>
           <h1 className="text-2xl font-extrabold flex items-center gap-2">
             <CalendarCheck2 className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-            1-Click Attendance Sheet
+            {tr.instructorPages.attendanceTitle}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Toggling Present / Absent / Late syncs directly with the Student Attendance Calendar.

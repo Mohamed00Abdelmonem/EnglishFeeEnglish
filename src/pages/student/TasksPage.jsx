@@ -27,6 +27,7 @@ export default function TasksPage() {
     deleteStudyTask,
     setStudentTab,
     soundMuted,
+    tr,
   } = useApp();
 
   const tasks = data.studyTasks || [];
@@ -78,7 +79,7 @@ export default function TasksPage() {
         <div>
           <h1 className="text-2xl font-extrabold flex items-center gap-2">
             <ListChecks className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-            Study Tasks & Daily Missions
+            {tr.studentPages.tasksTitle}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic mt-0.5">
             مهام عملية يومية وأسبوعية بتساعدك تمارس انجلش خطوة بخطوة وتجمع نقط XP
@@ -125,7 +126,7 @@ export default function TasksPage() {
               </option>
             ))}
           </select>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value)}

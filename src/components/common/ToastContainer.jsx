@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Info, Sparkles, X } from 'lucide-react';
+import { CheckCircle2, Info, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function ToastContainer() {
@@ -19,16 +19,16 @@ export default function ToastContainer() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, x: 40, scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-              className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-elevated border backdrop-blur-md ${
+              className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-elevated border ${
                 isGold
-                  ? 'bg-brand-navy/95 text-white border-brand-gold/60'
+                  ? 'bg-[#0F172A] text-white border-brand-gold/50'
                   : isInfo
-                  ? 'bg-slate-900/95 text-white border-slate-700'
-                  : 'bg-emerald-600/95 text-white border-emerald-400/50'
+                  ? 'bg-slate-900 text-white border-slate-700'
+                  : 'bg-emerald-600 text-white border-emerald-500'
               }`}
             >
               {isGold ? (
-                <Sparkles className="w-4 h-4 text-brand-gold shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0" />
               ) : isInfo ? (
                 <Info className="w-4 h-4 text-blue-300 shrink-0" />
               ) : (

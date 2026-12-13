@@ -88,7 +88,7 @@ export default function WordGuessGame({ bank = [], soundMuted, recordGameScore }
           <p className="text-sm font-bold mt-0.5">Clue: {current.clue}</p>
           {showArabic && (
             <p className="text-xs font-arabic font-bold text-amber-600 dark:text-brand-gold mt-1">
-              💡 {current.arabicHint}
+              <span className="font-sans text-slate-600 dark:text-slate-300">Tip:</span> {current.arabicHint}
             </p>
           )}
         </div>
@@ -103,13 +103,13 @@ export default function WordGuessGame({ bank = [], soundMuted, recordGameScore }
       </div>
 
       {/* Letter Slots */}
-      <div className="flex flex-wrap justify-center gap-2 py-3">
+      <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 py-3">
         {target.split('').map((ch, i) => {
           const revealed = guessed.includes(ch) || isLost;
           return (
             <div
               key={`${ch}-${i}`}
-              className={`w-9 h-11 sm:w-11 sm:h-12 rounded-xl border-2 flex items-center justify-center text-lg font-extrabold transition ${
+              className={`w-8 h-10 sm:w-11 sm:h-12 rounded-xl border-2 flex items-center justify-center text-base sm:text-lg font-extrabold transition ${
                 isWon
                   ? 'border-brand-emerald bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
                   : isLost && !guessed.includes(ch)
@@ -151,7 +151,7 @@ export default function WordGuessGame({ bank = [], soundMuted, recordGameScore }
       )}
 
       {/* A-Z Keyboard */}
-      <div className="flex flex-wrap justify-center gap-1.5">
+      <div className="flex flex-wrap justify-center gap-1 sm:gap-1.5">
         {ALPHABET.map((letter) => {
           const used = guessed.includes(letter);
           const hit = used && target.includes(letter);
@@ -162,7 +162,7 @@ export default function WordGuessGame({ bank = [], soundMuted, recordGameScore }
               type="button"
               disabled={used || isWon || isLost}
               onClick={() => handleGuess(letter)}
-              className={`w-9 h-10 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+              className={`w-8 h-9 sm:w-9 sm:h-10 rounded-lg text-xs sm:text-sm font-extrabold transition ${
                 hit
                   ? 'bg-brand-emerald text-white'
                   : miss

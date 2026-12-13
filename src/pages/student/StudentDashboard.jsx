@@ -26,7 +26,7 @@ import ExamsReportsPage from './ExamsReportsPage';
 import NotebookPage from './NotebookPage';
 
 export default function StudentDashboard() {
-  const { data, studentTab, setStudentTab, currentStudent } = useApp();
+  const { data, studentTab, setStudentTab, currentStudent, tr, isRtl } = useApp();
 
   const pendingHomeworkCount = (data.assignments || []).filter(
     (a) => a.status === 'pending'
@@ -35,40 +35,40 @@ export default function StudentDashboard() {
   const openTasksCount = (data.studyTasks || []).filter((t) => t.status !== 'done').length;
 
   const navItems = [
-    { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: Home },
-    { id: 'prep', label: 'Next Session Prep', shortLabel: 'Prep', icon: BookOpenCheck },
+    { id: 'overview', label: tr.studentNav.overview, shortLabel: tr.studentNav.overviewShort, icon: Home },
+    { id: 'prep', label: tr.studentNav.prep, shortLabel: tr.studentNav.prepShort, icon: BookOpenCheck },
     {
       id: 'videos',
-      label: 'Videos',
-      shortLabel: 'Videos',
+      label: tr.studentNav.videos,
+      shortLabel: tr.studentNav.videosShort,
       icon: PlayCircle,
       badge: unwatchedVideosCount,
     },
     {
       id: 'tasks',
-      label: 'Tasks',
-      shortLabel: 'Tasks',
+      label: tr.studentNav.tasks,
+      shortLabel: tr.studentNav.tasksShort,
       icon: ListChecks,
       badge: openTasksCount,
     },
     {
       id: 'assignments',
-      label: 'Homework',
-      shortLabel: 'HW',
+      label: tr.studentNav.assignments,
+      shortLabel: tr.studentNav.assignmentsShort,
       icon: ClipboardList,
       badge: pendingHomeworkCount,
     },
-    { id: 'practice', label: 'Practice', shortLabel: 'Practice', icon: Headphones },
-    { id: 'games', label: 'Games', shortLabel: 'Games', icon: Gamepad2 },
-    { id: 'exams', label: 'Exams & Reports', shortLabel: 'Exams', icon: FileBarChart2 },
-    { id: 'notes', label: 'My Notes', shortLabel: 'Notes', icon: NotebookPen },
+    { id: 'practice', label: tr.studentNav.practice, shortLabel: tr.studentNav.practiceShort, icon: Headphones },
+    { id: 'games', label: tr.studentNav.games, shortLabel: tr.studentNav.gamesShort, icon: Gamepad2 },
+    { id: 'exams', label: tr.studentNav.exams, shortLabel: tr.studentNav.examsShort, icon: FileBarChart2 },
+    { id: 'notes', label: tr.studentNav.notes, shortLabel: tr.studentNav.notesShort, icon: NotebookPen },
   ];
 
   return (
     <>
       <DashboardShell
         roleLabel={currentStudent?.name || 'Omar Hassan'}
-        roleSubtitle={`Level ${currentStudent?.level || 'B1'} • B1-Evening`}
+        roleSubtitle={`${isRtl ? 'المستوى' : 'Level'} ${currentStudent?.level || 'B1'} • B1-Evening`}
         navItems={navItems}
         activeTab={studentTab}
         onTabChange={setStudentTab}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, HelpCircle, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowRight, HelpCircle, Volume2 } from 'lucide-react';
 import { speakText } from '../../../utils/speech';
 import { playCorrectSound, playWrongSound } from '../../../utils/sound';
 
@@ -86,7 +86,7 @@ export default function ListenSpellGame({ bank = [], soundMuted, recordGameScore
             onClick={() => playWord(0.68)}
             className="inline-flex items-center gap-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand-primary px-5 py-3 text-sm font-bold"
           >
-            <Sparkles className="w-4 h-4 text-brand-primary dark:text-brand-gold" />
+            <Volume2 className="w-4 h-4 text-brand-primary dark:text-brand-gold opacity-70" />
             Slow (0.7x)
           </button>
         </div>

@@ -11,7 +11,6 @@ import {
   Mic,
   Play,
   RotateCw,
-  Sparkles,
   Square,
   Volume2,
 } from 'lucide-react';
@@ -21,7 +20,7 @@ import { speakText, stopSpeech } from '../../utils/speech';
 import { playCorrectSound, playWrongSound } from '../../utils/sound';
 
 export default function PracticeHubPage() {
-  const { data, toggleVocabMastery, addXp, addNote, soundMuted } = useApp();
+  const { data, toggleVocabMastery, addXp, addNote, soundMuted, tr } = useApp();
   const hub = data.practiceHub;
 
   const [tab, setTab] = useState('listening');
@@ -109,13 +108,13 @@ export default function PracticeHubPage() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold">Practice Hub</h1>
+          <h1 className="text-2xl font-extrabold">{tr.studentPages.practiceTitle}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
             تدرّب على الاستماع والكلمات والجرامر والمحادثة اليومية في 4 أقسام سريعة
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 rounded-2xl">
           {[
             { id: 'listening', label: 'Listening', icon: Headphones },
             { id: 'vocab', label: 'Vocab Deck', icon: Layers },
@@ -152,7 +151,7 @@ export default function PracticeHubPage() {
       <PageTransition key={tab}>
       {tab === 'listening' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-4 space-y-2.5">
+          <div className="min-w-0 lg:col-span-4 space-y-2.5">
             {hub.listeningClips.map((clip, idx) => (
               <button
                 key={clip.id}
@@ -181,7 +180,7 @@ export default function PracticeHubPage() {
             ))}
           </div>
 
-          <div className="lg:col-span-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-5">
+          <div className="min-w-0 lg:col-span-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-extrabold">{currentClip.title}</h2>
@@ -393,7 +392,7 @@ export default function PracticeHubPage() {
                     </div>
 
                     {/* Back */}
-                    <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-brand-primary to-brand-navy text-white p-5 shadow-card flex flex-col justify-between">
+                    <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-[#16288A] text-white p-5 shadow-card flex flex-col justify-between">
                       <div className="space-y-2">
                         <p className="text-xs font-bold text-brand-gold uppercase">Meaning & Example</p>
                         <p className="text-sm font-bold">{card.meaning}</p>
@@ -455,7 +454,7 @@ export default function PracticeHubPage() {
                   {rule.formula}
                 </p>
                 <p className="mt-2 text-xs text-amber-700 dark:text-brand-gold font-arabic font-semibold">
-                  💡 {rule.arabicTip}
+                  <span className="font-sans font-bold text-slate-700 dark:text-slate-200">Tip:</span> {rule.arabicTip}
                 </p>
               </div>
 
@@ -523,7 +522,7 @@ export default function PracticeHubPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-gold uppercase">
-                <Sparkles className="w-4 h-4" />
+                <Mic className="w-4 h-4" />
                 Today’s Speaking Challenge
               </span>
               <h2 className="text-2xl font-extrabold mt-1">{hub.dailySpeaking.topic}</h2>

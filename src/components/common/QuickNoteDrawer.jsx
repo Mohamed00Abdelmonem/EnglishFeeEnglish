@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, NotebookPen, Plus, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Check, NotebookPen, Plus, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 const FOLDERS = ['Restaurant & Dining', 'Grammar Rules', 'Travel & Daily Life', 'Pronunciation Tips'];
@@ -13,7 +13,7 @@ const COLORS = [
 ];
 
 export default function QuickNoteDrawer() {
-  const { data, addNote, setStudentTab } = useApp();
+  const { data, addNote, setStudentTab, isRtl, tr } = useApp();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [folder, setFolder] = useState(FOLDERS[0]);
@@ -46,43 +46,47 @@ export default function QuickNoteDrawer() {
 
   return (
     <>
-      {/* Floating Quick-Note Trigger */}
+      {/* Floating Quick-Note Trigger (RTL-aware) */}
       <motion.button
         type="button"
         whileHover={{ scale: 1.06, y: -2 }}
         whileTap={{ scale: 0.94 }}
         onClick={() => setOpen(true)}
-        className="no-print fixed bottom-24 right-4 lg:bottom-6 lg:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#1D35B3] hover:bg-[#16288A] text-white px-4 py-3 shadow-elevated"
+        className={`no-print fixed bottom-[76px] lg:bottom-6 ${
+          isRtl ? 'left-3.5 lg:left-6' : 'right-3.5 lg:right-6'
+        } z-40 inline-flex items-center gap-2 rounded-full bg-[#1D35B3] hover:bg-[#16288A] text-white p-3 sm:px-4 sm:py-3 shadow-elevated`}
       >
         <NotebookPen className="w-5 h-5 text-brand-gold" />
-        <span className="text-sm font-bold hidden sm:inline">Quick Note</span>
+        <span className="text-sm font-bold hidden sm:inline">{tr.common.quickNote}</span>
       </motion.button>
 
       {/* Slide-over Drawer */}
       <AnimatePresence>
         {open && (
-          <div className="no-print fixed inset-0 z-50 flex justify-end">
+          <div className={`no-print fixed inset-0 z-50 flex ${isRtl ? 'justify-start' : 'justify-end'}`}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+              className="fixed inset-0 bg-slate-950/45"
               onClick={() => setOpen(false)}
             />
             <motion.aside
-              initial={{ x: '100%' }}
+              initial={{ x: isRtl ? '-100%' : '100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
+              exit={{ x: isRtl ? '-100%' : '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-              className="relative z-10 w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col"
+              className={`relative z-10 w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl ${
+                isRtl ? 'border-r' : 'border-l'
+              } border-slate-200 dark:border-slate-800 flex flex-col`}
             >
-              <div className="flex items-center justify-between px-5 py-4 bg-efe-hero text-white">
+              <div className="flex items-center justify-between px-5 py-4 bg-[#0F172A] text-white">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
                     <NotebookPen className="w-5 h-5 text-brand-gold" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-bold">Quick Smart Note</h2>
+                    <h2 className="text-sm font-bold">{tr.common.quickNote}</h2>
                     <p className="text-[11px] text-blue-100 font-arabic">اكتب أي كلمة أو قاعدة بسرعة وهتتحفظ فوراً</p>
                   </div>
                 </div>
@@ -176,12 +180,12 @@ export default function QuickNoteDrawer() {
                     {justSaved ? (
                       <>
                         <Check className="w-4 h-4 text-brand-gold" />
-                        Saved to Notebook!
+                        {tr.common.savedToNotebook}
                       </>
                     ) : (
                       <>
                         <Plus className="w-4 h-4 text-brand-gold" />
-                        Save Quick Note
+                        {tr.common.saveQuickNote}
                       </>
                     )}
                   </motion.button>
@@ -190,7 +194,7 @@ export default function QuickNoteDrawer() {
                 <div>
                   <div className="flex items-center justify-between mb-2.5">
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Recent Notes ({data.notes.length})
+                      {tr.common.recentNotes} ({data.notes.length})
                     </h3>
                     <button
                       type="button"
@@ -200,7 +204,7 @@ export default function QuickNoteDrawer() {
                       }}
                       className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary dark:text-brand-gold hover:underline"
                     >
-                      Open Full Notebook
+                      {tr.common.openFullNotebook}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -233,8 +237,8 @@ export default function QuickNoteDrawer() {
               </div>
 
               <div className="px-5 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-brand-gold" />
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
                   Auto-synced with localStorage
                 </span>
                 <span className="font-semibold text-brand-primary dark:text-brand-gold">

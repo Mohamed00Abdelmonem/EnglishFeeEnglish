@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Grid2x2, RotateCcw, Sparkles, Trophy } from 'lucide-react';
+import { Grid2x2, RotateCcw, Trophy } from 'lucide-react';
 import { playCorrectSound, playSuccessSound, playWrongSound } from '../../../utils/sound';
 
 function shuffleCards(list) {
@@ -98,7 +98,7 @@ export default function MemoryMatchGame({ pairs = [], soundMuted, recordGameScor
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
             Pairs: {matchedIds.length}/6
           </span>
@@ -146,7 +146,7 @@ export default function MemoryMatchGame({ pairs = [], soundMuted, recordGameScor
                 key={card.uid}
                 type="button"
                 onClick={() => handleCardClick(card)}
-                className={`h-28 rounded-2xl border-2 p-3 text-center flex flex-col items-center justify-center transition-all duration-200 ${
+                className={`h-24 sm:h-28 rounded-2xl border-2 p-2 sm:p-3 text-center flex flex-col items-center justify-center transition-all duration-200 ${
                   isMatched
                     ? 'bg-emerald-50 dark:bg-emerald-950/40 border-brand-emerald text-emerald-800 dark:text-emerald-200'
                     : isFlipped
@@ -174,7 +174,7 @@ export default function MemoryMatchGame({ pairs = [], soundMuted, recordGameScor
                     </span>
                   </>
                 ) : (
-                  <Sparkles className="w-6 h-6 text-brand-primary/40 dark:text-brand-gold/50" />
+                  <span className="text-sm font-extrabold tracking-widest text-slate-300 dark:text-slate-600">EFE</span>
                 )}
               </button>
             );

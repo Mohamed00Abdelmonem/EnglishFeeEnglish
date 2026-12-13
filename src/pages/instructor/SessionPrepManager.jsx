@@ -3,7 +3,7 @@ import { BookOpenCheck, Plus, Save, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function SessionPrepManager() {
-  const { data, updateSessionPrep } = useApp();
+  const { data, updateSessionPrep, tr } = useApp();
   const prep = data.sessionPrep;
 
   const [topic, setTopic] = useState(prep.topic);
@@ -53,7 +53,7 @@ export default function SessionPrepManager() {
       <div>
         <h1 className="text-2xl font-extrabold flex items-center gap-2">
           <BookOpenCheck className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-          Next Session Prep Manager
+          {tr.instructorPages.prepTitle}
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Updates you publish here immediately appear on the Student Dashboard’s Next Session Prep!

@@ -100,7 +100,7 @@ export default function EfeLogo({ size = 'md', variant = 'badge', className = ''
 
   return (
     <div
-      className={`inline-flex items-center justify-center rounded-2xl bg-gradient-to-br from-brand-primary to-brand-navy shadow-soft border border-white/15 ${dim.pillPad} ${className}`}
+      className={`inline-flex items-center justify-center rounded-xl bg-[#1D35B3] border border-[#16288A]/20 ${dim.pillPad} ${className}`}
     >
       {svgGraphic}
     </div>

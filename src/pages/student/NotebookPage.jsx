@@ -12,7 +12,7 @@ const COLOR_MAP = {
 };
 
 export default function NotebookPage() {
-  const { data, addNote, updateNote, deleteNote } = useApp();
+  const { data, addNote, updateNote, deleteNote, tr } = useApp();
 
   const [folderFilter, setFolderFilter] = useState('All Folders');
   const [tagFilter, setTagFilter] = useState('All Tags');
@@ -61,7 +61,7 @@ export default function NotebookPage() {
         <div>
           <h1 className="text-2xl font-extrabold flex items-center gap-2">
             <NotebookPen className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-            My Smart Notebook
+            {tr.studentPages.notesTitle}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
             كشكولك الذكي — كل ملاحظاتك متقسمة بالمجلدات والألوان وبتتحفظ تلقائياً
@@ -71,7 +71,7 @@ export default function NotebookPage() {
         <button
           type="button"
           onClick={handleCreateNote}
-          className="inline-flex items-center gap-2 rounded-2xl bg-brand-primary hover:bg-brand-navy text-white px-4 py-2.5 text-sm font-extrabold shadow"
+          className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-2xl bg-brand-primary hover:bg-brand-navy text-white px-4 py-2.5 text-sm font-extrabold shadow"
         >
           <Plus className="w-4 h-4 text-brand-gold" />
           New Note
@@ -131,7 +131,7 @@ export default function NotebookPage() {
 
       {/* Master-Detail Editor */}
       <div className="grid lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+        <div className="min-w-0 lg:col-span-5 space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
           {filteredNotes.length === 0 ? (
             <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500">
               No notes match your search.
@@ -175,7 +175,7 @@ export default function NotebookPage() {
           )}
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           {activeNote ? (
             <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-4">
               <div className="flex items-center justify-between gap-3">

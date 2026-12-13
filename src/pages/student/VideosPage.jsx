@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import {
+  BookOpen,
   BookmarkPlus,
   CheckCircle2,
   Clock,
   Play,
   PlayCircle,
   Search,
-  Sparkles,
   Volume2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -20,6 +20,7 @@ export default function VideosPage() {
     answerVideoCheck,
     addNote,
     soundMuted,
+    tr,
   } = useApp();
 
   const videos = data.videos || [];
@@ -74,7 +75,7 @@ export default function VideosPage() {
         <div>
           <h1 className="text-2xl font-extrabold flex items-center gap-2">
             <PlayCircle className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-            Lesson Videos Library
+            {tr.studentPages.videosTitle}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic mt-0.5">
             شاهد فيديوهات قصيرة، اسمع الجمل المهمة بصوت واضح، واكسب نقط XP على كل فيديو
@@ -90,7 +91,7 @@ export default function VideosPage() {
           </div>
           <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-brand-primary to-brand-emerald transition-all duration-300"
+              className="h-full rounded-full bg-[#1D35B3] transition-all duration-300"
               style={{ width: `${watchPercent}%` }}
             />
           </div>
@@ -130,8 +131,8 @@ export default function VideosPage() {
 
       {/* Featured Video Theater */}
       {activeVideo && (
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-card grid lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 space-y-4">
+        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card grid lg:grid-cols-12 gap-6">
+          <div className="min-w-0 lg:col-span-7 space-y-4">
             <div className="aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
               <iframe
                 className="w-full h-full"
@@ -175,10 +176,10 @@ export default function VideosPage() {
           </div>
 
           {/* Right Panel: Key Phrases + Quick Check */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="min-w-0 lg:col-span-5 space-y-4">
             <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
               <p className="text-xs font-extrabold uppercase tracking-wider text-brand-primary dark:text-brand-gold flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4" />
+                <BookOpen className="w-4 h-4" />
                 Key Phrases from This Video
               </p>
               <div className="space-y-2">

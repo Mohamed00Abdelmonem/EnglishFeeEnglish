@@ -19,22 +19,22 @@ import AttendanceSheet from './AttendanceSheet';
 import HomeworkExamManager from './HomeworkExamManager';
 
 export default function InstructorDashboard() {
-  const { data, instructorTab, setInstructorTab, currentInstructor } = useApp();
+  const { data, instructorTab, setInstructorTab, currentInstructor, tr } = useApp();
 
   const gradingCount = (data.assignments || []).filter(
     (a) => a.status === 'submitted'
   ).length;
 
   const navItems = [
-    { id: 'overview', label: 'Overview & Alerts', shortLabel: 'Overview', icon: LayoutDashboard },
-    { id: 'students', label: 'Students & Reports', shortLabel: 'Students', icon: Users },
-    { id: 'content', label: 'Content Manager', shortLabel: 'Content', icon: FolderKanban },
-    { id: 'prep', label: 'Session Prep', shortLabel: 'Prep', icon: BookOpenCheck },
-    { id: 'attendance', label: 'Attendance Sheet', shortLabel: 'Attend', icon: CalendarCheck2 },
+    { id: 'overview', label: tr.instructorNav.overview, shortLabel: tr.instructorNav.overviewShort, icon: LayoutDashboard },
+    { id: 'students', label: tr.instructorNav.students, shortLabel: tr.instructorNav.studentsShort, icon: Users },
+    { id: 'content', label: tr.instructorNav.content, shortLabel: tr.instructorNav.contentShort, icon: FolderKanban },
+    { id: 'prep', label: tr.instructorNav.prep, shortLabel: tr.instructorNav.prepShort, icon: BookOpenCheck },
+    { id: 'attendance', label: tr.instructorNav.attendance, shortLabel: tr.instructorNav.attendanceShort, icon: CalendarCheck2 },
     {
       id: 'homework',
-      label: 'Grading & Exams',
-      shortLabel: 'Grading',
+      label: tr.instructorNav.homework,
+      shortLabel: tr.instructorNav.homeworkShort,
       icon: ClipboardEdit,
       badge: gradingCount,
     },
@@ -43,7 +43,7 @@ export default function InstructorDashboard() {
   return (
     <DashboardShell
       roleLabel={currentInstructor?.name || 'Ms. Sarah Nabil'}
-      roleSubtitle="Lead Speaking Coach"
+      roleSubtitle={tr.instructorNav.roleSubtitle}
       navItems={navItems}
       activeTab={instructorTab}
       onTabChange={setInstructorTab}

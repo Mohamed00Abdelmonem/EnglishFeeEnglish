@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import {
+  BookOpenCheck,
   BookmarkPlus,
   CheckCircle2,
   Circle,
   MessageSquare,
   Play,
-  Sparkles,
   Square,
   Target,
   Video,
@@ -16,7 +16,7 @@ import { AnimatedProgressBar, AudioEqualizer } from '../../components/common/Mot
 import { speakText, stopSpeech } from '../../utils/speech';
 
 export default function SessionPrepPage() {
-  const { data, togglePrepStep, saveIceBreakerAnswer, addNote } = useApp();
+  const { data, togglePrepStep, saveIceBreakerAnswer, addNote, tr } = useApp();
   const prep = data.sessionPrep;
 
   const [speakingWordId, setSpeakingWordId] = useState(null);
@@ -91,8 +91,8 @@ export default function SessionPrepPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-brand-primary dark:text-brand-gold uppercase tracking-wider">
-              <Sparkles className="w-4 h-4" />
-              Flipped Classroom • Session #{prep.sessionNumber}
+              <BookOpenCheck className="w-4 h-4" />
+              {tr.studentPages.prepTitle} • #{prep.sessionNumber}
             </div>
             <h1 className="text-2xl font-extrabold mt-1">{prep.topic}</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic mt-0.5">
@@ -113,7 +113,7 @@ export default function SessionPrepPage() {
               barClass={
                 readiness === 100
                   ? 'bg-brand-emerald'
-                  : 'bg-gradient-to-r from-brand-primary to-brand-gold'
+                  : 'bg-[#1D35B3]'
               }
             />
           </div>
@@ -220,7 +220,7 @@ export default function SessionPrepPage() {
 
                   <p className="text-xs text-slate-600 dark:text-slate-300">{item.meaning}</p>
                   <p className="text-xs font-arabic font-semibold text-amber-700 dark:text-brand-gold">
-                    💡 {item.arabicHint}
+                    <span className="font-sans font-bold text-slate-700 dark:text-slate-200">Note:</span> {item.arabicHint}
                   </p>
                 </div>
 

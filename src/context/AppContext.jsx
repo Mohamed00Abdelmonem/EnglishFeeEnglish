@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { CURRENT_INSTRUCTOR_ID, CURRENT_STUDENT_ID, initialMockData } from '../data/mockData';
+import { getTranslations } from '../utils/i18n';
 
 const STORAGE_KEY = 'efe_platform_v1';
 const UI_PREFS_KEY = 'efe_ui_prefs_v1';
@@ -83,13 +84,46 @@ function loadPersistedData() {
   }
 }
 
+export const DEMO_ACCOUNTS = [
+  {
+    id: 'demo-student',
+    role: 'student',
+    name: 'Omar Hassan',
+    email: 'student@efe.com',
+    password: '123456',
+    level: 'B1',
+    group: 'B1-Evening SpeakUp',
+  },
+  {
+    id: 'demo-instructor',
+    role: 'instructor',
+    name: 'Ms. Sarah Nabil',
+    email: 'teacher@efe.com',
+    password: '123456',
+    title: 'Lead Speaking Coach',
+  },
+  {
+    id: 'demo-admin',
+    role: 'admin',
+    name: 'EFE Operations',
+    email: 'admin@efe.com',
+    password: '123456',
+    title: 'Platform Admin',
+  },
+];
+
 function loadUiPrefs() {
   try {
     const raw = localStorage.getItem(UI_PREFS_KEY);
-    if (!raw) return { activeRole: 'landing', darkMode: false, soundMuted: false };
-    return { activeRole: 'landing', darkMode: false, soundMuted: false, ...JSON.parse(raw) };
+    if (!raw) return { activeRole: 'landing', authUser: null, darkMode: false, soundMuted: false, lang: 'en' };
+    const parsed = { activeRole: 'landing', authUser: null, darkMode: false, soundMuted: false, lang: 'en', ...JSON.parse(raw) };
+    const isProtected = ['student', 'instructor', 'admin'].includes(parsed.activeRole);
+    if (isProtected && !parsed.authUser) {
+      parsed.activeRole = 'login';
+    }
+    return parsed;
   } catch {
-    return { activeRole: 'landing', darkMode: false, soundMuted: false };
+    return { activeRole: 'landing', authUser: null, darkMode: false, soundMuted: false, lang: 'en' };
   }
 }
 
@@ -97,8 +131,10 @@ export function AppProvider({ children }) {
   const [data, setData] = useState(loadPersistedData);
   const initialPrefs = useMemo(loadUiPrefs, []);
   const [activeRole, setActiveRole] = useState(initialPrefs.activeRole);
+  const [authUser, setAuthUser] = useState(initialPrefs.authUser);
   const [darkMode, setDarkMode] = useState(initialPrefs.darkMode);
   const [soundMuted, setSoundMuted] = useState(initialPrefs.soundMuted);
+  const [lang, setLang] = useState(initialPrefs.lang || 'en');
   const [studentTab, setStudentTab] = useState('overview');
   const [instructorTab, setInstructorTab] = useState('overview');
   const [adminTab, setAdminTab] = useState('kpis');
@@ -119,12 +155,12 @@ export function AppProvider({ children }) {
     try {
       localStorage.setItem(
         UI_PREFS_KEY,
-        JSON.stringify({ activeRole, darkMode, soundMuted })
+        JSON.stringify({ activeRole, authUser, darkMode, soundMuted, lang })
       );
     } catch {
       // Ignore storage errors
     }
-  }, [activeRole, darkMode, soundMuted]);
+  }, [activeRole, authUser, darkMode, soundMuted, lang]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -134,6 +170,18 @@ export function AppProvider({ children }) {
       root.classList.remove('dark');
     }
   }, [darkMode]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const rtl = lang === 'eg' || lang === 'sa';
+    root.dir = rtl ? 'rtl' : 'ltr';
+    root.lang = lang === 'sa' ? 'ar-SA' : lang === 'eg' ? 'ar-EG' : 'en';
+  }, [lang]);
+
+  const isRtl = lang === 'eg' || lang === 'sa';
+  const tr = useMemo(() => getTranslations(lang), [lang]);
+  const toggleLang = () =>
+    setLang((prev) => (prev === 'en' ? 'eg' : prev === 'eg' ? 'sa' : 'en'));
 
   const showToast = (message, variant = 'success') => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -939,16 +987,54 @@ export function AppProvider({ children }) {
     showToast('Task removed', 'info');
   };
 
+  const login = (emailInput, passwordInput) => {
+    const cleanEmail = String(emailInput || '').trim().toLowerCase();
+    const cleanPass = String(passwordInput || '');
+    const matched = DEMO_ACCOUNTS.find(
+      (acc) => acc.email.toLowerCase() === cleanEmail && acc.password === cleanPass
+    );
+    if (!matched) {
+      return { ok: false };
+    }
+    const sessionUser = {
+      id: matched.id,
+      role: matched.role,
+      name: matched.name,
+      email: matched.email,
+      level: matched.level || null,
+      group: matched.group || null,
+      title: matched.title || null,
+    };
+    setAuthUser(sessionUser);
+    setActiveRole(matched.role);
+    showToast(`${tr.auth.welcomeToast}, ${matched.name}!`, 'gold');
+    return { ok: true, account: sessionUser };
+  };
+
+  const logout = () => {
+    setAuthUser(null);
+    setActiveRole('landing');
+    showToast(tr.auth.loggedOutToast, 'info');
+  };
+
   const value = {
     data,
     activeRole,
     setActiveRole,
+    authUser,
+    login,
+    logout,
     darkMode,
     setDarkMode,
     toggleDarkMode: () => setDarkMode((d) => !d),
     soundMuted,
     setSoundMuted,
     toggleSoundMuted: () => setSoundMuted((m) => !m),
+    lang,
+    setLang,
+    toggleLang,
+    isRtl,
+    tr,
     studentTab,
     setStudentTab,
     instructorTab,

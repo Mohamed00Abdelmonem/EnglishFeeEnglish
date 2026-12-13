@@ -28,7 +28,7 @@ import { CURRENT_STUDENT_ID } from '../../data/mockData';
 import EfeLogo from '../../components/common/EfeLogo';
 
 export default function ExamsReportsPage() {
-  const { data, currentStudent, studentAttendanceStats, studentExamAvg, completeExam } = useApp();
+  const { data, currentStudent, studentAttendanceStats, studentExamAvg, completeExam, tr } = useApp();
 
   const [subTab, setSubTab] = useState('exams'); // exams | attendance | report
   const [activeExamId, setActiveExamId] = useState(null);
@@ -119,7 +119,7 @@ export default function ExamsReportsPage() {
     <div className="space-y-6">
       <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold">Exams, Attendance & Reports</h1>
+          <h1 className="text-2xl font-extrabold">{tr.studentPages.examsTitle}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
             الامتحانات الموقوتة، سجل الحضور الشهري، وتقرير الأداء القابل للطباعة PDF
           </p>
@@ -230,7 +230,7 @@ export default function ExamsReportsPage() {
                   className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300 text-xs font-bold">
                         Level {exam.level}
                       </span>
@@ -278,7 +278,7 @@ export default function ExamsReportsPage() {
           {/* Full Answer Key Review */}
           {reviewedExam && (
             <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-extrabold">
                   Answer Key Review — {reviewedExam.title}
                 </h3>
@@ -327,7 +327,7 @@ export default function ExamsReportsPage() {
                       </p>
                       {q.explanation && (
                         <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                          💡 {q.explanation}
+                          <span className="font-bold text-slate-700 dark:text-slate-200">Note:</span> {q.explanation}
                         </p>
                       )}
                     </div>
@@ -366,13 +366,13 @@ export default function ExamsReportsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-7 gap-2 text-center text-xs font-bold text-slate-400">
+          <div dir="ltr" className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] sm:text-xs font-bold text-slate-400">
             {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
               <div key={d}>{d}</div>
             ))}
           </div>
 
-          <div className="grid grid-cols-7 gap-2">
+          <div dir="ltr" className="grid grid-cols-7 gap-1 sm:gap-2">
             {/* Empty leading cells for Dec 1, 2026 (Tuesday -> 2 empty cells) */}
             <div />
             <div />
@@ -393,7 +393,7 @@ export default function ExamsReportsPage() {
                   key={cell.iso}
                   type="button"
                   onClick={() => setSelectedCalDay(cell)}
-                  className={`h-12 sm:h-14 rounded-2xl border flex flex-col items-center justify-center text-xs sm:text-sm font-extrabold transition hover:scale-105 ${style}`}
+                  className={`h-10 sm:h-14 rounded-xl sm:rounded-2xl border flex flex-col items-center justify-center text-xs sm:text-sm font-extrabold transition hover:scale-105 ${style}`}
                 >
                   <span>{cell.day}</span>
                   {cell.status && (
@@ -407,7 +407,7 @@ export default function ExamsReportsPage() {
           </div>
 
           {selectedCalDay && (
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="font-extrabold">{selectedCalDay.iso}</p>
                 <p className="text-slate-500">

@@ -24,6 +24,7 @@ export default function ContentStudio() {
     addStudyTask,
     updateStudyTask,
     deleteStudyTask,
+    tr,
   } = useApp();
 
   const [tab, setTab] = useState('videos'); // videos | homework | tasks
@@ -269,7 +270,7 @@ export default function ContentStudio() {
         <div>
           <h1 className="text-2xl font-extrabold flex items-center gap-2">
             <FolderKanban className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-            Student Content Manager
+            {tr.instructorPages.contentTitle}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
             تحكم كامل في محتوى الطالب: أضف، عدّل، أو احذف الفيديوهات والواجبات والمهام بتحديث فوري
@@ -342,7 +343,7 @@ export default function ContentStudio() {
               onSubmit={handleSaveVideo}
               className="rounded-3xl bg-white dark:bg-slate-900 border-2 border-brand-primary/30 p-5 shadow-card space-y-3"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold">
                   {editingVideoId ? 'Edit Student Video' : 'Add New Lesson Video'}
                 </h3>
@@ -376,7 +377,7 @@ export default function ContentStudio() {
                   <option value="Pronunciation Hacks">Pronunciation Hacks</option>
                   <option value="Grammar Micro-Lessons">Grammar Micro-Lessons</option>
                 </select>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <select
                     value={vidForm.level}
                     onChange={(e) => setVidForm((p) => ({ ...p, level: e.target.value }))}
@@ -520,7 +521,7 @@ export default function ContentStudio() {
               onSubmit={handleSaveHw}
               className="rounded-3xl bg-white dark:bg-slate-900 border-2 border-brand-primary/30 p-5 shadow-card space-y-3"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold">
                   {editingHwId ? 'Edit Homework Item' : 'Create New Student Homework'}
                 </h3>
@@ -698,7 +699,7 @@ export default function ContentStudio() {
               onSubmit={handleSaveTask}
               className="rounded-3xl bg-white dark:bg-slate-900 border-2 border-brand-primary/30 p-5 shadow-card space-y-3"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-extrabold">
                   {editingTaskId ? 'Edit Study Task' : 'Assign New Study Task'}
                 </h3>
@@ -732,7 +733,7 @@ export default function ContentStudio() {
                   <option value="Vocabulary Goal">Vocabulary Goal</option>
                   <option value="Daily Habit">Daily Habit</option>
                 </select>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <select
                     value={taskForm.priority}
                     onChange={(e) => setTaskForm((p) => ({ ...p, priority: e.target.value }))}

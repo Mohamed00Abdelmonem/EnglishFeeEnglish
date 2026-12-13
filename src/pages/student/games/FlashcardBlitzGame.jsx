@@ -115,7 +115,7 @@ export default function FlashcardBlitzGame({
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {streak >= 2 && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-100 text-orange-700 text-xs font-extrabold">
               <Flame className="w-3.5 h-3.5" />
@@ -167,7 +167,7 @@ export default function FlashcardBlitzGame({
         </div>
         <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-brand-primary to-brand-emerald transition-all duration-300"
+            className="h-full rounded-full bg-[#1D35B3] transition-all duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -202,7 +202,7 @@ export default function FlashcardBlitzGame({
               }`}
             >
               {/* Front */}
-              <div className="absolute inset-0 backface-hidden rounded-3xl bg-gradient-to-br from-slate-50 to-white dark:from-slate-800 dark:to-slate-900 border-2 border-slate-200 dark:border-slate-700 p-6 shadow-card flex flex-col justify-between">
+              <div className="absolute inset-0 backface-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-card flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-brand-gold text-xs font-extrabold">
                     {currentCard.category}
@@ -235,7 +235,7 @@ export default function FlashcardBlitzGame({
               </div>
 
               {/* Back */}
-              <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-brand-primary to-brand-navy text-white p-6 shadow-card flex flex-col justify-between">
+              <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-[#16288A] text-white p-4 sm:p-6 shadow-card flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-brand-gold">
                     Meaning & Context
@@ -266,7 +266,7 @@ export default function FlashcardBlitzGame({
                     {currentCard.meaning}
                   </p>
                   <p className="text-sm font-arabic font-bold text-brand-gold">
-                    💡 {currentCard.arabicHint}
+                    <span className="font-sans text-xs uppercase tracking-wider text-blue-200">Tip:</span> {currentCard.arabicHint}
                   </p>
                 </div>
 

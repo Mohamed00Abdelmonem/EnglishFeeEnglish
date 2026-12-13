@@ -39,6 +39,7 @@ export default function AssignmentsPage() {
     submitSpeakingAssignment,
     getAssignmentAudioUrl,
     setStudentTab,
+    tr,
   } = useApp();
 
   const [filter, setFilter] = useState('pending');
@@ -171,7 +172,7 @@ export default function AssignmentsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold">Homework & Graded Assignments</h1>
+          <h1 className="text-2xl font-extrabold">{tr.studentPages.homeworkTitle}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
             واجبات تفاعلية: اختبارات بتتصحح فوراً، كتابة بعدّاد كلمات، ورسائل صوتية
           </p>
@@ -323,17 +324,17 @@ export default function AssignmentsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-950/50"
             onClick={() => setSelectedId(null)}
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 14 }}
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 12 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl"
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-elevated"
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-gradient-to-r from-brand-primary to-brand-navy text-white">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#0F172A] text-white">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-brand-gold">
                   {TYPE_LABEL[activeAssignment.type]}
@@ -410,7 +411,7 @@ export default function AssignmentsPage() {
                         </div>
                         {isReviewed && q.explanation && (
                           <p className="text-xs text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-900/70 p-2.5 rounded-lg">
-                            💡 {q.explanation}
+                            <span className="font-bold text-slate-700 dark:text-slate-200">Note:</span> {q.explanation}
                           </p>
                         )}
                       </div>

@@ -45,7 +45,7 @@ function scrambleWord(word) {
 }
 
 export default function GamesArenaPage() {
-  const { data, currentStudent, recordGameScore, addNote, soundMuted } = useApp();
+  const { data, currentStudent, recordGameScore, addNote, soundMuted, tr } = useApp();
   const games = data.gamesData;
 
   const [activeGame, setActiveGame] = useState('flashcards');
@@ -230,14 +230,14 @@ export default function GamesArenaPage() {
         <div>
           <h1 className="text-2xl font-extrabold flex items-center gap-2">
             <Gamepad2 className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-            English Games Arena
+            {tr.studentPages.gamesTitle}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
             العب 7 ألعاب تفاعلية (فلاش كاردز، ميموري، تخمين، إملاء، وسرعة) واكسب نقط XP ونافس جروبك
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-2xl shadow-xs">
+        <div className="flex items-center gap-2 overflow-x-auto max-w-full no-scrollbar bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-2xl shadow-xs">
           {[
             { id: 'flashcards', label: 'Flashcard Blitz', icon: Layers, tag: 'New' },
             { id: 'memory', label: 'Memory Match', icon: Grid2x2, tag: 'New' },
@@ -255,7 +255,7 @@ export default function GamesArenaPage() {
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={() => setActiveGame(g.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition ${
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition ${
                   active
                     ? 'bg-brand-primary text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -280,9 +280,12 @@ export default function GamesArenaPage() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-6">
-        {/* Game Stage */}
-        <div className="lg:col-span-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card">
+      <div className="grid lg:grid-cols-12 gap-6 min-w-0">
+        {/* Game Stage (kept LTR so English words/tiles never invert in RTL) */}
+        <div
+          dir="ltr"
+          className="min-w-0 lg:col-span-8 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 sm:p-6 shadow-card text-left"
+        >
           <AnimatePresence mode="wait">
             <PageTransition key={activeGame}>
           {activeGame === 'flashcards' && (
@@ -321,17 +324,17 @@ export default function GamesArenaPage() {
           {/* 1. WORD SCRAMBLE */}
           {activeGame === 'scramble' && (
             <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex flex-wrap items-start sm:items-center justify-between gap-2.5">
+                <div className="min-w-0">
                   <h2 className="text-lg font-extrabold">Word Scramble</h2>
                   <p className="text-xs text-slate-500">Unscramble lesson vocabulary before time runs out!</p>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-brand-gold text-xs font-extrabold">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span className="whitespace-nowrap px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-brand-gold text-xs font-extrabold">
                     Score: {scrScore}
                   </span>
                   <span
-                    className={`px-3 py-1.5 rounded-xl text-xs font-extrabold font-mono ${
+                    className={`whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-extrabold font-mono ${
                       scrTime <= 10 ? 'bg-red-100 text-red-700' : 'bg-blue-50 text-brand-primary dark:bg-blue-950/60 dark:text-blue-300'
                     }`}
                   >
@@ -359,13 +362,13 @@ export default function GamesArenaPage() {
                 </div>
               ) : (
                 <div className="space-y-5">
-                  <div className="flex flex-wrap justify-center gap-2 py-4">
+                  <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 py-4">
                     {scrLetters.map((letter, idx) => (
                       <button
                         key={`${letter}-${idx}`}
                         type="button"
                         onClick={() => setScrGuess((g) => g + letter)}
-                        className="w-11 h-12 rounded-2xl bg-brand-primary hover:bg-brand-navy text-white text-lg font-extrabold shadow-sm active:scale-95 transition"
+                        className="w-9 h-10 sm:w-11 sm:h-12 rounded-xl bg-brand-primary hover:bg-brand-navy text-white text-base sm:text-lg font-extrabold shadow-sm active:scale-95 transition"
                       >
                         {letter}
                       </button>
@@ -383,7 +386,7 @@ export default function GamesArenaPage() {
                     </button>
                   </div>
 
-                  <form onSubmit={handleScrambleCheck} className="flex gap-2">
+                  <form onSubmit={handleScrambleCheck} className="flex flex-col sm:flex-row gap-2">
                     <input
                       type="text"
                       value={scrGuess}
@@ -392,7 +395,7 @@ export default function GamesArenaPage() {
                         setScrFeedback(null);
                       }}
                       placeholder="Type the word..."
-                      className={`flex-1 rounded-2xl border-2 px-4 py-3 text-center text-base font-extrabold tracking-widest uppercase focus:outline-none ${
+                      className={`w-full min-w-0 flex-1 rounded-xl border-2 px-4 py-3 text-center text-base font-extrabold tracking-widest uppercase focus:outline-none ${
                         scrFeedback === 'correct'
                           ? 'border-brand-emerald bg-emerald-50 dark:bg-emerald-950/40'
                           : scrFeedback === 'wrong'
@@ -400,20 +403,22 @@ export default function GamesArenaPage() {
                           : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800'
                       }`}
                     />
-                    <button
-                      type="submit"
-                      className="px-5 py-3 rounded-2xl bg-brand-gold hover:bg-amber-300 text-brand-navy text-sm font-extrabold"
-                    >
-                      Check
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setScrGuess('')}
-                      className="px-3 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-500"
-                      title="Clear"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                    </button>
+                    <div className="flex gap-2 shrink-0">
+                      <button
+                        type="submit"
+                        className="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-brand-gold hover:bg-amber-300 text-brand-navy text-sm font-extrabold"
+                      >
+                        Check
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setScrGuess('')}
+                        className="px-3 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500"
+                        title="Clear"
+                      >
+                        <RotateCcw className="w-4 h-4" />
+                      </button>
+                    </div>
                   </form>
                 </div>
               )}
@@ -423,12 +428,12 @@ export default function GamesArenaPage() {
           {/* 2. SENTENCE BUILDER */}
           {activeGame === 'sentence' && (
             <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex flex-wrap items-start sm:items-center justify-between gap-2.5">
+                <div className="min-w-0">
                   <h2 className="text-lg font-extrabold">Sentence Builder</h2>
                   <p className="text-xs text-slate-500">Tap the shuffled word tiles in order to build natural English.</p>
                 </div>
-                <span className="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-brand-gold text-xs font-extrabold">
+                <span className="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-brand-gold text-xs font-extrabold">
                   Round {sbIdx + 1}/{games.sentenceBuilder.length} • {sbScore} pts
                 </span>
               </div>
@@ -507,22 +512,22 @@ export default function GamesArenaPage() {
           {/* 3. 60-SECOND SPEED QUIZ */}
           {activeGame === 'speed' && (
             <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex flex-wrap items-start sm:items-center justify-between gap-2.5">
+                <div className="min-w-0">
                   <h2 className="text-lg font-extrabold">60-Second Speed Quiz</h2>
                   <p className="text-xs text-slate-500">Answer fast to build up to a 3x combo multiplier!</p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   {sqCombo >= 2 && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-100 text-orange-700 text-xs font-extrabold">
+                    <span className="whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-100 text-orange-700 text-xs font-extrabold">
                       <Flame className="w-3.5 h-3.5" />
                       {sqCombo}x Combo
                     </span>
                   )}
-                  <span className="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-brand-gold text-xs font-extrabold">
+                  <span className="whitespace-nowrap px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-brand-gold text-xs font-extrabold">
                     {sqScore} pts
                   </span>
-                  <span className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300 text-xs font-extrabold font-mono">
+                  <span className="whitespace-nowrap px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300 text-xs font-extrabold font-mono">
                     00:{String(sqTime).padStart(2, '0')}
                   </span>
                 </div>
@@ -579,13 +584,13 @@ export default function GamesArenaPage() {
         </div>
 
         {/* Live Group Leaderboard */}
-        <aside className="lg:col-span-4 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-card space-y-4 h-fit">
-          <div className="flex items-center justify-between">
+        <aside className="min-w-0 lg:col-span-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-card space-y-4 h-fit">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-base font-extrabold flex items-center gap-2">
-              <Crown className="w-5 h-5 text-brand-gold" />
+              <Crown className="w-5 h-5 text-brand-gold shrink-0" />
               Group Leaderboard
             </h3>
-            <span className="text-xs font-bold text-slate-400">B1-Evening</span>
+            <span className="text-xs font-bold text-slate-400 shrink-0 whitespace-nowrap">B1-Evening</span>
           </div>
 
           <div className="space-y-2.5">
@@ -618,10 +623,10 @@ export default function GamesArenaPage() {
                       <p className="text-xs font-bold truncate">
                         {stu.name} {isMe ? '(You)' : ''}
                       </p>
-                      <p className="text-[10px] text-slate-500">🔥 {stu.streak}d streak</p>
+                      <p className="text-[10px] text-slate-500">{stu.streak}d streak</p>
                     </div>
                   </div>
-                  <span className="text-xs font-extrabold text-brand-primary dark:text-brand-gold">
+                  <span className="shrink-0 whitespace-nowrap text-xs font-extrabold text-brand-primary dark:text-brand-gold tabular-nums">
                     {stu.xp.toLocaleString()} XP
                   </span>
                 </div>

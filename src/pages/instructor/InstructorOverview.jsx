@@ -17,6 +17,7 @@ export default function InstructorOverview() {
     currentInstructor,
     setInstructorTab,
     sendEncouragement,
+    tr,
   } = useApp();
 
   const [sentIds, setSentIds] = useState([]);
@@ -41,10 +42,10 @@ export default function InstructorOverview() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold">
-            Instructor Hub — {currentInstructor?.name}
+            {tr.instructorPages.hubTitle} — {currentInstructor?.name}
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Manage groups, publish live Next-Session Prep, take attendance, and grade work.
+            {tr.instructorPages.hubSub}
           </p>
         </div>
 
@@ -85,7 +86,7 @@ export default function InstructorOverview() {
               key={grp.id}
               className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-card flex flex-col justify-between space-y-4"
             >
-              <div className="flex items-start justify-between">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-brand-gold text-xs font-extrabold">
                     Level {grp.level}
@@ -129,8 +130,8 @@ export default function InstructorOverview() {
       </div>
 
       {/* Student Alerts */}
-      <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-4">
-        <div className="flex items-center justify-between">
+      <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-extrabold flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-brand-coral" />

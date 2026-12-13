@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Award, CheckCircle2, RotateCcw, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, RotateCcw, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { AnimatedProgressBar } from '../../components/common/MotionPrimitives';
 
@@ -44,7 +44,7 @@ const LEVEL_RESULTS = [
 ];
 
 export default function PlacementTestModal({ open, onClose }) {
-  const { data, setActiveRole, showToast } = useApp();
+  const { data, setActiveRole, showToast, tr } = useApp();
   const questions = data.placementQuestions || [];
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -80,8 +80,11 @@ export default function PlacementTestModal({ open, onClose }) {
 
   const handleStartStudentDemo = () => {
     onClose();
-    setActiveRole('student');
-    showToast(`Welcome to EFE! Recommended track: ${result.level} (${result.title})`, 'gold');
+    setActiveRole('login');
+    showToast(
+      `Recommended track: ${result.level} (${result.title}) — Sign in with student@efe.com / 123456`,
+      'gold'
+    );
   };
 
   return (
@@ -92,23 +95,23 @@ export default function PlacementTestModal({ open, onClose }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/50"
             onClick={onClose}
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 12 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="relative z-10 w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="relative z-10 w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-elevated overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 bg-efe-hero text-white">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#0F172A] text-white">
               <div className="flex items-center gap-2.5">
-                <Sparkles className="w-5 h-5 text-brand-gold" />
+                <Award className="w-5 h-5 text-brand-gold" />
                 <div>
-                  <h3 className="text-sm sm:text-base font-bold">2-Minute Free Placement Test</h3>
-                  <p className="text-xs text-blue-100 font-arabic">اختبار تحديد مستوى سريع من A1 لـ C1</p>
+                  <h3 className="text-sm sm:text-base font-bold">{tr.landing.placement.title}</h3>
+                  <p className="text-xs text-blue-100 font-arabic">{tr.landing.placement.subtitle}</p>
                 </div>
               </div>
               <button
@@ -141,7 +144,9 @@ export default function PlacementTestModal({ open, onClose }) {
                   >
                     <div className="flex items-center justify-between text-xs font-bold">
                       <span className="text-slate-500 dark:text-slate-400">
-                        Question {step + 1} of {questions.length}
+                        {tr.landing.placement.questionOf
+                          .replace('{n}', String(step + 1))
+                          .replace('{total}', String(questions.length))}
                       </span>
                       <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-primary dark:text-blue-300">
                         CEFR Check: {currentQ.levelTag}
@@ -189,7 +194,7 @@ export default function PlacementTestModal({ open, onClose }) {
                         onClick={() => setStep((s) => Math.max(0, s - 1))}
                         className="px-4 py-2 rounded-full text-sm font-semibold text-slate-500 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
                       >
-                        Back
+                        {tr.landing.placement.back}
                       </button>
                       <motion.button
                         type="button"
@@ -198,7 +203,9 @@ export default function PlacementTestModal({ open, onClose }) {
                         onClick={handleNext}
                         className="inline-flex items-center gap-2 rounded-full bg-brand-primary hover:bg-brand-navy disabled:opacity-40 text-white px-6 py-2.5 text-sm font-bold transition shadow"
                       >
-                        {step + 1 === questions.length ? 'See My CEFR Level' : 'Next Question'}
+                        {step + 1 === questions.length
+                          ? tr.landing.placement.finish
+                          : tr.landing.placement.next}
                         <ArrowRight className="w-4 h-4" />
                       </motion.button>
                     </div>
@@ -211,10 +218,10 @@ export default function PlacementTestModal({ open, onClose }) {
                     className="text-center space-y-5 py-2"
                   >
                     <motion.div
-                      initial={{ scale: 0.6, rotate: -8 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                      className={`mx-auto w-20 h-20 rounded-3xl bg-gradient-to-br ${result.color} text-white flex flex-col items-center justify-center shadow-lg`}
+                      initial={{ scale: 0.9, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                      className="mx-auto w-20 h-20 rounded-2xl bg-[#1D35B3] text-white flex flex-col items-center justify-center shadow-sm"
                     >
                       <Award className="w-6 h-6 text-brand-gold mb-0.5" />
                       <span className="text-2xl font-extrabold">{result.level}</span>
@@ -235,10 +242,9 @@ export default function PlacementTestModal({ open, onClose }) {
                     <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
                       <motion.button
                         type="button"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.97 }}
+                        whileTap={{ scale: 0.98 }}
                         onClick={handleStartStudentDemo}
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-brand-gold hover:bg-amber-400 text-brand-navy px-5 py-3 text-sm font-extrabold transition shadow-gold-glow"
+                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#1D35B3] hover:bg-[#16288A] text-white px-5 py-3 text-sm font-bold transition"
                       >
                         Explore Student Dashboard ({result.level})
                         <ArrowRight className="w-4 h-4" />
@@ -246,7 +252,7 @@ export default function PlacementTestModal({ open, onClose }) {
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                       >
                         <RotateCcw className="w-4 h-4" />
                         Retake

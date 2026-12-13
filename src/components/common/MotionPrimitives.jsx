@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 export function PageTransition({ children, className = '' }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10, scale: 0.995 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -8, scale: 0.995 }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16, ease: 'easeOut' }}
       className={className}
     >
       {children}
@@ -77,7 +77,7 @@ export function StaggerItem({ children, className = '' }) {
 export function AnimatedProgressBar({
   percent = 0,
   trackClass = 'bg-slate-200 dark:bg-slate-700',
-  barClass = 'bg-gradient-to-r from-brand-primary to-brand-emerald',
+  barClass = 'bg-[#1D35B3] dark:bg-[#FBBF24]',
   heightClass = 'h-2.5',
 }) {
   const clamped = Math.max(0, Math.min(100, percent));
@@ -86,7 +86,7 @@ export function AnimatedProgressBar({
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: `${clamped}%` }}
-        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
         className={`h-full rounded-full ${barClass}`}
       />
     </div>
@@ -129,36 +129,6 @@ export function AudioEqualizer({
           />
         );
       })}
-    </div>
-  );
-}
-
-export function AmbientHeroBlobs() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <motion.div
-        animate={{
-          x: [0, 24, -12, 0],
-          y: [0, -18, 12, 0],
-          scale: [1, 1.08, 0.96, 1],
-        }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-24 -right-20 w-96 h-96 rounded-full bg-brand-gold/20 blur-3xl"
-      />
-      <motion.div
-        animate={{
-          x: [0, -20, 14, 0],
-          y: [0, 20, -14, 0],
-          scale: [1, 0.95, 1.08, 1],
-        }}
-        transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-[#3B82F6]/25 blur-3xl"
-      />
-      <motion.div
-        animate={{ opacity: [0.25, 0.45, 0.25] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-white/10 blur-3xl"
-      />
     </div>
   );
 }

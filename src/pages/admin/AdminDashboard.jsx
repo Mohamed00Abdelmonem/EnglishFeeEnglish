@@ -83,6 +83,7 @@ export default function AdminDashboard() {
     togglePlatformSetting,
     postAnnouncement,
     deleteAnnouncement,
+    tr,
   } = useApp();
 
   // Filters & Forms
@@ -110,14 +111,14 @@ export default function AdminDashboard() {
   const [annAudience, setAnnAudience] = useState('All Users');
 
   const navItems = [
-    { id: 'kpis', label: 'Executive Overview', shortLabel: 'Overview', icon: BarChart3 },
-    { id: 'groups', label: 'Batches & Groups', shortLabel: 'Batches', icon: Layers },
-    { id: 'users', label: 'Users & Roles', shortLabel: 'Users', icon: Users },
-    { id: 'oversight', label: 'Content & System', shortLabel: 'Control', icon: Settings2 },
+    { id: 'kpis', label: tr.adminNav.kpis, shortLabel: tr.adminNav.kpisShort, icon: BarChart3 },
+    { id: 'groups', label: tr.adminNav.groups, shortLabel: tr.adminNav.groupsShort, icon: Layers },
+    { id: 'users', label: tr.adminNav.users, shortLabel: tr.adminNav.usersShort, icon: Users },
+    { id: 'oversight', label: tr.adminNav.oversight, shortLabel: tr.adminNav.oversightShort, icon: Settings2 },
     {
       id: 'announcements',
-      label: 'Announcements',
-      shortLabel: 'Notices',
+      label: tr.adminNav.announcements,
+      shortLabel: tr.adminNav.announcementsShort,
       icon: Megaphone,
       badge: data.announcements.length,
     },
@@ -223,8 +224,8 @@ export default function AdminDashboard() {
 
   return (
     <DashboardShell
-      roleLabel="Admin Executive Console"
-      roleSubtitle="Full Platform Oversight"
+      roleLabel={tr.adminNav.roleLabel}
+      roleSubtitle={tr.adminNav.roleSubtitle}
       navItems={navItems}
       activeTab={adminTab}
       onTabChange={setAdminTab}
@@ -238,7 +239,7 @@ export default function AdminDashboard() {
             <div>
               <h1 className="text-2xl font-extrabold flex items-center gap-2">
                 <ShieldCheck className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-                Platform Executive Overview
+                {tr.adminPages.kpisTitle}
               </h1>
               <p className="text-sm text-slate-500 font-arabic">
                 رؤية شاملة للمنصة بالكامل: الطلاب، المدرسين، الدفعات، الالتزام، وحجم المحتوى
@@ -336,8 +337,8 @@ export default function AdminDashboard() {
 
           {/* Instructor Workload & Performance + Flagged Students */}
           <div className="grid lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-extrabold">Instructors Oversight Snapshot</h2>
                 <button
                   type="button"
@@ -348,7 +349,7 @@ export default function AdminDashboard() {
                 </button>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+                <table className="w-full min-w-[520px] text-left text-xs">
                   <thead className="text-slate-400 uppercase border-b border-slate-100 dark:border-slate-800">
                     <tr>
                       <th className="py-2.5">Instructor</th>
@@ -401,8 +402,8 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-3">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-base font-extrabold flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 text-brand-coral" />
                   Platform Risk Watch ({flaggedStudents.length})
@@ -439,7 +440,7 @@ export default function AdminDashboard() {
           <div>
             <h1 className="text-2xl font-extrabold flex items-center gap-2">
               <Layers className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-              Batches & Groups Overview
+              {tr.adminPages.groupsTitle}
             </h1>
             <p className="text-sm text-slate-500">
               Create cohorts, monitor capacity & health, and reassign instructors across batches.
@@ -607,7 +608,7 @@ export default function AdminDashboard() {
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-extrabold">Users & Access Control</h1>
+              <h1 className="text-2xl font-extrabold">{tr.adminPages.usersTitle}</h1>
               <p className="text-sm text-slate-500">
                 Enroll or suspend students, change levels/batches, and manage instructors.
               </p>
@@ -689,8 +690,78 @@ export default function AdminDashboard() {
             </button>
           </form>
 
-          {/* Students Table */}
-          <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-card">
+          {/* Mobile Student Cards (< md) */}
+          <div className="md:hidden space-y-3">
+            {filteredStudents.map((stu) => {
+              const isSuspended = stu.status === 'suspended';
+              return (
+                <div
+                  key={stu.id}
+                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-card space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-extrabold text-sm truncate">{stu.name}</p>
+                      <p className="text-xs text-slate-400 truncate">{stu.email}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        updateStudent(stu.id, {
+                          status: isSuspended ? 'active' : 'suspended',
+                        })
+                      }
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold shrink-0 ${
+                        isSuspended ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'
+                      }`}
+                    >
+                      {isSuspended ? 'Suspended' : 'Active'}
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <select
+                      value={stu.level}
+                      onChange={(e) => updateStudent(stu.id, { level: e.target.value })}
+                      className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-bold"
+                    >
+                      {['A1', 'A2', 'B1', 'B2', 'C1'].map((l) => (
+                        <option key={l} value={l}>
+                          Level {l}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      value={stu.groupId}
+                      onChange={(e) => updateStudent(stu.id, { groupId: e.target.value })}
+                      className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-2 text-xs font-semibold"
+                    >
+                      {groups.map((g) => (
+                        <option key={g.id} value={g.id}>
+                          {g.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                    <span className="font-bold text-slate-500">
+                      {stu.xp} XP • {stu.avgScore}%
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => deleteStudent(stu.id)}
+                      className="inline-flex items-center gap-1 text-brand-coral font-bold"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop Students Table (md+) */}
+          <div className="hidden md:block rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-card">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 uppercase text-[11px] font-bold">
                 <tr>
@@ -819,7 +890,7 @@ export default function AdminDashboard() {
                     className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3"
                   >
                     <div>
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-extrabold">{inst.name}</p>
                         <button
                           type="button"
@@ -864,7 +935,7 @@ export default function AdminDashboard() {
           <div>
             <h1 className="text-2xl font-extrabold flex items-center gap-2">
               <Settings2 className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-              Content Radar & System Controls
+              {tr.adminPages.oversightTitle}
             </h1>
             <p className="text-sm text-slate-500 font-arabic">
               نظرة عامة على كل المحتوى المنشور في المنصة + التحكم في صلاحيات ومميزات السيستم
@@ -883,7 +954,7 @@ export default function AdminDashboard() {
               return (
                 <div
                   key={c.label}
-                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-card flex items-center justify-between"
+                  className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-card flex flex-wrap items-center justify-between gap-2"
                 >
                   <div>
                     <p className="text-xs font-bold text-slate-500">{c.label}</p>
@@ -897,7 +968,7 @@ export default function AdminDashboard() {
 
           <div className="grid lg:grid-cols-12 gap-6">
             {/* Global System Feature Switches */}
-            <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-4">
+            <div className="min-w-0 lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card space-y-4">
               <h2 className="text-base font-extrabold">Global Platform Controls</h2>
               <div className="space-y-3">
                 {SYSTEM_TOGGLES.map((item) => {
@@ -932,7 +1003,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* High-Level Content Moderation Radar */}
-            <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-card space-y-4">
+            <div className="min-w-0 lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card space-y-4">
               <h2 className="text-base font-extrabold">Published Content Moderation Feed</h2>
               <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
                 {videos.map((v) => (
@@ -1014,7 +1085,7 @@ export default function AdminDashboard() {
           <div>
             <h1 className="text-2xl font-extrabold flex items-center gap-2">
               <Megaphone className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
-              Global Platform Announcements
+              {tr.adminPages.announcementsTitle}
             </h1>
             <p className="text-sm text-slate-500">
               Announcements published here broadcast immediately across Student & Instructor dashboards.
