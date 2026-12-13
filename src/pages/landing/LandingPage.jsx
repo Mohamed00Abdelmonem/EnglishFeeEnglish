@@ -160,24 +160,24 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-brand-surface dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-      {/* Warm Ivory Translucent Navbar */}
-      <header className="sticky top-0 z-40 bg-efe-nav backdrop-blur-md border-b border-[#EAE2D3] dark:border-slate-800 text-[#111827] dark:text-white">
+      {/* Frosted Cool White Navbar Harmonized with EFE Blue Logo */}
+      <header className="sticky top-0 z-40 bg-efe-nav backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 text-slate-900 dark:text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-7 min-w-0">
             <a href="#" className="shrink-0 flex items-center">
               <EfeLogo size="xs" variant="badge" />
             </a>
             <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
-              <a href="#features" className="hover:text-[#111827] dark:hover:text-white transition">
+              <a href="#features" className="hover:text-[#1D35B3] dark:hover:text-white transition">
                 {tr.landing.nav.features}
               </a>
-              <a href="#levels" className="hover:text-[#111827] dark:hover:text-white transition">
+              <a href="#levels" className="hover:text-[#1D35B3] dark:hover:text-white transition">
                 {tr.landing.nav.levels}
               </a>
-              <a href="#methodology" className="hover:text-[#111827] dark:hover:text-white transition">
+              <a href="#methodology" className="hover:text-[#1D35B3] dark:hover:text-white transition">
                 {tr.landing.nav.methodology}
               </a>
-              <a href="#reviews" className="hover:text-[#111827] dark:hover:text-white transition">
+              <a href="#reviews" className="hover:text-[#1D35B3] dark:hover:text-white transition">
                 {tr.landing.nav.reviews}
               </a>
             </nav>
@@ -198,7 +198,7 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={() => setActiveRole('login')}
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 rounded-xl bg-[#111827] hover:bg-slate-800 text-white dark:bg-[#FBBF24] dark:hover:bg-amber-300 dark:text-[#111827] px-4 text-xs font-bold transition"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 rounded-xl bg-[#1D35B3] hover:bg-[#16288A] text-white dark:bg-[#FBBF24] dark:hover:bg-amber-300 dark:text-[#0F172A] px-4 text-xs font-bold transition"
             >
               {tr.auth.signInBtn}
               <ArrowRight className="w-3.5 h-3.5" />
@@ -222,19 +222,19 @@ export default function LandingPage() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden overflow-hidden border-t border-[#EAE2D3] dark:border-slate-800 bg-[#FFFDF9] dark:bg-slate-950"
+              className="lg:hidden overflow-hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
             >
               <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                <a href="#features" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
+                <a href="#features" onClick={() => setMobileNavOpen(false)} className="hover:text-[#1D35B3] dark:hover:text-white">
                   {tr.landing.nav.features}
                 </a>
-                <a href="#levels" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
+                <a href="#levels" onClick={() => setMobileNavOpen(false)} className="hover:text-[#1D35B3] dark:hover:text-white">
                   {tr.landing.nav.levels}
                 </a>
-                <a href="#methodology" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
+                <a href="#methodology" onClick={() => setMobileNavOpen(false)} className="hover:text-[#1D35B3] dark:hover:text-white">
                   {tr.landing.nav.methodology}
                 </a>
-                <a href="#reviews" onClick={() => setMobileNavOpen(false)} className="hover:text-[#111827] dark:hover:text-white">
+                <a href="#reviews" onClick={() => setMobileNavOpen(false)} className="hover:text-[#1D35B3] dark:hover:text-white">
                   {tr.landing.nav.reviews}
                 </a>
                 <button
@@ -243,7 +243,7 @@ export default function LandingPage() {
                     setMobileNavOpen(false);
                     setActiveRole('login');
                   }}
-                  className="rounded-xl bg-[#111827] dark:bg-[#FBBF24] text-white dark:text-[#111827] px-3.5 py-1.5 font-bold"
+                  className="rounded-xl bg-[#1D35B3] dark:bg-[#FBBF24] text-white dark:text-[#0F172A] px-3.5 py-1.5 font-bold"
                 >
                   {tr.auth.signInBtn}
                 </button>
@@ -253,8 +253,8 @@ export default function LandingPage() {
         </AnimatePresence>
       </header>
 
-      {/* Luminous Warm Ivory + Matte Charcoal Hero Section */}
-      <section className="bg-efe-stage border-b border-[#EAE2D3] dark:border-slate-800 py-10 sm:py-16 lg:py-20 overflow-x-clip">
+      {/* Airy Ice-Blue Mist + EFE Cobalt & Gold Hero Section */}
+      <section className="bg-efe-stage border-b border-[#DCE6F9] dark:border-slate-800 py-10 sm:py-16 lg:py-20 overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -262,19 +262,19 @@ export default function LandingPage() {
             transition={{ duration: 0.35, ease: 'easeOut' }}
             className="min-w-0 lg:col-span-6 space-y-5 sm:space-y-6"
           >
-            <div className="inline-flex items-center rounded-full bg-amber-100/90 border border-amber-300/60 text-amber-900 dark:bg-amber-400/15 dark:border-amber-400/30 dark:text-[#FBBF24] px-3.5 py-1.5 text-[11px] sm:text-xs font-bold">
+            <div className="inline-flex items-center rounded-full bg-[#EEF2FF] border border-[#1D35B3]/20 text-[#1D35B3] dark:bg-blue-950/60 dark:border-blue-400/25 dark:text-[#FBBF24] px-3.5 py-1.5 text-[11px] sm:text-xs font-bold">
               <span>{tr.landing.hero.eyebrow}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.15] tracking-tight text-[#111827] dark:text-white">
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.15] tracking-tight text-slate-950 dark:text-white">
               {tr.landing.hero.title1}
-              <span className="inline-block text-[#B45309] dark:text-[#FBBF24] mt-1.5 relative pb-2">
+              <span className="inline-block text-[#1D35B3] dark:text-[#60A5FA] mt-1.5 relative pb-2">
                 {tr.landing.hero.title2}
                 <svg
                   viewBox="0 0 260 12"
                   fill="none"
                   aria-hidden="true"
-                  className="w-44 sm:w-64 h-3 mt-1 text-[#F59E0B]"
+                  className="w-44 sm:w-64 h-3 mt-1 text-[#FBBF24]"
                 >
                   <path
                     d="M3 8.5C68 2.5 182 2 257 7.5"
@@ -296,7 +296,7 @@ export default function LandingPage() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setPlacementOpen(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#111827] px-6 sm:px-7 py-3.5 text-sm sm:text-base font-extrabold transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#0F172A] px-6 sm:px-7 py-3.5 text-sm sm:text-base font-extrabold transition"
               >
                 {tr.landing.hero.primaryCta}
                 <ArrowRight className="w-4 h-4" />
@@ -307,7 +307,7 @@ export default function LandingPage() {
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setActiveRole('login')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#111827] hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/20 dark:border dark:border-white/20 px-6 sm:px-7 py-3.5 text-sm sm:text-base font-bold transition"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D35B3] hover:bg-[#16288A] text-white dark:bg-white/10 dark:hover:bg-white/20 dark:border dark:border-white/20 px-6 sm:px-7 py-3.5 text-sm sm:text-base font-bold transition"
               >
                 <Play className="w-4 h-4 text-[#FBBF24] fill-[#FBBF24]" />
                 {tr.auth.signInBtn}
@@ -335,14 +335,14 @@ export default function LandingPage() {
                 {['OH', 'MT', 'YA', 'HM'].map((initials, i) => (
                   <span
                     key={initials}
-                    className={`w-7 h-7 rounded-full border-2 border-[#FFFDF8] dark:border-[#111318] text-[10px] font-extrabold flex items-center justify-center ${
+                    className={`w-7 h-7 rounded-full border-2 border-white dark:border-[#0D1324] text-[10px] font-extrabold flex items-center justify-center ${
                       i === 0
-                        ? 'bg-[#FBBF24] text-[#111827]'
+                        ? 'bg-[#FBBF24] text-[#0F172A]'
                         : i === 1
                         ? 'bg-emerald-500 text-white'
                         : i === 2
                         ? 'bg-[#1D35B3] text-white'
-                        : 'bg-slate-800 text-white'
+                        : 'bg-sky-600 text-white'
                     }`}
                   >
                     {initials}
@@ -350,8 +350,8 @@ export default function LandingPage() {
                 ))}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold tabular-nums">
-                <span className="text-[#B45309] dark:text-[#FBBF24] font-extrabold">+2,400</span> active learners ·{' '}
-                <span className="text-[#111827] dark:text-white font-bold">4.9/5</span>
+                <span className="text-[#1D35B3] dark:text-[#FBBF24] font-extrabold">+2,400</span> active learners ·{' '}
+                <span className="text-slate-900 dark:text-white font-bold">4.9/5</span>
               </p>
             </div>
           </motion.div>
@@ -363,7 +363,7 @@ export default function LandingPage() {
             transition={{ duration: 0.4, delay: 0.08, ease: 'easeOut' }}
             className="min-w-0 lg:col-span-6"
           >
-            <div className="rounded-2xl overflow-hidden border border-[#EAE2D3] dark:border-slate-800 shadow-elevated bg-white dark:bg-slate-900">
+            <div className="rounded-2xl overflow-hidden border border-[#DCE6F9] dark:border-slate-800 shadow-elevated bg-white dark:bg-slate-900">
               {/* Top Photographic Stage with Live Readiness Overlay */}
               <div className="relative">
                 <img
@@ -371,19 +371,19 @@ export default function LandingPage() {
                   alt="Students practicing live English conversation"
                   className="w-full aspect-[16/10] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#14171F]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
 
                 {/* Interactive Floating Readiness Pill */}
                 <button
                   type="button"
                   onClick={() => setPreviewStepDone((v) => !v)}
-                  className="absolute top-3 start-3 end-3 sm:end-auto sm:w-72 text-start rounded-xl bg-white/95 dark:bg-[#111318]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/15 p-3 space-y-2 shadow-soft hover:border-[#F59E0B]/60 transition"
+                  className="absolute top-3 start-3 end-3 sm:end-auto sm:w-72 text-start rounded-xl bg-white/95 dark:bg-[#0F172A]/90 backdrop-blur-md border border-[#DCE6F9] dark:border-white/15 p-3 space-y-2 shadow-soft hover:border-[#1D35B3]/50 transition"
                 >
                   <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                    <span className="text-[#B45309] dark:text-[#FBBF24] truncate">
+                    <span className="text-[#1D35B3] dark:text-[#FBBF24] truncate">
                       Session #14 · {tr.landing.hero.readiness}
                     </span>
-                    <span className="text-[#111827] dark:text-white tabular-nums shrink-0">
+                    <span className="text-slate-900 dark:text-white tabular-nums shrink-0">
                       {previewStepDone ? '75%' : '50%'}
                     </span>
                   </div>
@@ -391,11 +391,11 @@ export default function LandingPage() {
                     percent={previewStepDone ? 75 : 50}
                     heightClass="h-1.5"
                     trackClass="bg-slate-200 dark:bg-white/15"
-                    barClass="bg-gradient-to-r from-[#F59E0B] to-emerald-500"
+                    barClass="bg-gradient-to-r from-[#1D35B3] to-emerald-500"
                   />
                   <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300">
                     <span dir="ltr" className="truncate">Polite Restaurant Phrases</span>
-                    <span className="text-[#111827] dark:text-[#FBBF24] font-bold shrink-0">
+                    <span className="text-[#1D35B3] dark:text-[#FBBF24] font-bold shrink-0">
                       {previewStepDone
                         ? lang === 'sa'
                           ? 'جاهز ✓'
@@ -412,8 +412,8 @@ export default function LandingPage() {
                 </button>
               </div>
 
-              {/* Anchored Matte Charcoal Audio Phrase Bar */}
-              <div className="bg-[#14171F] text-white p-4 sm:p-5 space-y-3">
+              {/* Anchored Deep Slate-Blue Audio Phrase Bar */}
+              <div className="bg-[#0F172A] text-white p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#FBBF24]">
@@ -432,7 +432,7 @@ export default function LandingPage() {
                     onClick={handlePlayPreviewWord}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                       speakingWord
-                        ? 'bg-[#FBBF24] text-[#111827]'
+                        ? 'bg-[#FBBF24] text-[#0F172A]'
                         : 'bg-white/10 hover:bg-white/20 border border-white/15 text-white'
                     }`}
                   >
@@ -869,7 +869,7 @@ export default function LandingPage() {
       </section>
 
       {/* Reviews */}
-      <section id="reviews" className="bg-[#111318] text-white py-16">
+      <section id="reviews" className="bg-[#0F172A] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-gold">
@@ -908,22 +908,22 @@ export default function LandingPage() {
             ))}
           </StaggerContainer>
 
-          {/* Final Warm Ivory CTA Banner */}
-          <div className="mt-12 rounded-2xl bg-efe-stage border border-[#EAE2D3] dark:border-slate-800 p-7 sm:p-10 shadow-elevated flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          {/* Final Airy Ice-Blue CTA Banner */}
+          <div className="mt-12 rounded-2xl bg-efe-stage border border-[#DCE6F9] dark:border-slate-800 p-7 sm:p-10 shadow-elevated flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#1D35B3] dark:text-[#FBBF24]">
                 {tr.landing.hero.eyebrow}
               </p>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] dark:text-white">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">
                 {tr.landing.hero.title1}{' '}
-                <span className="text-[#B45309] dark:text-[#FBBF24]">{tr.landing.hero.title2}</span>
+                <span className="text-[#1D35B3] dark:text-[#60A5FA]">{tr.landing.hero.title2}</span>
               </h3>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPlacementOpen(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#111827] px-6 py-3.5 text-sm font-extrabold transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#0F172A] px-6 py-3.5 text-sm font-extrabold transition"
               >
                 {tr.landing.hero.primaryCta}
                 <ArrowRight className="w-4 h-4" />
@@ -931,7 +931,7 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => setActiveRole('login')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#111827] hover:bg-slate-800 text-white dark:bg-white/10 dark:hover:bg-white/20 dark:border dark:border-white/20 px-6 py-3.5 text-sm font-bold transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D35B3] hover:bg-[#16288A] text-white dark:bg-white/10 dark:hover:bg-white/20 dark:border dark:border-white/20 px-6 py-3.5 text-sm font-bold transition"
               >
                 {tr.auth.signInBtn}
               </button>

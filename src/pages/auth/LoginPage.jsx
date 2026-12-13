@@ -54,13 +54,13 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-[#FAFAFA] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       {/* Editorial Photographic Left Panel (Desktop) */}
-      <aside className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-[#111318] text-white p-10 flex-col justify-between border-e border-slate-800">
+      <aside className="hidden lg:flex lg:col-span-5 relative overflow-hidden bg-[#0F172A] text-white p-10 flex-col justify-between border-e border-slate-800">
         <img
           src="/images/landing/hero-efe.png"
           alt="EFE Live English Learning"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-[#111318]/80" />
+        <div className="absolute inset-0 bg-[#0F172A]/80" />
 
         <div className="relative z-10">
           <EfeLogo size="md" variant="onBlue" />
@@ -129,13 +129,13 @@ export default function LoginPage() {
           <div className="w-full max-w-md space-y-6">
             {/* Mobile Photographic Brand Banner */}
             <div className="lg:hidden space-y-3">
-              <div className="h-32 rounded-xl overflow-hidden relative flex items-center px-5 bg-[#111318]">
+              <div className="h-32 rounded-xl overflow-hidden relative flex items-center px-5 bg-[#0F172A]">
                 <img
                   src="/images/landing/hero-efe.png"
                   alt="EFE"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-[#111318]/80" />
+                <div className="absolute inset-0 bg-[#0F172A]/80" />
                 <div className="relative z-10 flex items-center justify-between w-full gap-3">
                   <EfeLogo size="xs" variant="onBlue" />
                   <span className="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/35 text-[#FBBF24] text-[10px] font-bold">

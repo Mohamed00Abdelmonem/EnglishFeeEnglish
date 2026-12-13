@@ -1,24 +1,65 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
+  BookOpen,
   BookOpenCheck,
+  BookmarkPlus,
   CalendarCheck2,
   CheckCircle2,
   Circle,
   ClipboardList,
+  Gamepad2,
   ListChecks,
   Megaphone,
+  MessageSquare,
   MessageSquareHeart,
   PlayCircle,
+  RefreshCw,
+  Volume2,
   X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
   AnimatedProgressBar,
+  AudioEqualizer,
   StaggerContainer,
   StaggerItem,
 } from '../../components/common/MotionPrimitives';
+import { speakText, stopSpeech } from '../../utils/speech';
+
+const DAILY_PHRASES = [
+  {
+    phrase: 'Could I get the dressing on the side?',
+    meaning: 'Asking politely for sauce in a separate small dish.',
+    eg: 'يعني: "ممكن الصوص في طبق لوحده؟" — جملة طبيعية جداً في المطاعم.',
+    sa: 'يعني: "ممكن الصوص في صحن لحاله؟" — جملة طبيعية جداً بالمطاعم.',
+  },
+  {
+    phrase: 'Let’s play it by ear.',
+    meaning: 'Decide plans casually as things happen instead of fixing a strict schedule.',
+    eg: 'يعني: "خلينا نمشيها بالبركة / نشوف الظروف وقتها" بدل ما نقول خطة ثابتة.',
+    sa: 'يعني: "خلّنا نشوف حسب الظروف وقتها" بدون ما نربط أنفسنا بجدول.',
+  },
+  {
+    phrase: 'I’ll call it a day.',
+    meaning: 'Stop working or studying because you have done enough for today.',
+    eg: 'يعني: "كفاية شغل/مذاكرة النهاردة كده، هكمّل بكرة".',
+    sa: 'يعني: "نكتفي بهذا القدر اليوم ونكمّل بكرة".',
+  },
+  {
+    phrase: 'Would you mind giving me a hand?',
+    meaning: 'A friendly, polite way to ask someone for help.',
+    eg: 'يعني: "ممكن تساعدني ثواني بعد إذنك؟" بأسلوب مهذب ولطيف.',
+    sa: 'يعني: "ممكن تساعدني شوي لو تكرمت؟" بأسلوب مهذب ولطيف.',
+  },
+  {
+    phrase: 'That totally slipped my mind!',
+    meaning: 'Used when you completely forgot to do something.',
+    eg: 'يعني: "راحت من بالي خالص!" — أرقى بكتير من "I forgot".',
+    sa: 'يعني: "راحت عن بالي تماماً!" — أرقى وأطبيعي بكثير من "I forgot".',
+  },
+];
 
 export default function StudentOverview() {
   const {
@@ -30,9 +71,48 @@ export default function StudentOverview() {
     toggleChecklistItem,
     dismissedAnnouncementIds,
     dismissAnnouncement,
+    addNote,
+    addXp,
     tr,
     lang,
   } = useApp();
+
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [speakingPhrase, setSpeakingPhrase] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      stopSpeech();
+    };
+  }, []);
+
+  const currentPhrase = DAILY_PHRASES[phraseIdx % DAILY_PHRASES.length];
+  const studentXp = currentStudent?.xp || 0;
+  const xpLevel = Math.floor(studentXp / 500) + 1;
+  const xpInLevel = studentXp % 500;
+  const xpRemaining = 500 - xpInLevel;
+  const xpPercent = Math.round((xpInLevel / 500) * 100);
+
+  const handleListenPhrase = () => {
+    if (speakingPhrase) {
+      stopSpeech();
+      setSpeakingPhrase(false);
+      return;
+    }
+    setSpeakingPhrase(true);
+    speakText(currentPhrase.phrase, { onEnd: () => setSpeakingPhrase(false) });
+  };
+
+  const handleSaveDailyPhrase = () => {
+    addNote({
+      title: currentPhrase.phrase,
+      folder: 'Travel & Daily Life',
+      tags: ['#Phrases', '#Vocabulary'],
+      color: 'gold',
+      content: `${currentPhrase.meaning}\n${lang === 'sa' ? currentPhrase.sa : currentPhrase.eg}`,
+    });
+    addXp(10, 'Saved Phrase of the Day');
+  };
 
   const prep = data.sessionPrep;
   const completedPrepCount = (prep.completedSteps || []).filter(Boolean).length;
@@ -80,36 +160,62 @@ export default function StudentOverview() {
         </div>
       ))}
 
-      {/* Warm Ivory + Crisp Charcoal Student Hero Banner */}
-      <section className="rounded-2xl bg-efe-stage border border-[#EAE2D3] dark:border-slate-800 p-5 sm:p-7 shadow-elevated">
+      {/* Airy Ice-Blue Mist Student Hero Banner */}
+      <section className="rounded-2xl bg-efe-stage border border-[#DCE6F9] dark:border-slate-800 p-5 sm:p-7 shadow-elevated">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200/80 dark:bg-amber-400/15 dark:text-[#FBBF24] dark:border-amber-400/30 font-extrabold">
+              <span className="px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[#1D35B3] border border-[#1D35B3]/20 dark:bg-blue-950/60 dark:text-[#FBBF24] dark:border-blue-400/30 font-extrabold">
                 CEFR {currentStudent?.level}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-white/10 border border-[#E5DEC9] dark:border-white/15 text-slate-800 dark:text-slate-100 font-semibold tabular-nums">
+              <span className="px-2.5 py-1 rounded-full bg-white/95 dark:bg-white/10 border border-[#DCE6F9] dark:border-white/15 text-slate-800 dark:text-slate-100 font-semibold tabular-nums">
                 {currentStudent?.streak} {tr.common.dayStreak}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-white/90 dark:bg-white/10 border border-[#E5DEC9] dark:border-white/15 text-slate-900 dark:text-slate-100 font-bold tabular-nums">
+              <span className="px-2.5 py-1 rounded-full bg-white/95 dark:bg-white/10 border border-[#DCE6F9] dark:border-white/15 text-slate-900 dark:text-slate-100 font-bold tabular-nums">
                 {currentStudent?.xp?.toLocaleString()} XP
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
               {tr.studentOverview.welcome}, {currentStudent?.name?.split(' ')[0]}
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300 font-arabic">
               {tr.studentOverview.welcomeSub}
             </p>
+
+            {/* Compact XP Rank Progress Bar */}
+            <div className="pt-1.5 max-w-md space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span className="text-[#1D35B3] dark:text-[#FBBF24]">
+                  {lang === 'sa'
+                    ? `المستوى ${xpLevel}`
+                    : lang === 'eg'
+                    ? `ليفل ${xpLevel}`
+                    : `Rank Level ${xpLevel}`}
+                </span>
+                <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+                  {lang === 'sa'
+                    ? `باقي ${xpRemaining} XP على المستوى ${xpLevel + 1}`
+                    : lang === 'eg'
+                    ? `فاضل ${xpRemaining} XP وتطلع ليفل ${xpLevel + 1}`
+                    : `${xpRemaining} XP to Level ${xpLevel + 1}`}
+                </span>
+              </div>
+              <AnimatedProgressBar
+                percent={xpPercent}
+                heightClass="h-2"
+                trackClass="bg-[#DCE6F9] dark:bg-slate-800"
+                barClass="bg-gradient-to-r from-[#1D35B3] to-[#F59E0B]"
+              />
+            </div>
           </div>
 
           {/* High-Contrast Embedded Continue Card */}
-          <div className="md:w-80 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-4 shadow-soft border border-[#EAE2D3] dark:border-slate-800 space-y-3 shrink-0">
+          <div className="md:w-80 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-4 shadow-soft border border-[#DCE6F9] dark:border-slate-800 space-y-3 shrink-0">
             <div className="flex items-center justify-between text-xs">
               <span className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 {tr.studentOverview.continueLabel}
               </span>
-              <span className="font-extrabold text-[#111827] dark:text-[#FBBF24] tabular-nums">
+              <span className="font-extrabold text-[#1D35B3] dark:text-[#FBBF24] tabular-nums">
                 {prepReadiness}% {tr.studentOverview.ready}
               </span>
             </div>
@@ -118,13 +224,13 @@ export default function StudentOverview() {
               percent={prepReadiness}
               heightClass="h-2"
               trackClass="bg-slate-200 dark:bg-slate-700"
-              barClass="bg-[#111827] dark:bg-[#FBBF24]"
+              barClass="bg-[#1D35B3] dark:bg-[#FBBF24]"
             />
             <motion.button
               type="button"
               whileTap={{ scale: 0.98 }}
               onClick={() => setStudentTab('prep')}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#111827] py-2.5 text-xs font-extrabold transition"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#0F172A] py-2.5 text-xs font-extrabold transition"
             >
               {tr.studentOverview.resumePrep}
               <ArrowRight className="w-3.5 h-3.5" />
@@ -222,6 +328,90 @@ export default function StudentOverview() {
         </StaggerItem>
       </StaggerContainer>
 
+      {/* 3-Minute Quick Boosts (Anti-Boredom Micro-Missions) */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+            {lang === 'sa'
+              ? 'جرعات تعلّم سريعة (١–٣ دقائق)'
+              : lang === 'eg'
+              ? 'كبسولات مذاكرة سريعة من غير ملل (١–٣ دقايق)'
+              : '1–3 Minute Quick Boosts'}
+          </h2>
+          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            {lang === 'sa'
+              ? 'اختر نشاط خفيف الآن'
+              : lang === 'eg'
+              ? 'اختار حاجة خفيفة تسليك دلوقتي'
+              : 'Pick a light activity'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            {
+              tab: 'games',
+              time: lang === 'sa' ? '١ دقيقة' : lang === 'eg' ? '١ دقيقة' : '1 min',
+              title: lang === 'sa' ? 'لعبة كلمات سريعة' : lang === 'eg' ? 'لعبة كلمات سريعة' : '60s Word Game',
+              sub: lang === 'sa' ? 'اكسر الرقم القياسي' : lang === 'eg' ? 'العب واكسب XP بسرعة' : 'Fast XP & combo',
+              icon: Gamepad2,
+              accent: 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-[#FBBF24]',
+            },
+            {
+              tab: 'practice',
+              time: lang === 'sa' ? '٣ دقائق' : lang === 'eg' ? '٣ دقايق' : '3 min',
+              title: lang === 'sa' ? 'قصة قراءة قصيرة' : lang === 'eg' ? 'قصة قراءة قصيرة' : 'Short Reading Story',
+              sub: lang === 'sa' ? 'قراءة + سؤالين فهم' : lang === 'eg' ? 'اقرا وحل ٣ أسئلة' : 'Read & check understanding',
+              icon: BookOpen,
+              accent: 'bg-blue-50 text-[#1D35B3] dark:bg-blue-950/50 dark:text-blue-300',
+            },
+            {
+              tab: 'community',
+              time: lang === 'sa' ? '٢ دقيقة' : lang === 'eg' ? 'دقيقتين' : '2 min',
+              title: lang === 'sa' ? 'شات قروب مستواك' : lang === 'eg' ? 'شات جروب مستواك' : 'Level Group Chat',
+              sub: lang === 'sa' ? 'شارك بصوتك بالإنجليزي' : lang === 'eg' ? 'ابعت فويس بالانجلش' : 'Drop a voice note',
+              icon: MessageSquare,
+              accent: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300',
+            },
+            {
+              tab: 'videos',
+              time: lang === 'sa' ? '٢ دقيقة' : lang === 'eg' ? 'دقيقتين' : '2 min',
+              title: lang === 'sa' ? 'مقطع فيديو سريع' : lang === 'eg' ? 'فيديو خفيف وممتع' : 'Quick Video Clip',
+              sub: lang === 'sa' ? 'اسمع جمل واقعية' : lang === 'eg' ? 'اتفرج واحفظ جملة' : 'Watch & save phrases',
+              icon: PlayCircle,
+              accent: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300',
+            },
+          ].map((boost) => {
+            const Icon = boost.icon;
+            return (
+              <button
+                key={boost.tab}
+                type="button"
+                onClick={() => setStudentTab(boost.tab)}
+                className="text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#1D35B3]/45 p-3.5 sm:p-4 shadow-card hover:-translate-y-0.5 transition-all space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${boost.accent}`}>
+                    <Icon className="w-4 h-4" />
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                    {boost.time}
+                  </span>
+                </div>
+                <div>
+                  <p className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                    {boost.title}
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    {boost.sub}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Today's 3-Step Checklist + Instructor Feedback */}
       <div className="grid lg:grid-cols-12 gap-6">
         <div className="min-w-0 lg:col-span-7 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-card space-y-4">
@@ -252,7 +442,7 @@ export default function StudentOverview() {
                 <button
                   type="button"
                   onClick={() => toggleChecklistItem(item.id)}
-                  className="flex items-start gap-3 text-left flex-1 min-w-0"
+                  className="flex items-start gap-3 text-start flex-1 min-w-0"
                 >
                   {item.done ? (
                     <CheckCircle2 className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
@@ -291,8 +481,75 @@ export default function StudentOverview() {
           </div>
         </div>
 
-        {/* Instructor Feedback & Next Live Class Card */}
+        {/* Right Column: Phrase of the Day + Next Live Class + Feedback */}
         <div className="min-w-0 lg:col-span-5 space-y-4">
+          {/* Interactive Phrase of the Day */}
+          <div className="rounded-xl bg-[#0F172A] text-white p-5 shadow-card border border-slate-800 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FBBF24]">
+                  {lang === 'sa' ? 'جملة اليوم' : lang === 'eg' ? 'جملة اليوم' : 'Phrase of the Day'}
+                </span>
+                <AudioEqualizer
+                  active={speakingPhrase}
+                  bars={6}
+                  heightClass="h-3.5"
+                  barColor="bg-[#FBBF24]"
+                  idleColor="bg-white/30"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  stopSpeech();
+                  setSpeakingPhrase(false);
+                  setPhraseIdx((i) => (i + 1) % DAILY_PHRASES.length);
+                }}
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-300 hover:text-white transition"
+              >
+                <RefreshCw className="w-3 h-3" />
+                {lang === 'sa' ? 'جملة ثانية' : lang === 'eg' ? 'جملة تانية' : 'Next'}
+              </button>
+            </div>
+
+            <p dir="ltr" className="text-base font-extrabold text-white text-left">
+              “{currentPhrase.phrase}”
+            </p>
+            <p className="text-xs text-slate-300 font-arabic leading-relaxed">
+              {lang === 'sa' ? currentPhrase.sa : lang === 'eg' ? currentPhrase.eg : currentPhrase.meaning}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={handleListenPhrase}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  speakingPhrase
+                    ? 'bg-[#FBBF24] text-[#111827]'
+                    : 'bg-white/10 hover:bg-white/20 text-white'
+                }`}
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                {speakingPhrase
+                  ? lang === 'en'
+                    ? 'Stop'
+                    : 'إيقاف'
+                  : lang === 'en'
+                  ? 'Listen'
+                  : 'اسمع النطق'}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSaveDailyPhrase}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-[#FBBF24] text-xs font-bold transition"
+              >
+                <BookmarkPlus className="w-3.5 h-3.5" />
+                {lang === 'en' ? 'Save (+10 XP)' : 'احفظها (+10 XP)'}
+              </button>
+            </div>
+          </div>
+
           <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-card space-y-3">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-gold">

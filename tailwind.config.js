@@ -11,7 +11,7 @@ export default {
           electric: '#2546E8',
           navy: '#1E3A8A',
           gold: '#FBBF24',
-          surface: '#FAF8F4',
+          surface: '#F8FAFF',
           emerald: '#10B981',
           coral: '#EF4444',
         },

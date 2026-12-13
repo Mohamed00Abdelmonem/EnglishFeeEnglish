@@ -254,8 +254,8 @@ export default function CommunityPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="lg:space-y-4">
+      <div className="hidden lg:flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold flex items-center gap-2">
             <MessageSquare className="w-6 h-6 text-[#1D35B3] dark:text-[#FBBF24]" />
@@ -267,8 +267,14 @@ export default function CommunityPage() {
         </div>
       </div>
 
-      {/* WhatsApp-Style Split Chat Container */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-card overflow-hidden grid lg:grid-cols-12 h-[calc(100vh-240px)] min-h-[520px] max-h-[760px]">
+      {/* WhatsApp-Style Split Chat Container (Full-Screen on Mobile) */}
+      <div
+        className={
+          mobilePane === 'chat'
+            ? 'fixed inset-0 z-50 h-[100dvh] w-full bg-white dark:bg-slate-900 flex flex-col lg:static lg:z-auto lg:grid lg:grid-cols-12 lg:rounded-2xl lg:border lg:border-slate-200 lg:dark:border-slate-800 lg:shadow-card lg:h-[calc(100vh-200px)] lg:min-h-[560px] lg:max-h-[780px] overflow-hidden'
+            : '-mx-3 -mt-5 sm:-mx-6 sm:-mt-6 lg:mx-0 lg:mt-0 h-[calc(100dvh-116px)] lg:h-[calc(100vh-200px)] lg:min-h-[560px] lg:max-h-[780px] bg-white dark:bg-slate-900 lg:rounded-2xl lg:border lg:border-slate-200 lg:dark:border-slate-800 lg:shadow-card overflow-hidden grid lg:grid-cols-12'
+        }
+      >
         {/* LEFT PANEL: LEVEL GROUPS & ROOMS LIST */}
         <aside
           className={`min-w-0 lg:col-span-4 border-e border-slate-200 dark:border-slate-800 flex flex-col min-h-0 ${
@@ -425,20 +431,20 @@ export default function CommunityPage() {
         {/* RIGHT PANEL: WHATSAPP-STYLE CHAT STAGE */}
         <section
           dir="ltr"
-          className={`min-w-0 lg:col-span-8 flex flex-col min-h-0 text-left ${
+          className={`min-w-0 flex-1 lg:col-span-8 flex flex-col min-h-0 text-left ${
             mobilePane === 'list' ? 'hidden lg:flex' : 'flex'
           }`}
         >
           {activeRoom && (
             <>
               {/* Chat Header */}
-              <div className="px-3.5 sm:px-5 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="px-3 sm:px-5 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <button
                     type="button"
                     onClick={() => setMobilePane('list')}
                     aria-label="Back to groups"
-                    className="lg:hidden p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0"
+                    className="lg:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
@@ -491,7 +497,7 @@ export default function CommunityPage() {
                       className={`flex ${mine ? 'justify-end' : 'justify-start'}`}
                     >
                       <div
-                        className={`max-w-[88%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 shadow-xs space-y-1.5 ${
+                        className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 shadow-xs space-y-1.5 ${
                           mine
                             ? 'bg-[#1D35B3] text-white rounded-br-sm'
                             : 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800 rounded-bl-sm'
@@ -562,7 +568,7 @@ export default function CommunityPage() {
                         )}
 
                         {/* Message Text */}
-                        <p className="text-xs sm:text-sm leading-relaxed break-words">{msg.text}</p>
+                        <p className="text-sm leading-relaxed break-words">{msg.text}</p>
 
                         {/* Footer: Actions + Reactions + Timestamp */}
                         <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
@@ -626,7 +632,7 @@ export default function CommunityPage() {
               </div>
 
               {/* Chat Composer */}
-              <div className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-3 space-y-2">
+              <div className="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2 shrink-0">
                 {replyTo && (
                   <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border-s-4 border-[#1D35B3] text-xs">
                     <div className="min-w-0">

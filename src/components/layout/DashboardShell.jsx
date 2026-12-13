@@ -10,6 +10,7 @@ export default function DashboardShell({
   roleLabel,
   roleSubtitle,
   navItems,
+  bottomNavIds = null,
   activeTab,
   onTabChange,
   children,
@@ -28,7 +29,9 @@ export default function DashboardShell({
   } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const primaryBottomItems = navItems.slice(0, 5);
+  const primaryBottomItems = bottomNavIds
+    ? bottomNavIds.map((id) => navItems.find((n) => n.id === id)).filter(Boolean)
+    : navItems.slice(0, 5);
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-brand-surface dark:bg-slate-950 flex flex-col lg:flex-row">
@@ -114,7 +117,7 @@ export default function DashboardShell({
       {/* Mobile Drawer Overlay (RTL-aware) */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="no-print fixed inset-0 z-50 lg:hidden flex">
+          <div className="no-print fixed inset-0 z-50 lg:hidden flex justify-start">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -127,9 +130,7 @@ export default function DashboardShell({
               animate={{ x: 0 }}
               exit={{ x: isRtl ? '100%' : '-100%' }}
               transition={{ type: 'spring', stiffness: 340, damping: 32 }}
-              className={`relative z-10 w-72 max-w-[85vw] ${
-                isRtl ? 'mr-auto border-l' : 'ml-0 border-r'
-              } bg-white dark:bg-[#0F172A] text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-800 h-full flex flex-col p-4 shadow-2xl`}
+              className="relative z-10 w-72 max-w-[85vw] border-e bg-white dark:bg-[#0F172A] text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-800 h-full flex flex-col p-4 shadow-2xl"
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                 <EfeLogo size="sm" variant="badge" />
@@ -315,7 +316,7 @@ export default function DashboardShell({
                 <Icon className="w-4 h-4 mb-0.5" />
                 <span className="truncate max-w-full">{item.shortLabel || item.label}</span>
                 {item.badge ? (
-                  <span className="absolute top-1 right-2.5 w-2 h-2 rounded-full bg-brand-coral" />
+                  <span className="absolute top-1 end-2.5 w-2 h-2 rounded-full bg-brand-coral" />
                 ) : null}
               </button>
             );

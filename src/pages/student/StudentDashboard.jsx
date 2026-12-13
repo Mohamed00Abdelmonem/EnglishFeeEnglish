@@ -73,6 +73,7 @@ export default function StudentDashboard() {
         roleLabel={currentStudent?.name || 'Omar Hassan'}
         roleSubtitle={`${isRtl ? 'المستوى' : 'Level'} ${currentStudent?.level || 'B1'} • B1-Evening`}
         navItems={navItems}
+        bottomNavIds={['overview', 'prep', 'practice', 'games', 'community']}
         activeTab={studentTab}
         onTabChange={setStudentTab}
       >
@@ -91,7 +92,7 @@ export default function StudentDashboard() {
           </PageTransition>
         </AnimatePresence>
       </DashboardShell>
-      <QuickNoteDrawer />
+      <QuickNoteDrawer hideOnMobile={studentTab === 'community'} />
     </>
   );
 }

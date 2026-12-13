@@ -90,7 +90,7 @@ export default function NotificationsMenu() {
                       key={notif.id}
                       type="button"
                       onClick={() => markNotificationRead(notif.id)}
-                      className={`w-full text-left px-4 py-3 flex items-start gap-3 transition hover:bg-slate-50 dark:hover:bg-slate-800/60 ${
+                      className={`w-full text-start px-4 py-3 flex items-start gap-3 transition hover:bg-slate-50 dark:hover:bg-slate-800/60 ${
                         !notif.read ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''
                       }`}
                     >

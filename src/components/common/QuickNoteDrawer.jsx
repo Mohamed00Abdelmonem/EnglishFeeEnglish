@@ -12,7 +12,7 @@ const COLORS = [
   { id: 'rose', dot: 'bg-brand-coral', card: 'border-l-4 border-l-brand-coral' },
 ];
 
-export default function QuickNoteDrawer() {
+export default function QuickNoteDrawer({ hideOnMobile = false }) {
   const { data, addNote, setStudentTab, isRtl, tr } = useApp();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
@@ -54,7 +54,9 @@ export default function QuickNoteDrawer() {
         onClick={() => setOpen(true)}
         className={`no-print fixed bottom-[76px] lg:bottom-6 ${
           isRtl ? 'left-3.5 lg:left-6' : 'right-3.5 lg:right-6'
-        } z-40 inline-flex items-center gap-2 rounded-full bg-[#1D35B3] hover:bg-[#16288A] text-white p-3 sm:px-4 sm:py-3 shadow-elevated`}
+        } z-40 ${
+          hideOnMobile ? 'hidden lg:inline-flex' : 'inline-flex'
+        } items-center gap-2 rounded-full bg-[#1D35B3] hover:bg-[#16288A] text-white p-3 sm:px-4 sm:py-3 shadow-elevated`}
       >
         <NotebookPen className="w-5 h-5 text-brand-gold" />
         <span className="text-sm font-bold hidden sm:inline">{tr.common.quickNote}</span>
@@ -127,7 +129,7 @@ export default function QuickNoteDrawer() {
                     </select>
 
                     <div className="flex items-center justify-end gap-2 px-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-                      <span className="text-[11px] text-slate-400 mr-auto">Highlight</span>
+                      <span className="text-[11px] text-slate-400 me-auto">Highlight</span>
                       {COLORS.map((c) => (
                         <button
                           key={c.id}
