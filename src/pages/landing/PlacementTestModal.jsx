@@ -8,43 +8,49 @@ const LEVEL_RESULTS = [
   {
     level: 'A1',
     title: 'Beginner Starter',
+    en: 'Great start! We will help you build everyday sentences and speak confidently from week one without word-by-word translation.',
     arabic: 'بداية ممتازة! هنساعدك تبني جمل يومية وتنطق بثقة من أول أسبوع من غير أي ترجمة حرفية.',
     color: 'from-sky-500 to-brand-primary',
   },
   {
     level: 'A1',
     title: 'Beginner Starter',
+    en: 'Solid foundation! With quick daily speaking and vocabulary practice, you will start forming full sentences effortlessly.',
     arabic: 'أساسك كويس، ومحتاج ممارسة سريعة في الكلمات اليومية والمحادثة المباشرة.',
     color: 'from-sky-500 to-brand-primary',
   },
   {
     level: 'A2',
     title: 'Elementary Communicator',
+    en: 'Nice foundation! In Group A2, you will break speaking hesitation and practice real everyday conversations.',
     arabic: 'مستواك حلو جداً كبداية! في جروب A2 هتكسر رهبة الكلام وتتكلم في مواقف حقيقية.',
     color: 'from-blue-600 to-brand-primary',
   },
   {
     level: 'B1',
     title: 'Intermediate Speaker',
+    en: 'Awesome! Your level is B1 — ready to join live conversation groups and speak smoothly at restaurants, work, and travel.',
     arabic: 'عاش! مستواك B1 — جاهز تدخل جروبات المحادثة وتتكلم بسلاسة في المطعم والشغل والسفر.',
     color: 'from-brand-primary to-brand-navy',
   },
   {
     level: 'B2',
     title: 'Upper-Intermediate Fluency',
+    en: 'Excellent! At B2, you will focus on natural idioms, spontaneous discussions, and fast spoken fluency.',
     arabic: 'ممتاز جداً! مستواك B2 — هتركز معانا على التعبيرات الطبيعية والـ Idioms والطلاقة السريعة.',
     color: 'from-emerald-600 to-brand-navy',
   },
   {
     level: 'C1',
     title: 'Advanced Mastery',
+    en: 'Impressive C1 level! You will polish executive and academic communication through advanced debates and roleplays.',
     arabic: 'مستوى رائع C1! هتصقل لغتك الأكاديمية والبيزنس مع مناقشات متقدمة.',
     color: 'from-amber-500 to-brand-navy',
   },
 ];
 
 export default function PlacementTestModal({ open, onClose }) {
-  const { data, setActiveRole, showToast, tr } = useApp();
+  const { data, setActiveRole, showToast, lang, tr } = useApp();
   const questions = data.placementQuestions || [];
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -111,7 +117,7 @@ export default function PlacementTestModal({ open, onClose }) {
                 <Award className="w-5 h-5 text-brand-gold" />
                 <div>
                   <h3 className="text-sm sm:text-base font-bold">{tr.landing.placement.title}</h3>
-                  <p className="text-xs text-blue-100 font-arabic">{tr.landing.placement.subtitle}</p>
+                  <p className={`text-xs text-blue-100 ${lang === 'en' ? '' : 'font-arabic'}`}>{tr.landing.placement.subtitle}</p>
                 </div>
               </div>
               <button
@@ -234,8 +240,8 @@ export default function PlacementTestModal({ open, onClose }) {
                       <h4 className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
                         {result.level} — {result.title}
                       </h4>
-                      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 font-arabic leading-relaxed">
-                        {result.arabic}
+                      <p className={`mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed ${lang === 'en' ? '' : 'font-arabic'}`}>
+                        {lang === 'en' ? result.en : result.arabic}
                       </p>
                     </div>
 

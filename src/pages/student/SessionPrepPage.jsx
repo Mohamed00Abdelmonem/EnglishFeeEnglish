@@ -16,7 +16,7 @@ import { AnimatedProgressBar, AudioEqualizer } from '../../components/common/Mot
 import { speakText, stopSpeech } from '../../utils/speech';
 
 export default function SessionPrepPage() {
-  const { data, togglePrepStep, saveIceBreakerAnswer, addNote, tr } = useApp();
+  const { data, togglePrepStep, saveIceBreakerAnswer, addNote, lang, tr } = useApp();
   const prep = data.sessionPrep;
 
   const [speakingWordId, setSpeakingWordId] = useState(null);
@@ -42,7 +42,10 @@ export default function SessionPrepPage() {
       folder: 'Restaurant & Dining',
       tags: ['#Vocabulary', '#Phrases'],
       color: 'blue',
-      content: `${item.word} (${item.ipa})\nMeaning: ${item.meaning}\nArabic: ${item.arabicHint}\nExample: ${item.example}`,
+      content:
+        lang === 'en'
+          ? `${item.word} (${item.ipa})\nMeaning: ${item.meaning}\nExample: ${item.example}`
+          : `${item.word} (${item.ipa})\nMeaning: ${item.meaning}\nArabic: ${item.arabicHint}\nExample: ${item.example}`,
     });
   };
 
@@ -95,8 +98,13 @@ export default function SessionPrepPage() {
               {tr.studentPages.prepTitle} • #{prep.sessionNumber}
             </div>
             <h1 className="text-2xl font-extrabold mt-1">{prep.topic}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic mt-0.5">
-              {prep.arabicSubtitle} • <span className="font-sans font-semibold">{prep.dateLabel}</span>
+            <p className={`text-sm text-slate-500 dark:text-slate-400 mt-0.5 ${lang === 'en' ? '' : 'font-arabic'}`}>
+              {(lang === 'en' ? prep.englishSubtitle : prep.arabicSubtitle) && (
+                <>
+                  {lang === 'en' ? prep.englishSubtitle : prep.arabicSubtitle} •{' '}
+                </>
+              )}
+              <span className="font-sans font-semibold">{prep.dateLabel}</span>
             </p>
           </div>
 
@@ -129,7 +137,11 @@ export default function SessionPrepPage() {
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-extrabold">1. Session Goals & Overview</h2>
-              <p className="text-xs text-slate-500 font-arabic">هنتعلم إيه في السيشن الجاي؟</p>
+              <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                {lang === 'en'
+                  ? 'What will we practice in the upcoming session?'
+                  : 'هنتعلم إيه في السيشن الجاي؟'}
+              </p>
             </div>
           </div>
           <button
@@ -168,8 +180,10 @@ export default function SessionPrepPage() {
             <h2 className="text-base sm:text-lg font-extrabold">
               2. Key Vocabulary Flashcards ({prep.vocabulary?.length || 0} Words)
             </h2>
-            <p className="text-xs text-slate-500 font-arabic">
-              اسمع النطق الصح واحفظ الكلمات المهمة في دفترك قبل الحصة
+            <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+              {lang === 'en'
+                ? 'Listen to native pronunciation and save key phrases to your notes before class'
+                : 'اسمع النطق الصح واحفظ الكلمات المهمة في دفترك قبل الحصة'}
             </p>
           </div>
           <button
@@ -219,9 +233,11 @@ export default function SessionPrepPage() {
                   </div>
 
                   <p className="text-xs text-slate-600 dark:text-slate-300">{item.meaning}</p>
-                  <p className="text-xs font-arabic font-semibold text-amber-700 dark:text-brand-gold">
-                    <span className="font-sans font-bold text-slate-700 dark:text-slate-200">Note:</span> {item.arabicHint}
-                  </p>
+                  {lang !== 'en' && item.arabicHint && (
+                    <p className="text-xs font-arabic font-semibold text-amber-700 dark:text-brand-gold">
+                      <span className="font-sans font-bold text-slate-700 dark:text-slate-200">Note:</span> {item.arabicHint}
+                    </p>
+                  )}
                 </div>
 
                 <div className="pt-2 border-t border-slate-200/80 dark:border-slate-700 space-y-2">
@@ -252,7 +268,11 @@ export default function SessionPrepPage() {
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-extrabold">3. Warm-up Media & Listening</h2>
-              <p className="text-xs text-slate-500 font-arabic">اتفرج أو اسمع حوار سريع في نفس موضوع الحصة</p>
+              <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                {lang === 'en'
+                  ? 'Watch or listen to a quick warm-up dialogue on this session topic'
+                  : 'اتفرج أو اسمع حوار سريع في نفس موضوع الحصة'}
+              </p>
             </div>
           </div>
 
@@ -362,8 +382,10 @@ export default function SessionPrepPage() {
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-extrabold">4. Ice-Breaker Prep Question</h2>
-              <p className="text-xs text-slate-500 font-arabic">
-                اكتب إجابتك بالانجلش هنا علشان تكون جاهز تشارك أول ما تبدأ الحصة
+              <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                {lang === 'en'
+                  ? 'Write your answer in English here so you are ready to speak right when class starts'
+                  : 'اكتب إجابتك بالانجلش هنا علشان تكون جاهز تشارك أول ما تبدأ الحصة'}
               </p>
             </div>
           </div>

@@ -31,6 +31,7 @@ export default function StudentTrackingPage() {
     studentExamAvg,
     sendEncouragement,
     updateStudentNote,
+    lang,
     tr,
   } = useApp();
 
@@ -162,8 +163,10 @@ export default function StudentTrackingPage() {
           <Users className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
           {tr.instructorPages.studentsTitle}
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-          تابع كل طالب في كل ليفيل وكل دفعة: نسبة الحضور، الالتزام، الواجبات، وتقرير شامل لكل طالب
+        <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+          {lang === 'en'
+            ? 'Track every student across all levels and cohorts: attendance rate, commitment, homework, and individual reports.'
+            : 'تابع كل طالب في كل ليفيل وكل دفعة: نسبة الحضور، الالتزام، الواجبات، وتقرير شامل لكل طالب'}
         </p>
       </div>
 
@@ -229,7 +232,7 @@ export default function StudentTrackingPage() {
         {[
           { label: 'Students Shown', val: filtered.length },
           { label: 'Avg Attendance', val: `${avgAttendance}%` },
-          { label: 'Avg Commitment (الالتزام)', val: `${avgCommitment}%` },
+          { label: lang === 'en' ? 'Avg Commitment' : 'متوسط الالتزام', val: `${avgCommitment}%` },
           { label: 'Avg Exam Score', val: `${avgExam}%` },
         ].map((kpi) => (
           <div
@@ -462,7 +465,7 @@ export default function StudentTrackingPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { label: 'Attendance Rate', val: `${selectedStudent.attendanceRate}%` },
-                { label: 'Commitment (الالتزام)', val: `${selectedStudent.commitmentScore}%` },
+                { label: lang === 'en' ? 'Commitment' : 'الالتزام', val: `${selectedStudent.commitmentScore}%` },
                 {
                   label: 'Homework Done',
                   val: `${selectedStudent.homeworkDone}/${selectedStudent.homeworkTotal}`,

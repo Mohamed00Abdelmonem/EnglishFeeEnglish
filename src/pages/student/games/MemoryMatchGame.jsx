@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Grid2x2, RotateCcw, Trophy } from 'lucide-react';
+import { useApp } from '../../../context/AppContext';
 import { playCorrectSound, playSuccessSound, playWrongSound } from '../../../utils/sound';
 
 function shuffleCards(list) {
@@ -22,6 +23,7 @@ function buildBoard(pairs) {
 }
 
 export default function MemoryMatchGame({ pairs = [], soundMuted, recordGameScore }) {
+  const { lang } = useApp();
   const [board, setBoard] = useState(() => buildBoard(pairs));
   const [selected, setSelected] = useState([]);
   const [matchedIds, setMatchedIds] = useState([]);
@@ -93,8 +95,10 @@ export default function MemoryMatchGame({ pairs = [], soundMuted, recordGameScor
             <Grid2x2 className="w-5 h-5 text-brand-primary dark:text-brand-gold" />
             Memory Pair Match
           </h2>
-          <p className="text-xs text-slate-500 font-arabic">
-            وصّل كل كلمة بالمعنى بتاعها في أقل عدد محاولات!
+          <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Match every word with its meaning in as few moves as possible!'
+              : 'وصّل كل كلمة بالمعنى بتاعها في أقل عدد محاولات!'}
           </p>
         </div>
 

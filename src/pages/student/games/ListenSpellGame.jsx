@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowRight, HelpCircle, Volume2 } from 'lucide-react';
+import { useApp } from '../../../context/AppContext';
 import { speakText } from '../../../utils/speech';
 import { playCorrectSound, playWrongSound } from '../../../utils/sound';
 
 export default function ListenSpellGame({ bank = [], soundMuted, recordGameScore }) {
+  const { lang } = useApp();
   const [idx, setIdx] = useState(0);
   const [input, setInput] = useState('');
   const [status, setStatus] = useState(null); // 'correct' | 'wrong' | null
@@ -55,8 +57,10 @@ export default function ListenSpellGame({ bank = [], soundMuted, recordGameScore
             <Volume2 className="w-5 h-5 text-brand-primary dark:text-brand-gold" />
             Listen & Spell
           </h2>
-          <p className="text-xs text-slate-500 font-arabic">
-            اسمع الكلمة بالانجلش واكتبها بالإملاء الصح علشان تقوي مهارة السمع والكتابة
+          <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Listen to the English word and type the exact spelling to sharpen listening & accuracy.'
+              : 'اسمع الكلمة بالانجلش واكتبها بالإملاء الصح علشان تقوي مهارة السمع والكتابة'}
           </p>
         </div>
 

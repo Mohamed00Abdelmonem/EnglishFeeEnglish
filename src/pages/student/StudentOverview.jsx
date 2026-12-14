@@ -144,8 +144,13 @@ export default function StudentOverview() {
             </div>
             <div>
               <p className="text-sm font-bold text-slate-900 dark:text-white">{ann.title}</p>
-              <p dir="rtl" className="text-xs text-slate-700 dark:text-slate-300 font-arabic mt-0.5 leading-relaxed text-right">
-                {ann.message}
+              <p
+                dir={isRtl ? 'rtl' : 'ltr'}
+                className={`text-xs text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed text-start ${
+                  lang === 'en' ? '' : 'font-arabic'
+                }`}
+              >
+                {lang === 'en' ? (ann.messageEn || ann.message) : ann.message}
               </p>
             </div>
           </div>
@@ -178,7 +183,7 @@ export default function StudentOverview() {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
               {tr.studentOverview.welcome}, {currentStudent?.name?.split(' ')[0]}
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-300 font-arabic">
+            <p className={`text-sm text-slate-600 dark:text-slate-300 ${lang === 'en' ? '' : 'font-arabic'}`}>
               {tr.studentOverview.welcomeSub}
             </p>
 
@@ -420,7 +425,7 @@ export default function StudentOverview() {
               <h2 className="text-lg font-extrabold text-slate-950 dark:text-white">
                 {tr.studentOverview.checklistTitle}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-arabic">
+              <p className={`text-xs text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
                 {tr.studentOverview.checklistSub}
               </p>
             </div>
@@ -457,9 +462,11 @@ export default function StudentOverview() {
                     >
                       {item.title}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-arabic mt-0.5">
-                      {item.subtitleAr}
-                    </p>
+                    {(lang === 'en' ? item.subtitleEn : item.subtitleAr) && (
+                      <p className={`text-xs text-slate-500 dark:text-slate-400 mt-0.5 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                        {lang === 'en' ? item.subtitleEn : item.subtitleAr}
+                      </p>
+                    )}
                   </div>
                 </button>
 
@@ -515,7 +522,7 @@ export default function StudentOverview() {
             <p dir="ltr" className="text-base font-extrabold text-white text-left">
               “{currentPhrase.phrase}”
             </p>
-            <p className="text-xs text-slate-300 font-arabic leading-relaxed">
+            <p className={`text-xs text-slate-300 leading-relaxed ${lang === 'en' ? '' : 'font-arabic'}`}>
               {lang === 'sa' ? currentPhrase.sa : lang === 'eg' ? currentPhrase.eg : currentPhrase.meaning}
             </p>
 
@@ -559,9 +566,11 @@ export default function StudentOverview() {
               <span className="text-xs font-semibold text-slate-500">{prep.dateLabel}</span>
             </div>
             <h3 className="text-base font-extrabold">{prep.topic}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-arabic">
-              {prep.arabicSubtitle}
-            </p>
+            {(lang === 'en' ? prep.englishSubtitle : prep.arabicSubtitle) && (
+              <p className={`text-xs text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                {lang === 'en' ? prep.englishSubtitle : prep.arabicSubtitle}
+              </p>
+            )}
             <div className="pt-1 flex items-center justify-between text-xs">
               <span className="text-slate-500">
                 {lang === 'sa' ? 'المدرب:' : lang === 'eg' ? 'المدرس:' : 'Instructor:'} {prep.instructorName}

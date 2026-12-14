@@ -27,6 +27,7 @@ export default function TasksPage() {
     deleteStudyTask,
     setStudentTab,
     soundMuted,
+    lang,
     tr,
   } = useApp();
 
@@ -81,8 +82,10 @@ export default function TasksPage() {
             <ListChecks className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
             {tr.studentPages.tasksTitle}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic mt-0.5">
-            مهام عملية يومية وأسبوعية بتساعدك تمارس انجلش خطوة بخطوة وتجمع نقط XP
+          <p className={`text-sm text-slate-500 dark:text-slate-400 mt-0.5 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Practical daily and weekly missions to practice English step-by-step and earn XP.'
+              : 'مهام عملية يومية وأسبوعية بتساعدك تمارس انجلش خطوة بخطوة وتجمع نقط XP'}
           </p>
         </div>
 
@@ -247,9 +250,11 @@ export default function TasksPage() {
                   >
                     {task.title}
                   </h3>
-                  <p className="text-xs text-slate-500 font-arabic mt-0.5">
-                    {task.arabicHint}
-                  </p>
+                  {lang !== 'en' && task.arabicHint && (
+                    <p className="text-xs text-slate-500 font-arabic mt-0.5">
+                      {task.arabicHint}
+                    </p>
+                  )}
                 </div>
 
                 {task.subtasks && task.subtasks.length > 0 && (

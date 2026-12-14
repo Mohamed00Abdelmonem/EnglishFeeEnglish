@@ -83,6 +83,7 @@ export default function AdminDashboard() {
     togglePlatformSetting,
     postAnnouncement,
     deleteAnnouncement,
+    lang,
     tr,
   } = useApp();
 
@@ -241,8 +242,10 @@ export default function AdminDashboard() {
                 <ShieldCheck className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
                 {tr.adminPages.kpisTitle}
               </h1>
-              <p className="text-sm text-slate-500 font-arabic">
-                رؤية شاملة للمنصة بالكامل: الطلاب، المدرسين، الدفعات، الالتزام، وحجم المحتوى
+              <p className={`text-sm text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                {lang === 'en'
+                  ? 'Full platform overview: learners, instructors, batches, commitment, and content volume.'
+                  : 'رؤية شاملة للمنصة بالكامل: الطلاب، المدرسين، الدفعات، الالتزام، وحجم المحتوى'}
               </p>
             </div>
             <button
@@ -937,8 +940,10 @@ export default function AdminDashboard() {
               <Settings2 className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
               {tr.adminPages.oversightTitle}
             </h1>
-            <p className="text-sm text-slate-500 font-arabic">
-              نظرة عامة على كل المحتوى المنشور في المنصة + التحكم في صلاحيات ومميزات السيستم
+            <p className={`text-sm text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+              {lang === 'en'
+                ? 'Overview of all published platform content plus system-wide feature & access controls.'
+                : 'نظرة عامة على كل المحتوى المنشور في المنصة + التحكم في صلاحيات ومميزات السيستم'}
             </p>
           </div>
 
@@ -1140,8 +1145,8 @@ export default function AdminDashboard() {
               >
                 <div>
                   <p className="text-sm font-extrabold">{ann.title}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 font-arabic">
-                    {ann.message}
+                  <p className={`text-xs text-slate-600 dark:text-slate-300 mt-1 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                    {lang === 'en' ? (ann.messageEn || ann.message) : ann.message}
                   </p>
                   <span className="text-[10px] text-slate-400 mt-1 block">{ann.createdAt}</span>
                 </div>

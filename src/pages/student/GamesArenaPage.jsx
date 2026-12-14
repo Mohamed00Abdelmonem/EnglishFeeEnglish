@@ -45,7 +45,7 @@ function scrambleWord(word) {
 }
 
 export default function GamesArenaPage() {
-  const { data, currentStudent, recordGameScore, addNote, soundMuted, tr } = useApp();
+  const { data, currentStudent, recordGameScore, addNote, soundMuted, lang, tr } = useApp();
   const games = data.gamesData;
 
   const [activeGame, setActiveGame] = useState('flashcards');
@@ -232,8 +232,10 @@ export default function GamesArenaPage() {
             <Gamepad2 className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
             {tr.studentPages.gamesTitle}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-            العب 7 ألعاب تفاعلية (فلاش كاردز، ميموري، تخمين، إملاء، وسرعة) واكسب نقط XP ونافس جروبك
+          <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Play 7 interactive mini-games (flashcards, memory, word guess, dictation & speed quiz), earn XP, and climb your group leaderboard.'
+              : 'العب 7 ألعاب تفاعلية (فلاش كاردز، ميموري، تخمين، إملاء، وسرعة) واكسب نقط XP ونافس جروبك'}
           </p>
         </div>
 

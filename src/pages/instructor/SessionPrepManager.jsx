@@ -3,7 +3,7 @@ import { BookOpenCheck, Plus, Save, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export default function SessionPrepManager() {
-  const { data, updateSessionPrep, tr } = useApp();
+  const { data, updateSessionPrep, lang, tr } = useApp();
   const prep = data.sessionPrep;
 
   const [topic, setTopic] = useState(prep.topic);
@@ -177,9 +177,11 @@ export default function SessionPrepManager() {
               <div>
                 <p className="text-sm font-extrabold">{v.word}</p>
                 <p className="text-xs text-slate-500">{v.meaning}</p>
-                <p className="text-[11px] text-amber-700 dark:text-brand-gold font-arabic mt-0.5">
-                  {v.arabicHint}
-                </p>
+                {lang !== 'en' && v.arabicHint && (
+                  <p className="text-[11px] text-amber-700 dark:text-brand-gold font-arabic mt-0.5">
+                    {v.arabicHint}
+                  </p>
+                )}
               </div>
               <button
                 type="button"

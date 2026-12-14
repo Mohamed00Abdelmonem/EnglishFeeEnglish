@@ -1,0 +1,36 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="efeCobalt" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D35B3" />
+      <stop offset="100%" stop-color="#142685" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#efeCobalt)" />
+  <rect x="14" y="14" width="484" height="484" rx="98" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="4" />
+  <g transform="translate(56, 134) scale(2.22)">
+    <path
+      d="M22 6 H158 C166.8 6 174 13.2 174 22 V52 C174 60.8 166.8 68 158 68 H64 L40 82 L44 68 H22 C13.2 68 6 60.8 6 52 V22 C6 13.2 13.2 6 22 6 Z"
+      stroke="#FFFFFF"
+      stroke-width="4.8"
+      stroke-linejoin="round"
+      fill="rgba(255,255,255,0.08)"
+    />
+    <g fill="#FFFFFF">
+      <path d="M36 22 H62 V29 H44.5 V34 H58.5 V40.5 H44.5 V45.5 H62 V52.5 H36 V22 Z" />
+      <path d="M75 22 H102 V29 H83.5 V34.5 H98.5 V41.2 H83.5 V52.5 H75 V22 Z" />
+      <path d="M114 22 H140 V29 H122.5 V34 H136.5 V40.5 H122.5 V45.5 H140 V52.5 H114 V22 Z" />
+    </g>
+    <circle cx="152" cy="28" r="4.5" fill="#FBBF24" />
+  </g>
+  <text
+    x="256"
+    y="404"
+    text-anchor="middle"
+    fill="#FBBF24"
+    font-family="Cairo, Arial, sans-serif"
+    font-weight="800"
+    font-size="40"
+  >
+    EFE APP
+  </text>
+</svg>

@@ -20,6 +20,7 @@ export default function VideosPage() {
     answerVideoCheck,
     addNote,
     soundMuted,
+    lang,
     tr,
   } = useApp();
 
@@ -77,8 +78,10 @@ export default function VideosPage() {
             <PlayCircle className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
             {tr.studentPages.videosTitle}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic mt-0.5">
-            شاهد فيديوهات قصيرة، اسمع الجمل المهمة بصوت واضح، واكسب نقط XP على كل فيديو
+          <p className={`text-sm text-slate-500 dark:text-slate-400 mt-0.5 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Watch short lesson videos, listen to key phrases clearly, and earn XP for every clip.'
+              : 'شاهد فيديوهات قصيرة، اسمع الجمل المهمة بصوت واضح، واكسب نقط XP على كل فيديو'}
           </p>
         </div>
 
@@ -153,9 +156,11 @@ export default function VideosPage() {
                   <span>{activeVideo.duration}</span>
                 </div>
                 <h2 className="text-xl font-extrabold mt-1">{activeVideo.title}</h2>
-                <p className="text-xs text-slate-500 font-arabic mt-0.5">
-                  {activeVideo.arabicSummary}
-                </p>
+                {lang !== 'en' && activeVideo.arabicSummary && (
+                  <p className="text-xs text-slate-500 font-arabic mt-0.5">
+                    {activeVideo.arabicSummary}
+                  </p>
+                )}
               </div>
 
               <button
@@ -299,9 +304,11 @@ export default function VideosPage() {
                 <h3 className="text-sm sm:text-base font-extrabold leading-snug">
                   {vid.title}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-arabic line-clamp-2">
-                  {vid.arabicSummary}
-                </p>
+                {lang !== 'en' && vid.arabicSummary && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-arabic line-clamp-2">
+                    {vid.arabicSummary}
+                  </p>
+                )}
               </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">

@@ -13,7 +13,7 @@ const COLORS = [
 ];
 
 export default function QuickNoteDrawer({ hideOnMobile = false }) {
-  const { data, addNote, setStudentTab, isRtl, tr } = useApp();
+  const { data, addNote, setStudentTab, lang, isRtl, tr } = useApp();
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [folder, setFolder] = useState(FOLDERS[0]);
@@ -89,7 +89,11 @@ export default function QuickNoteDrawer({ hideOnMobile = false }) {
                   </div>
                   <div>
                     <h2 className="text-sm font-bold">{tr.common.quickNote}</h2>
-                    <p className="text-[11px] text-blue-100 font-arabic">اكتب أي كلمة أو قاعدة بسرعة وهتتحفظ فوراً</p>
+                    <p className={`text-[11px] text-blue-100 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                      {lang === 'en'
+                        ? 'Jot down any phrase or rule — saved instantly.'
+                        : 'اكتب أي كلمة أو قاعدة بسرعة وهتتحفظ فوراً'}
+                    </p>
                   </div>
                 </div>
                 <button

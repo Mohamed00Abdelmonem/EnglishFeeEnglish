@@ -169,6 +169,10 @@ export function AppProvider({ children }) {
     } else {
       root.classList.remove('dark');
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', darkMode ? '#0F172A' : '#1D35B3');
+    }
   }, [darkMode]);
 
   useEffect(() => {
@@ -343,7 +347,7 @@ export function AppProvider({ children }) {
     const score = Math.round((correctCount / total) * 100);
     const feedback =
       score >= 80
-        ? 'Awesome accuracy! Your polite phrases and grammar choices are super natural. عاش!'
+        ? 'Awesome accuracy! Your polite phrases and grammar choices are super natural.'
         : 'Good effort! Review the highlighted explanations below and try using these phrases in class.';
 
     setData((prev) => ({

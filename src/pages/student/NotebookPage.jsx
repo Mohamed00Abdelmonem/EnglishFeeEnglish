@@ -12,7 +12,7 @@ const COLOR_MAP = {
 };
 
 export default function NotebookPage() {
-  const { data, addNote, updateNote, deleteNote, tr } = useApp();
+  const { data, addNote, updateNote, deleteNote, lang, tr } = useApp();
 
   const [folderFilter, setFolderFilter] = useState('All Folders');
   const [tagFilter, setTagFilter] = useState('All Tags');
@@ -63,8 +63,10 @@ export default function NotebookPage() {
             <NotebookPen className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
             {tr.studentPages.notesTitle}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-            كشكولك الذكي — كل ملاحظاتك متقسمة بالمجلدات والألوان وبتتحفظ تلقائياً
+          <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Your smart notebook — organize vocabulary, grammar notes, and phrases by folder, color, and tag.'
+              : 'كشكولك الذكي — كل ملاحظاتك متقسمة بالمجلدات والألوان وبتتحفظ تلقائياً'}
           </p>
         </div>
 

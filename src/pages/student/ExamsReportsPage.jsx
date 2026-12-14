@@ -28,7 +28,7 @@ import { CURRENT_STUDENT_ID } from '../../data/mockData';
 import EfeLogo from '../../components/common/EfeLogo';
 
 export default function ExamsReportsPage() {
-  const { data, currentStudent, studentAttendanceStats, studentExamAvg, completeExam, tr } = useApp();
+  const { data, currentStudent, studentAttendanceStats, studentExamAvg, completeExam, lang, tr } = useApp();
 
   const [subTab, setSubTab] = useState('exams'); // exams | attendance | report
   const [activeExamId, setActiveExamId] = useState(null);
@@ -120,8 +120,10 @@ export default function ExamsReportsPage() {
       <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold">{tr.studentPages.examsTitle}</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-            الامتحانات الموقوتة، سجل الحضور الشهري، وتقرير الأداء القابل للطباعة PDF
+          <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Timed exams, monthly attendance calendar, and printable PDF performance reports.'
+              : 'الامتحانات الموقوتة، سجل الحضور الشهري، وتقرير الأداء القابل للطباعة PDF'}
           </p>
         </div>
 
@@ -245,7 +247,9 @@ export default function ExamsReportsPage() {
                       </span>
                     </div>
                     <h3 className="text-lg font-extrabold">{exam.title}</h3>
-                    <p className="text-xs text-slate-500 font-arabic">{exam.arabicNote}</p>
+                    {lang !== 'en' && exam.arabicNote && (
+                      <p className="text-xs text-slate-500 font-arabic">{exam.arabicNote}</p>
+                    )}
                     <p className="text-xs text-slate-400">
                       {exam.questions.length} Questions • {Math.round((exam.durationSeconds || 300) / 60)} Minutes
                     </p>
@@ -345,8 +349,10 @@ export default function ExamsReportsPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-extrabold">December 2026 Attendance</h2>
-              <p className="text-xs text-slate-500 font-arabic">
-                متزامن لحظياً مع كشف حضور الإنستراكتور
+              <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                {lang === 'en'
+                  ? 'Synced live with your instructor’s attendance sheet'
+                  : 'متزامن لحظياً مع كشف حضور الإنستراكتور'}
               </p>
             </div>
 
@@ -519,8 +525,10 @@ export default function ExamsReportsPage() {
               <p className="text-xs font-extrabold uppercase tracking-wider text-brand-primary dark:text-brand-gold">
                 Instructor Summary Note (Ms. Sarah Nabil)
               </p>
-              <p className="text-sm text-slate-700 dark:text-slate-200 mt-1 font-arabic leading-relaxed">
-                عمر ملتزم جداً في التحضير قبل الحصص وبيشارك بطلاقة أكبر كل أسبوع. التركيز الشهر الجاي هيكون على استخدام الـ Phrasal Verbs بشكل تلقائي أكتر في المحادثات.
+              <p className={`text-sm text-slate-700 dark:text-slate-200 mt-1 leading-relaxed ${lang === 'en' ? '' : 'font-arabic'}`}>
+                {lang === 'en'
+                  ? 'Omar stays highly consistent with pre-session prep and speaks with greater fluency every week. Next month’s focus is using phrasal verbs more automatically during live conversations.'
+                  : 'عمر ملتزم جداً في التحضير قبل الحصص وبيشارك بطلاقة أكبر كل أسبوع. التركيز الشهر الجاي هيكون على استخدام الـ Phrasal Verbs بشكل تلقائي أكتر في المحادثات.'}
               </p>
             </div>
           </div>

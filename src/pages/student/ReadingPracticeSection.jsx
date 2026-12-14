@@ -18,6 +18,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { READING_LEVELS, READING_LESSONS } from '../../data/readingLessons';
+import { useApp } from '../../context/AppContext';
 import { speakText, stopSpeech } from '../../utils/speech';
 import { playCorrectSound, playWrongSound } from '../../utils/sound';
 
@@ -40,6 +41,7 @@ export default function ReadingPracticeSection({
   onSwitchPracticeTab,
   setStudentTab,
 }) {
+  const { lang } = useApp();
   const [progress, setProgress] = useState(loadReadingProgress);
   const [activeLevel, setActiveLevel] = useState('A2');
   const [selectedLessonId, setSelectedLessonId] = useState(null);
@@ -177,7 +179,11 @@ export default function ReadingPracticeSection({
   const handleSaveLessonVocab = () => {
     if (!activeLesson) return;
     const content = activeLesson.prepVocab
-      .map((v) => `• ${v.word}: ${v.definition} (${v.arabicHint})`)
+      .map((v) =>
+        lang === 'en'
+          ? `• ${v.word}: ${v.definition}`
+          : `• ${v.word}: ${v.definition} (${v.arabicHint})`
+      )
       .join('\n');
     addNote({
       title: `${activeLesson.level} Reading: ${activeLesson.title}`,
@@ -457,16 +463,18 @@ export default function ReadingPracticeSection({
 
                 {prepOpen && (
                   <div className="p-5 space-y-4">
-                    <div className="flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setShowArabicHints((h) => !h)}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#1D35B3] dark:text-[#FBBF24] hover:underline"
-                      >
-                        <HelpCircle className="w-3.5 h-3.5" />
-                        {showArabicHints ? 'Hide Arabic Hints' : 'Show Arabic Hints'}
-                      </button>
-                    </div>
+                    {lang !== 'en' && (
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => setShowArabicHints((h) => !h)}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#1D35B3] dark:text-[#FBBF24] hover:underline"
+                        >
+                          <HelpCircle className="w-3.5 h-3.5" />
+                          {showArabicHints ? 'Hide Arabic Hints' : 'Show Arabic Hints'}
+                        </button>
+                      </div>
+                    )}
 
                     <div className="space-y-3">
                       {activeLesson.prepVocab.map((item, idx) => {
@@ -487,7 +495,7 @@ export default function ReadingPracticeSection({
                               <p className="text-sm font-extrabold text-slate-900 dark:text-white">
                                 {item.word}
                               </p>
-                              {showArabicHints && (
+                              {lang !== 'en' && showArabicHints && (
                                 <p className="text-xs text-amber-700 dark:text-[#FBBF24] font-arabic mt-0.5">
                                   {item.arabicHint}
                                 </p>

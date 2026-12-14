@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LogOut, Menu, Moon, RotateCcw, Sun, Volume2, VolumeX, X } from 'lucide-react';
+import { Download, LogOut, Menu, Moon, RotateCcw, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { usePwa } from '../../context/PwaContext';
 import EfeLogo from '../common/EfeLogo';
 import LanguageSwitcher from '../common/LanguageSwitcher';
 import NotificationsMenu from '../common/NotificationsMenu';
@@ -20,6 +21,7 @@ export default function DashboardShell({
     toggleDarkMode,
     soundMuted,
     toggleSoundMuted,
+    lang,
     isRtl,
     tr,
     activeRole,
@@ -27,7 +29,11 @@ export default function DashboardShell({
     resetDemoData,
     logout,
   } = useApp();
+  const { isStandalone, openInstallModal } = usePwa();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const installLabel = lang === 'en' ? 'Install App' : 'تثبيت التطبيق';
+  const activeNavItem = navItems.find((n) => n.id === activeTab);
 
   const primaryBottomItems = bottomNavIds
     ? bottomNavIds.map((id) => navItems.find((n) => n.id === id)).filter(Boolean)
@@ -95,6 +101,16 @@ export default function DashboardShell({
         </nav>
 
         <div className="p-4 border-t border-slate-100 dark:border-slate-800 space-y-2">
+          {!isStandalone && (
+            <button
+              type="button"
+              onClick={openInstallModal}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#EEF2FF] hover:bg-blue-100 text-[#1D35B3] border border-[#1D35B3]/20 dark:bg-blue-950/50 dark:hover:bg-blue-950/80 dark:text-[#FBBF24] dark:border-blue-400/25 px-3 py-2 text-xs font-bold transition"
+            >
+              <Download className="w-3.5 h-3.5" />
+              {installLabel}
+            </button>
+          )}
           <button
             type="button"
             onClick={resetDemoData}
@@ -183,8 +199,21 @@ export default function DashboardShell({
                   );
                 })}
               </nav>
-              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800 safe-bottom">
                 <LanguageSwitcher variant="inline" onSelect={() => setMobileMenuOpen(false)} />
+                {!isStandalone && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openInstallModal();
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#EEF2FF] hover:bg-blue-100 text-[#1D35B3] border border-[#1D35B3]/20 dark:bg-blue-950/50 dark:text-[#FBBF24] dark:border-blue-400/25 px-3 py-2.5 text-xs font-bold"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    {installLabel}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={toggleSoundMuted}
@@ -223,8 +252,8 @@ export default function DashboardShell({
 
       {/* Main Content Area (RTL-aware padding) */}
       <div className={`flex-1 ${isRtl ? 'lg:pr-64' : 'lg:pl-64'} flex flex-col min-w-0`}>
-        {/* Crisp Solid Top Bar */}
-        <header className="no-print sticky top-0 z-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-2.5 sm:px-6 h-14 sm:h-16 flex items-center">
+        {/* Frosted Translucent Native App Top Bar */}
+        <header className="no-print sticky top-0 z-20 bg-white/92 dark:bg-[#0F172A]/92 backdrop-blur-xl safe-top border-b border-slate-200/80 dark:border-slate-800 px-2.5 sm:px-6 min-h-14 sm:min-h-16 flex items-center">
           <div className="max-w-7xl w-full mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
             <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <button
@@ -238,6 +267,11 @@ export default function DashboardShell({
               <div className="lg:hidden shrink-0">
                 <EfeLogo variant="mini" />
               </div>
+              {activeNavItem && (
+                <span className="lg:hidden text-xs font-extrabold text-slate-900 dark:text-white truncate max-w-[100px] sm:max-w-[160px]">
+                  {activeNavItem.shortLabel || activeNavItem.label}
+                </span>
+              )}
               <div className="hidden lg:flex items-center gap-2">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
                   {tr.auth.portals[activeRole] || roleLabel}
@@ -291,34 +325,42 @@ export default function DashboardShell({
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 min-w-0 w-full px-3 sm:px-6 py-5 sm:py-6 pb-24 lg:pb-8">
+        <main className="flex-1 min-w-0 w-full px-3 sm:px-6 py-5 sm:py-6 pb-app-nav lg:pb-8">
           <div className="max-w-7xl w-full min-w-0 mx-auto">{children}</div>
         </main>
       </div>
 
-      {/* Native-Style Mobile Bottom Bar */}
-      <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5">
+      {/* Native-Style Mobile Bottom Tab Bar */}
+      <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800 shadow-[0_-6px_24px_-8px_rgba(15,23,42,0.12)] px-1.5 pt-1.5 pb-1.5 safe-bottom select-none">
         <div className="grid grid-cols-5 gap-1">
           {primaryBottomItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
             return (
-              <button
+              <motion.button
                 key={item.id}
                 type="button"
+                whileTap={{ scale: 0.92 }}
                 onClick={() => onTabChange(item.id)}
-                className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-lg text-[10px] font-bold transition ${
+                className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition ${
                   active
-                    ? 'text-brand-primary dark:text-brand-gold bg-blue-50/80 dark:bg-slate-800'
+                    ? 'text-[#1D35B3] dark:text-[#FBBF24] bg-blue-50/90 dark:bg-slate-800/90'
                     : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
-                <Icon className="w-4 h-4 mb-0.5" />
+                {active && (
+                  <motion.span
+                    layoutId="mobileBottomTabIndicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute -top-1.5 inset-x-4 h-0.5 rounded-full bg-[#1D35B3] dark:bg-[#FBBF24]"
+                  />
+                )}
+                <Icon className="w-[18px] h-[18px] mb-0.5" strokeWidth={active ? 2.4 : 1.9} />
                 <span className="truncate max-w-full">{item.shortLabel || item.label}</span>
                 {item.badge ? (
-                  <span className="absolute top-1 end-2.5 w-2 h-2 rounded-full bg-brand-coral" />
+                  <span className="absolute top-1 end-2.5 w-2 h-2 rounded-full bg-brand-coral ring-2 ring-white dark:ring-[#0F172A]" />
                 ) : null}
-              </button>
+              </motion.button>
             );
           })}
         </div>

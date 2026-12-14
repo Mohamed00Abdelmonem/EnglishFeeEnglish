@@ -24,7 +24,7 @@ const ROLE_ICONS = {
 };
 
 export default function LoginPage() {
-  const { setActiveRole, login, darkMode, toggleDarkMode, isRtl, tr } = useApp();
+  const { setActiveRole, login, darkMode, toggleDarkMode, lang, isRtl, tr } = useApp();
 
   const [email, setEmail] = useState('student@efe.com');
   const [password, setPassword] = useState('123456');
@@ -95,7 +95,9 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <p className="relative z-10 text-xs text-blue-200/70">© 2026 EFE — انجلش في انجلش</p>
+        <p className="relative z-10 text-xs text-blue-200/70">
+          © 2026 EFE — {lang === 'en' ? 'English in English' : 'انجلش في انجلش'}
+        </p>
       </aside>
 
       {/* Right Form Panel */}

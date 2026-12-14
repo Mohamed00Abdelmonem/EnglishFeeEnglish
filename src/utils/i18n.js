@@ -54,7 +54,7 @@ const TRANSLATIONS = {
       showcase: {
         badge: 'Interactive Bento Showcase',
         title: 'Everything you need to speak effortlessly',
-        subtitle: 'كل أدوات المذاكرة والفيديوهات والمهام والألعاب في مكان واحد بسيط ومنظم',
+        subtitle: 'All your study tools, lesson videos, daily tasks, and games in one simple workspace.',
         tryLive: 'Try It Live Now',
       },
       levels: {
@@ -72,7 +72,7 @@ const TRANSLATIONS = {
       },
       placement: {
         title: '2-Minute Free Placement Test',
-        subtitle: 'اختبار تحديد مستوى سريع من A1 لـ C1',
+        subtitle: 'Quick CEFR level check from A1 to C1',
         questionOf: 'Question {n} of {total}',
         back: 'Back',
         next: 'Next Question',
@@ -104,7 +104,7 @@ const TRANSLATIONS = {
     },
     studentOverview: {
       welcome: 'Welcome back',
-      welcomeSub: 'أهلاً يا عمر! خطوة بسيطة كل يوم بتفرق جداً في ثقتك وإنت بتتكلم انجلش.',
+      welcomeSub: 'One small step every day builds real speaking confidence.',
       continueLabel: 'Continue Where You Left Off',
       ready: 'Ready',
       resumePrep: 'Resume Session Prep',
@@ -118,7 +118,7 @@ const TRANSLATIONS = {
       avgExamScore: 'Average Exam Score',
       pendingHomework: 'Pending Homework',
       checklistTitle: 'Today’s 3-Step Checklist',
-      checklistSub: 'خلّص الـ 3 خطوات البسيطة دي النهاردة واحصل على نقط XP إضافية',
+      checklistSub: 'Complete these 3 quick steps today to keep your streak and earn bonus XP.',
       nextLive: 'Next Live Session',
       openPrep: 'Open Prep →',
       latestFeedback: 'Latest Instructor Feedback',

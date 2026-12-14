@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { ArrowRight, Heart, HelpCircle, RotateCcw } from 'lucide-react';
+import { useApp } from '../../../context/AppContext';
 import { playCorrectSound, playSuccessSound, playWrongSound } from '../../../utils/sound';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const MAX_LIVES = 6;
 
 export default function WordGuessGame({ bank = [], soundMuted, recordGameScore }) {
+  const { lang } = useApp();
   const [idx, setIdx] = useState(0);
   const [guessed, setGuessed] = useState([]);
   const [score, setScore] = useState(0);
@@ -55,8 +57,10 @@ export default function WordGuessGame({ bank = [], soundMuted, recordGameScore }
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-extrabold">Mystery Word Guess</h2>
-          <p className="text-xs text-slate-500 font-arabic">
-            خمّن الكلمة حرف بحرف قبل ما تخلص الـ 6 قلوب!
+          <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Guess the word letter by letter before you run out of 6 hearts!'
+              : 'خمّن الكلمة حرف بحرف قبل ما تخلص الـ 6 قلوب!'}
           </p>
         </div>
 
@@ -86,20 +90,22 @@ export default function WordGuessGame({ bank = [], soundMuted, recordGameScore }
             {current.category}
           </span>
           <p className="text-sm font-bold mt-0.5">Clue: {current.clue}</p>
-          {showArabic && (
+          {lang !== 'en' && showArabic && (
             <p className="text-xs font-arabic font-bold text-amber-600 dark:text-brand-gold mt-1">
               <span className="font-sans text-slate-600 dark:text-slate-300">Tip:</span> {current.arabicHint}
             </p>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => setShowArabic((s) => !s)}
-          className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary dark:text-brand-gold hover:underline shrink-0"
-        >
-          <HelpCircle className="w-3.5 h-3.5" />
-          {showArabic ? 'Hide Arabic Hint' : 'Arabic Hint'}
-        </button>
+        {lang !== 'en' && (
+          <button
+            type="button"
+            onClick={() => setShowArabic((s) => !s)}
+            className="inline-flex items-center gap-1 text-xs font-bold text-brand-primary dark:text-brand-gold hover:underline shrink-0"
+          >
+            <HelpCircle className="w-3.5 h-3.5" />
+            {showArabic ? 'Hide Arabic Hint' : 'Arabic Hint'}
+          </button>
+        )}
       </div>
 
       {/* Letter Slots */}

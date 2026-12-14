@@ -22,7 +22,7 @@ import { playCorrectSound, playWrongSound } from '../../utils/sound';
 import ReadingPracticeSection from './ReadingPracticeSection';
 
 export default function PracticeHubPage() {
-  const { data, toggleVocabMastery, addXp, addNote, soundMuted, setStudentTab, tr } = useApp();
+  const { data, toggleVocabMastery, addXp, addNote, soundMuted, setStudentTab, lang, tr } = useApp();
   const hub = data.practiceHub;
 
   const [tab, setTab] = useState('reading');
@@ -111,8 +111,10 @@ export default function PracticeHubPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold">{tr.studentPages.practiceTitle}</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-            تدرّب على الاستماع والكلمات والجرامر والمحادثة اليومية في 4 أقسام سريعة
+          <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Practice reading, listening, vocabulary, grammar, and daily speaking across focused tracks.'
+              : 'تدرّب على الاستماع والكلمات والجرامر والمحادثة اليومية في 4 أقسام سريعة'}
           </p>
         </div>
 
@@ -197,7 +199,9 @@ export default function PracticeHubPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-extrabold">{currentClip.title}</h2>
-                <p className="text-xs text-slate-500 font-arabic mt-0.5">{currentClip.arabicTip}</p>
+                {lang !== 'en' && currentClip.arabicTip && (
+                  <p className="text-xs text-slate-500 font-arabic mt-0.5">{currentClip.arabicTip}</p>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 {[0.8, 1, 1.2].map((rate) => (
@@ -466,9 +470,11 @@ export default function PracticeHubPage() {
                 <p className="mt-1.5 px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-brand-primary dark:text-blue-200 text-xs font-bold font-mono">
                   {rule.formula}
                 </p>
-                <p className="mt-2 text-xs text-amber-700 dark:text-brand-gold font-arabic font-semibold">
-                  <span className="font-sans font-bold text-slate-700 dark:text-slate-200">Tip:</span> {rule.arabicTip}
-                </p>
+                {lang !== 'en' && rule.arabicTip && (
+                  <p className="mt-2 text-xs text-amber-700 dark:text-brand-gold font-arabic font-semibold">
+                    <span className="font-sans font-bold text-slate-700 dark:text-slate-200">Tip:</span> {rule.arabicTip}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1 text-xs text-slate-600 dark:text-slate-300">
@@ -539,7 +545,9 @@ export default function PracticeHubPage() {
                 Today’s Speaking Challenge
               </span>
               <h2 className="text-2xl font-extrabold mt-1">{hub.dailySpeaking.topic}</h2>
-              <p className="text-sm text-slate-500 font-arabic mt-1">{hub.dailySpeaking.arabicPrompt}</p>
+              {lang !== 'en' && hub.dailySpeaking.arabicPrompt && (
+                <p className="text-sm text-slate-500 font-arabic mt-1">{hub.dailySpeaking.arabicPrompt}</p>
+              )}
             </div>
 
             <div className="flex items-center gap-3">

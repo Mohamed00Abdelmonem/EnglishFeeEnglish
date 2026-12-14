@@ -10,6 +10,7 @@ import {
   Trophy,
   Volume2,
 } from 'lucide-react';
+import { useApp } from '../../../context/AppContext';
 import { speakText } from '../../../utils/speech';
 import { playCorrectSound, playSuccessSound } from '../../../utils/sound';
 
@@ -28,6 +29,7 @@ export default function FlashcardBlitzGame({
   recordGameScore,
   addNote,
 }) {
+  const { lang } = useApp();
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(cards.map((c) => c.category)))],
     [cards]
@@ -110,8 +112,10 @@ export default function FlashcardBlitzGame({
             <Layers className="w-5 h-5 text-brand-primary dark:text-brand-gold" />
             Flashcard Blitz
           </h2>
-          <p className="text-xs text-slate-500 font-arabic">
-            اقلب الكارت، اسمع النطق، ولو افتكرته دوس &quot;I Got It&quot; واكسب XP!
+          <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Flip the card, listen to pronunciation, and tap "I Got It" to earn XP!'
+              : 'اقلب الكارت، اسمع النطق، ولو افتكرته دوس "I Got It" واكسب XP!'}
           </p>
         </div>
 
@@ -179,8 +183,10 @@ export default function FlashcardBlitzGame({
           <h3 className="text-xl font-extrabold">
             Deck Cleared! Score: {score} Points
           </h3>
-          <p className="text-xs text-slate-500 font-arabic">
-            عاش! خلصت كل الكروت في المجموعة دي واخدت نقط XP على طول.
+          <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Awesome! You cleared every card in this deck and earned XP.'
+              : 'عاش! خلصت كل الكروت في المجموعة دي واخدت نقط XP على طول.'}
           </p>
           <button
             type="button"
@@ -250,7 +256,10 @@ export default function FlashcardBlitzGame({
                           folder: 'Restaurant & Dining',
                           tags: ['#Vocabulary'],
                           color: 'gold',
-                          content: `${currentCard.meaning}\nArabic: ${currentCard.arabicHint}\nExample: ${currentCard.example}`,
+                          content:
+                            lang === 'en'
+                              ? `${currentCard.meaning}\nExample: ${currentCard.example}`
+                              : `${currentCard.meaning}\nArabic: ${currentCard.arabicHint}\nExample: ${currentCard.example}`,
                         });
                       }}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
@@ -265,9 +274,11 @@ export default function FlashcardBlitzGame({
                   <p className="text-base sm:text-lg font-extrabold leading-snug">
                     {currentCard.meaning}
                   </p>
-                  <p className="text-sm font-arabic font-bold text-brand-gold">
-                    <span className="font-sans text-xs uppercase tracking-wider text-blue-200">Tip:</span> {currentCard.arabicHint}
-                  </p>
+                  {lang !== 'en' && currentCard.arabicHint && (
+                    <p className="text-sm font-arabic font-bold text-brand-gold">
+                      <span className="font-sans text-xs uppercase tracking-wider text-blue-200">Tip:</span> {currentCard.arabicHint}
+                    </p>
+                  )}
                 </div>
 
                 <p className="text-xs sm:text-sm italic text-blue-100 text-center bg-white/10 rounded-xl px-3 py-2">

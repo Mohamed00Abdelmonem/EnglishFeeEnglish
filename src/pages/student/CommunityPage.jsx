@@ -43,7 +43,7 @@ const STARTER_CHIPS = [
 ];
 
 export default function CommunityPage() {
-  const { activeRole, currentStudent, currentInstructor, addXp, soundMuted, showToast, tr } =
+  const { activeRole, currentStudent, currentInstructor, addXp, soundMuted, showToast, lang, tr } =
     useApp();
 
   const isInstructor = activeRole === 'instructor';
@@ -261,8 +261,10 @@ export default function CommunityPage() {
             <MessageSquare className="w-6 h-6 text-[#1D35B3] dark:text-[#FBBF24]" />
             {tr.studentPages?.communityTitle || 'Community & Level Groups'}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-            تواصل مع زمايلك في نفس مستواك (A1–C1) أو ادخل غرف المحادثة وشارك برسائل نصية وصوتية بالإنجليزي
+          <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Chat with peers in your CEFR group (A1–C1) or join topic rooms using text and voice notes in English.'
+              : 'تواصل مع زمايلك في نفس مستواك (A1–C1) أو ادخل غرف المحادثة وشارك برسائل نصية وصوتية بالإنجليزي'}
           </p>
         </div>
       </div>

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Download,
   Gamepad2,
   GraduationCap,
   Headphones,
@@ -21,6 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { usePwa } from '../../context/PwaContext';
 import EfeLogo from '../../components/common/EfeLogo';
 import LanguageSwitcher from '../../components/common/LanguageSwitcher';
 import {
@@ -41,6 +43,7 @@ const SHOWCASE_TABS = [
     image: '/images/landing/slide-prep.png',
     imageAlt: 'Student preparing before a live English session',
     title: 'Come to every live class 100% ready',
+    descriptionEn: 'Preview key phrases and answer your 5-minute ice-breaker before class so you start speaking immediately.',
     arabic: 'جهّز الكلمات والـ Ice-Breaker في 5 دقايق قبل الحصة علشان تدخل تتكلم علطول.',
     bullets: [
       'Audio vocabulary flashcards with native pronunciation',
@@ -56,6 +59,7 @@ const SHOWCASE_TABS = [
     image: '/images/landing/slide-games.png',
     imageAlt: 'Students practicing English vocabulary games together',
     title: 'Practice vocabulary & grammar like a game',
+    descriptionEn: 'Play Flashcard Blitz, Memory Match, and Word Scramble while climbing your live group leaderboard.',
     arabic: 'العب Flashcard Blitz و Memory Match و Word Scramble ونافس جروبك على الصدارة.',
     bullets: [
       '7 fast-paced mini-games with instant XP rewards',
@@ -71,6 +75,7 @@ const SHOWCASE_TABS = [
     image: '/images/landing/slide-notes.png',
     imageAlt: 'Organized study desk with notebook and laptop',
     title: 'Your personal English vault from any screen',
+    descriptionEn: 'Open your smart notebook from any screen to organize new phrases by lesson folder, color, and tag.',
     arabic: 'دفتر ذكي بمجلدات وألوان وتاجز بتفتحه من أي صفحة وتسجل فيه الجمل الجديدة فوراً.',
     bullets: [
       'Floating Quick-Note Drawer on every student screen',
@@ -86,6 +91,7 @@ const SHOWCASE_TABS = [
     image: '/images/landing/slide-reports.png',
     imageAlt: 'Instructor reviewing monthly English progress with a student',
     title: 'Visual skill tracking & printable PDF reports',
+    descriptionEn: 'Track listening, speaking, grammar, and live attendance each month with 1-click printable PDF reports.',
     arabic: 'تقرير شهري واضح بيقيس السمع والمحادثة والجرامر والحضور بضغطة واحدة للطباعة.',
     bullets: [
       '5-skill Radar chart across Listening, Speaking, Vocab & Grammar',
@@ -96,11 +102,11 @@ const SHOWCASE_TABS = [
 ];
 
 const LEVELS = [
-  { code: 'A1', name: 'Starter', focus: 'Survival English, daily greetings, simple sentences', ar: 'البداية بدون خوف' },
-  { code: 'A2', name: 'Elementary', focus: 'Ordering food, travel, talking about routines & past trips', ar: 'مواقف الحياة اليومية' },
-  { code: 'B1', name: 'Intermediate', focus: 'Natural opinions, workplace calls, storytelling smoothly', ar: 'التفكير بالانجلش مباشرة' },
-  { code: 'B2', name: 'Upper-Int', focus: 'Debates, idioms, spontaneous presentations & fluency', ar: 'طلاقة وثقة في الشغل والسفر' },
-  { code: 'C1', name: 'Advanced', focus: 'Nuanced persuasion, executive communication & mastery', ar: 'احتراف كامل للغة' },
+  { code: 'A1', name: 'Starter', focus: 'Survival English, daily greetings, simple sentences', taglineEn: 'Confident first steps', ar: 'البداية بدون خوف' },
+  { code: 'A2', name: 'Elementary', focus: 'Ordering food, travel, talking about routines & past trips', taglineEn: 'Everyday real situations', ar: 'مواقف الحياة اليومية' },
+  { code: 'B1', name: 'Intermediate', focus: 'Natural opinions, workplace calls, storytelling smoothly', taglineEn: 'Think directly in English', ar: 'التفكير بالانجلش مباشرة' },
+  { code: 'B2', name: 'Upper-Int', focus: 'Debates, idioms, spontaneous presentations & fluency', taglineEn: 'Work & travel fluency', ar: 'طلاقة وثقة في الشغل والسفر' },
+  { code: 'C1', name: 'Advanced', focus: 'Nuanced persuasion, executive communication & mastery', taglineEn: 'Full language mastery', ar: 'احتراف كامل للغة' },
 ];
 
 const TESTIMONIALS = [
@@ -108,6 +114,8 @@ const TESTIMONIALS = [
     name: 'Mariam Tarek',
     role: 'UI/UX Designer • Cairo',
     transition: 'A2 → B2 in 4 Months',
+    quoteEn:
+      'I used to read English fine but froze whenever I had to speak. Session Prep helped me organize my thoughts beforehand and hold a full 1-hour conversation without translating in my head.',
     quote:
       'كنت بعرف أقرأ انجلش بس أتوتر لما أتكلم. نظام الـ Session Prep خلاني أجهز أفكاري قبل السيشن وأتكلم ساعة كاملة من غير ما أترجم في دماغي.',
   },
@@ -115,6 +123,8 @@ const TESTIMONIALS = [
     name: 'Youssef Adel',
     role: 'Software Engineer • Alexandria',
     transition: 'B1 → B2',
+    quoteEn:
+      'The Games Arena and Voice Notes made practice addictive. Ten minutes every night kept my streak alive and made speaking at work feel completely natural.',
     quote:
       'أحلى حاجة هي الـ Games Arena والـ Voice Notes. بقيت بمارس 10 دقايق كل يوم بالليل والـ Streak شجعني مبطلش.',
   },
@@ -122,6 +132,8 @@ const TESTIMONIALS = [
     name: 'Hagar Mahmoud',
     role: 'Medical Grad • Mansoura',
     transition: 'B1 → C1',
+    quoteEn:
+      'Having instructor feedback alongside monthly skill reports let me see real numerical progress every week. Zero boredom and zero mindless memorization.',
     quote:
       'المتابعة من الإنستراكتور وتقارير الأداء الشهرية خلتني شايفة تطوري بالأرقام. مفيش ملل ولا حفظ قواعد على الفاضي.',
   },
@@ -129,6 +141,8 @@ const TESTIMONIALS = [
 
 export default function LandingPage() {
   const { darkMode, toggleDarkMode, setActiveRole, lang, isRtl, tr } = useApp();
+  const { isStandalone, openInstallModal } = usePwa();
+  const installAppLabel = lang === 'en' ? 'Install App' : 'تثبيت التطبيق';
   const [placementOpen, setPlacementOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeShowcase, setActiveShowcase] = useState('prep');
@@ -184,6 +198,19 @@ export default function LandingPage() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {!isStandalone && (
+              <button
+                type="button"
+                onClick={openInstallModal}
+                aria-label={installAppLabel}
+                title={installAppLabel}
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 md:px-3 rounded-lg bg-[#EEF2FF] hover:bg-blue-100 border border-[#1D35B3]/20 text-[#1D35B3] dark:bg-blue-950/60 dark:hover:bg-blue-950 dark:border-blue-400/25 dark:text-[#FBBF24] text-xs font-bold transition"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">{installAppLabel}</span>
+              </button>
+            )}
+
             <LanguageSwitcher />
 
             <button
@@ -237,16 +264,31 @@ export default function LandingPage() {
                 <a href="#reviews" onClick={() => setMobileNavOpen(false)} className="hover:text-[#1D35B3] dark:hover:text-white">
                   {tr.landing.nav.reviews}
                 </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileNavOpen(false);
-                    setActiveRole('login');
-                  }}
-                  className="rounded-xl bg-[#1D35B3] dark:bg-[#FBBF24] text-white dark:text-[#0F172A] px-3.5 py-1.5 font-bold"
-                >
-                  {tr.auth.signInBtn}
-                </button>
+                <div className="flex items-center gap-2">
+                  {!isStandalone && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileNavOpen(false);
+                        openInstallModal();
+                      }}
+                      className="inline-flex items-center gap-1 rounded-xl bg-[#EEF2FF] text-[#1D35B3] border border-[#1D35B3]/20 dark:bg-blue-950/60 dark:text-[#FBBF24] dark:border-blue-400/25 px-3 py-1.5 font-bold"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      {installAppLabel}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileNavOpen(false);
+                      setActiveRole('login');
+                    }}
+                    className="rounded-xl bg-[#1D35B3] dark:bg-[#FBBF24] text-white dark:text-[#0F172A] px-3.5 py-1.5 font-bold"
+                  >
+                    {tr.auth.signInBtn}
+                  </button>
+                </div>
               </div>
             </motion.div>
           )}
@@ -364,38 +406,34 @@ export default function LandingPage() {
             className="min-w-0 lg:col-span-6"
           >
             <div className="rounded-2xl overflow-hidden border border-[#DCE6F9] dark:border-slate-800 shadow-elevated bg-white dark:bg-slate-900">
-              {/* Top Photographic Stage with Live Readiness Overlay */}
-              <div className="relative">
-                <img
-                  src="/images/landing/hero-efe.png"
-                  alt="Students practicing live English conversation"
-                  className="w-full aspect-[16/10] object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
-
-                {/* Interactive Floating Readiness Pill */}
-                <button
-                  type="button"
-                  onClick={() => setPreviewStepDone((v) => !v)}
-                  className="absolute top-3 start-3 end-3 sm:end-auto sm:w-72 text-start rounded-xl bg-white/95 dark:bg-[#0F172A]/90 backdrop-blur-md border border-[#DCE6F9] dark:border-white/15 p-3 space-y-2 shadow-soft hover:border-[#1D35B3]/50 transition"
-                >
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                    <span className="text-[#1D35B3] dark:text-[#FBBF24] truncate">
+              {/* Top Interactive Session Readiness Bar (Clean header above photo, zero face overlap) */}
+              <button
+                type="button"
+                onClick={() => setPreviewStepDone((v) => !v)}
+                className="w-full text-start border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-4 space-y-2 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                  <span className="inline-flex items-center gap-2 text-[#1D35B3] dark:text-[#FBBF24] truncate">
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 ${
+                        previewStepDone ? 'bg-emerald-500' : 'bg-[#1D35B3] dark:bg-[#FBBF24]'
+                      }`}
+                    />
+                    <span className="truncate">
                       Session #14 · {tr.landing.hero.readiness}
                     </span>
-                    <span className="text-slate-900 dark:text-white tabular-nums shrink-0">
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-slate-900 dark:text-white tabular-nums font-extrabold">
                       {previewStepDone ? '75%' : '50%'}
                     </span>
-                  </div>
-                  <AnimatedProgressBar
-                    percent={previewStepDone ? 75 : 50}
-                    heightClass="h-1.5"
-                    trackClass="bg-slate-200 dark:bg-white/15"
-                    barClass="bg-gradient-to-r from-[#1D35B3] to-emerald-500"
-                  />
-                  <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300">
-                    <span dir="ltr" className="truncate">Polite Restaurant Phrases</span>
-                    <span className="text-[#1D35B3] dark:text-[#FBBF24] font-bold shrink-0">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                        previewStepDone
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                          : 'bg-blue-50 text-[#1D35B3] border border-[#1D35B3]/20 dark:bg-blue-950/60 dark:text-[#FBBF24] dark:border-blue-400/25'
+                      }`}
+                    >
                       {previewStepDone
                         ? lang === 'sa'
                           ? 'جاهز ✓'
@@ -409,11 +447,40 @@ export default function LandingPage() {
                         : 'Mark done'}
                     </span>
                   </div>
-                </button>
+                </div>
+                <AnimatedProgressBar
+                  percent={previewStepDone ? 75 : 50}
+                  heightClass="h-1.5"
+                  trackClass="bg-slate-100 dark:bg-slate-800"
+                  barClass="bg-gradient-to-r from-[#1D35B3] to-emerald-500"
+                />
+                <p dir="ltr" className="text-[11px] font-medium text-slate-500 dark:text-slate-400 text-start">
+                  Polite Restaurant Phrases
+                </p>
+              </button>
+
+              {/* Photographic Stage (100% Unobstructed Faces) */}
+              <div className="relative">
+                <img
+                  src="/images/landing/hero-efe.png"
+                  alt="Students practicing live English conversation"
+                  className="w-full aspect-[16/10] object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/50 via-transparent to-transparent" />
+                <div className="absolute bottom-2.5 start-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0F172A]/75 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                  <span>
+                    {lang === 'sa'
+                      ? 'قروب B1 مسائي · جلسة محادثة مباشرة'
+                      : lang === 'eg'
+                      ? 'جروب B1 مسائي · سيشن محادثة لايف'
+                      : 'B1-Evening · Live Speaking Session'}
+                  </span>
+                </div>
               </div>
 
-              {/* Anchored Deep Slate-Blue Audio Phrase Bar */}
-              <div className="bg-[#0F172A] text-white p-4 sm:p-5 space-y-3">
+              {/* Anchored Deep Cobalt-Slate Audio Phrase Panel */}
+              <div className="bg-gradient-to-br from-[#0F172A] via-[#132046] to-[#16288A] text-white p-4 sm:p-5 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#FBBF24]">
@@ -442,21 +509,30 @@ export default function LandingPage() {
                 </div>
 
                 <div>
-                  <p dir="ltr" className="text-sm sm:text-base font-extrabold text-white text-left">
+                  <p dir="ltr" className="text-base sm:text-lg font-extrabold text-white text-left leading-snug">
                     “Could I get the dressing on the side?”
                   </p>
-                  <p dir="rtl" className="text-xs text-slate-300 font-arabic text-right mt-1">
-                    يعني الصوص في طبق لوحده — جملة طبيعية جداً بدل ما تترجم حرفياً!
+                  <p
+                    dir={lang === 'en' ? 'ltr' : 'rtl'}
+                    className={`text-xs text-blue-100/85 mt-1.5 leading-relaxed ${
+                      lang === 'en' ? 'text-left' : 'font-arabic text-right'
+                    }`}
+                  >
+                    {lang === 'sa'
+                      ? 'يعني الصوص في صحن لحاله — جملة طبيعية جداً بدل الترجمة الحرفية!'
+                      : lang === 'eg'
+                      ? 'يعني الصوص في طبق لوحده — جملة طبيعية جداً بدل ما تترجم حرفياً!'
+                      : 'Natural, polite way to ask for sauce separately — concise and native-sounding.'}
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setActiveRole('login')}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white py-2.5 text-xs font-bold transition"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-blue-50 text-[#0F172A] py-2.5 px-4 text-xs sm:text-sm font-extrabold shadow-sm transition"
                 >
                   {tr.landing.hero.jumpWorkspace}
-                  <ArrowRight className="w-3.5 h-3.5 text-[#FBBF24]" />
+                  <ArrowRight className="w-4 h-4 text-[#1D35B3]" />
                 </button>
               </div>
             </div>
@@ -500,7 +576,7 @@ export default function LandingPage() {
           <h2 className="text-2xl sm:text-4xl font-extrabold">
             {tr.landing.showcase.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-arabic">
+          <p className={`text-sm sm:text-base text-slate-600 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
             {tr.landing.showcase.subtitle}
           </p>
         </div>
@@ -550,8 +626,8 @@ export default function LandingPage() {
                 <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">
                   {currentTab.title}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-arabic leading-relaxed">
-                  {currentTab.arabic}
+                <p className={`text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed ${lang === 'en' ? '' : 'font-arabic'}`}>
+                  {lang === 'en' ? currentTab.descriptionEn : currentTab.arabic}
                 </p>
                 <ul className="space-y-2.5 pt-1">
                   {currentTab.bullets.map((b) => (
@@ -646,11 +722,15 @@ export default function LandingPage() {
                     <div className="grid grid-cols-2 gap-2.5 text-xs">
                       <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                         <p className="font-bold">Appetizer</p>
-                        <p className="text-slate-500 font-arabic">مقبلات قبل الأكل</p>
+                        <p className={`text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                          {lang === 'en' ? 'Small dish served before the main meal' : 'مقبلات قبل الأكل'}
+                        </p>
                       </div>
                       <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                         <p className="font-bold">Split the bill</p>
-                        <p className="text-slate-500 font-arabic">نقسم الحساب بينا</p>
+                        <p className={`text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+                          {lang === 'en' ? 'Divide the bill evenly among everyone' : 'نقسم الحساب بينا'}
+                        </p>
                       </div>
                     </div>
                   </>
@@ -794,8 +874,8 @@ export default function LandingPage() {
                         {lvl.focus}
                       </p>
                     </div>
-                    <p className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs font-bold text-[#1D35B3] dark:text-[#FBBF24] font-arabic">
-                      {lvl.ar}
+                    <p className={`mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800 text-xs font-bold text-[#1D35B3] dark:text-[#FBBF24] ${lang === 'en' ? '' : 'font-arabic'}`}>
+                      {lang === 'en' ? lvl.taglineEn : lvl.ar}
                     </p>
                   </div>
                 </StaggerItem>
@@ -895,8 +975,11 @@ export default function LandingPage() {
                         {t.transition}
                       </span>
                     </div>
-                    <p dir="rtl" className="text-sm text-slate-200 font-arabic leading-relaxed">
-                      “{t.quote}”
+                    <p
+                      dir={lang === 'en' ? 'ltr' : 'rtl'}
+                      className={`text-sm text-slate-200 leading-relaxed ${lang === 'en' ? '' : 'font-arabic'}`}
+                    >
+                      “{lang === 'en' ? t.quoteEn : t.quote}”
                     </p>
                   </div>
                   <div className="pt-3 border-t border-white/10">
@@ -946,7 +1029,9 @@ export default function LandingPage() {
           <div className="flex items-center gap-3.5">
             <EfeLogo size="xs" variant="badge" />
             <div>
-              <p className="text-sm font-bold text-slate-900 dark:text-white">EFE — انجلش في انجلش</p>
+              <p className="text-sm font-bold text-slate-900 dark:text-white">
+                {lang === 'en' ? 'EFE — English in English' : 'EFE — انجلش في انجلش'}
+              </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">Interactive English Learning Platform</p>
             </div>
           </div>

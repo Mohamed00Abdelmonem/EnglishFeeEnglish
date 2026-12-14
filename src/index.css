@@ -11,6 +11,13 @@
   html,
   body {
     overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   input,
@@ -22,6 +29,17 @@
   .font-arabic {
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
   }
+}
+
+/* Native App Safe-Area Utilities */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pb-app-nav {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
 }
 
 .no-scrollbar::-webkit-scrollbar {

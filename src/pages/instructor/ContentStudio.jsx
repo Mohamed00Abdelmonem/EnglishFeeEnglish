@@ -24,6 +24,7 @@ export default function ContentStudio() {
     addStudyTask,
     updateStudyTask,
     deleteStudyTask,
+    lang,
     tr,
   } = useApp();
 
@@ -272,8 +273,10 @@ export default function ContentStudio() {
             <FolderKanban className="w-6 h-6 text-brand-primary dark:text-brand-gold" />
             {tr.instructorPages.contentTitle}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-            تحكم كامل في محتوى الطالب: أضف، عدّل، أو احذف الفيديوهات والواجبات والمهام بتحديث فوري
+          <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Full control over student content: add, edit, or delete videos, homework, and tasks with instant updates.'
+              : 'تحكم كامل في محتوى الطالب: أضف، عدّل، أو احذف الفيديوهات والواجبات والمهام بتحديث فوري'}
           </p>
         </div>
 
@@ -448,9 +451,11 @@ export default function ContentStudio() {
                     <span className="text-amber-600">+{v.xpReward || 30} XP</span>
                   </div>
                   <h3 className="text-sm font-extrabold mt-1">{v.title}</h3>
-                  <p className="text-xs text-slate-500 font-arabic mt-0.5 line-clamp-2">
-                    {v.arabicSummary}
-                  </p>
+                  {lang !== 'en' && v.arabicSummary && (
+                    <p className="text-xs text-slate-500 font-arabic mt-0.5 line-clamp-2">
+                      {v.arabicSummary}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -631,9 +636,11 @@ export default function ContentStudio() {
                     <span className="text-slate-400">Due: {a.dueDate}</span>
                   </div>
                   <h3 className="text-sm font-extrabold mt-1">{a.title}</h3>
-                  <p className="text-xs text-slate-500 font-arabic mt-0.5 line-clamp-2">
-                    {a.arabicHint}
-                  </p>
+                  {lang !== 'en' && a.arabicHint && (
+                    <p className="text-xs text-slate-500 font-arabic mt-0.5 line-clamp-2">
+                      {a.arabicHint}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -785,7 +792,9 @@ export default function ContentStudio() {
                     <span className="text-slate-400">{t.dueLabel}</span>
                   </div>
                   <h3 className="text-sm font-extrabold mt-1">{t.title}</h3>
-                  <p className="text-xs text-slate-500 font-arabic mt-0.5">{t.arabicHint}</p>
+                  {lang !== 'en' && t.arabicHint && (
+                    <p className="text-xs text-slate-500 font-arabic mt-0.5">{t.arabicHint}</p>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">

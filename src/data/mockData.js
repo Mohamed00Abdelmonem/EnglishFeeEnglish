@@ -336,6 +336,7 @@ export const initialMockData = {
     {
       id: 'chk-1',
       title: 'Prep for tomorrow’s live session',
+      subtitleEn: 'Review key phrases & warm-up before class in 5 mins',
       subtitleAr: 'جهّز كلمات وموضوع السيشن الجاي في 5 دقايق',
       targetTab: 'prep',
       xp: 25,
@@ -344,6 +345,7 @@ export const initialMockData = {
     {
       id: 'chk-2',
       title: 'Submit Grammar or Writing Homework',
+      subtitleEn: 'Complete at least one homework task today',
       subtitleAr: 'حلّ واجب واحد على الأقل النهاردة',
       targetTab: 'assignments',
       xp: 40,
@@ -352,6 +354,7 @@ export const initialMockData = {
     {
       id: 'chk-3',
       title: 'Play a 3-min Word Game in Arena',
+      subtitleEn: 'Warm up your English & earn bonus XP',
       subtitleAr: 'سخّن دماغك بالانجلش واكسب نقط XP',
       targetTab: 'games',
       xp: 30,
@@ -364,6 +367,7 @@ export const initialMockData = {
     groupId: 'grp-b1-eve',
     sessionNumber: 14,
     topic: 'Ordering at a Restaurant & Polite Requests',
+    englishSubtitle: 'Order food politely and handle real restaurant conversations with confidence.',
     arabicSubtitle: 'ازاي تطلب أكلك وتتكلم بذوق في أي مطعم بالانجلش من غير توتر',
     dateLabel: 'Tomorrow • Dec 14, 2026 • 8:00 PM',
     instructorName: 'Ms. Sarah Nabil',
@@ -589,7 +593,7 @@ export const initialMockData = {
       xpReward: 70,
       grade: 92,
       feedback:
-        'Great natural flow, Omar! Your use of "have never tried" and "since last summer" was spot on. Just watch out for one small preposition: say "arrived in Cairo" instead of "arrived to Cairo". عاش يا عمر، مستواك بيتطور بسرعة!',
+        'Great natural flow, Omar! Your use of "have never tried" and "since last summer" was spot on. Just watch out for one small preposition: say "arrived in Cairo" instead of "arrived to Cairo". Great job Omar — your fluency is improving fast!',
       submittedText:
         'I have lived in Cairo since 2018, and I have always loved exploring cozy coffee shops in Zamalek. I have already tried three new places this month, though I have never tried specialty matcha yet.',
     },
@@ -1230,7 +1234,7 @@ export const initialMockData = {
     {
       id: 'notif-4',
       title: '6-Day Study Streak!',
-      body: 'عاش يا عمر! You practiced 6 days in a row. One more day for the Weekly Champion badge.',
+      body: 'Awesome, Omar! You practiced 6 days in a row. One more day for the Weekly Champion badge.',
       time: '2 days ago',
       type: 'streak',
       read: true,
@@ -1241,6 +1245,8 @@ export const initialMockData = {
     {
       id: 'ann-1',
       title: 'Speaking Club Open Mic — This Friday 7:00 PM',
+      messageEn:
+        'All B1 and B2 learners are invited to an open 45-minute speaking session — this week’s topic: "Best Food Spots & Travel Stories".',
       message:
         'كل طلاب B1 و B2 مدعوين لجلسة Speaking مفتوحة مدتها 45 دقيقة بدون قواعد رسمية — موضوع الأسبوع: "Best Food Spots & Travel Stories".',
       type: 'event',

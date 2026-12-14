@@ -39,6 +39,7 @@ export default function AssignmentsPage() {
     submitSpeakingAssignment,
     getAssignmentAudioUrl,
     setStudentTab,
+    lang,
     tr,
   } = useApp();
 
@@ -173,8 +174,10 @@ export default function AssignmentsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold">{tr.studentPages.homeworkTitle}</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-arabic">
-            واجبات تفاعلية: اختبارات بتتصحح فوراً، كتابة بعدّاد كلمات، ورسائل صوتية
+          <p className={`text-sm text-slate-500 dark:text-slate-400 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'Interactive homework: auto-graded quizzes, writing tasks with live word counters, and speaking voice notes.'
+              : 'واجبات تفاعلية: اختبارات بتتصحح فوراً، كتابة بعدّاد كلمات، ورسائل صوتية'}
           </p>
         </div>
 
@@ -241,8 +244,10 @@ export default function AssignmentsPage() {
         <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-2">
           <ClipboardCheck className="w-10 h-10 text-brand-emerald mx-auto" />
           <h3 className="text-base font-extrabold">No {filter} assignments right now!</h3>
-          <p className="text-xs text-slate-500 font-arabic">
-            عاش! لما يوصلك واجب جديد أو يتصحح واجب هتلاقيه هنا علطول.
+          <p className={`text-xs text-slate-500 ${lang === 'en' ? '' : 'font-arabic'}`}>
+            {lang === 'en'
+              ? 'All caught up! New assignments or reviewed work will appear right here.'
+              : 'عاش! لما يوصلك واجب جديد أو يتصحح واجب هتلاقيه هنا علطول.'}
           </p>
         </div>
       ) : (
@@ -269,9 +274,11 @@ export default function AssignmentsPage() {
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-white leading-snug">
                   {asg.title}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-arabic leading-relaxed">
-                  {asg.arabicHint}
-                </p>
+                {lang !== 'en' && asg.arabicHint && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-arabic leading-relaxed">
+                    {asg.arabicHint}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
