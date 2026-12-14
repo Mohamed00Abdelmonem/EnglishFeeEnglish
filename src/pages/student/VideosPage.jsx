@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   BookmarkPlus,
@@ -35,6 +35,49 @@ export default function VideosPage() {
   const [selectedId, setSelectedId] = useState(videos[0]?.id || null);
   const [checkPick, setCheckPick] = useState({});
   const [speakingPhrase, setSpeakingPhrase] = useState(null);
+  const [justSelected, setJustSelected] = useState(false);
+  const playerSectionRef = useRef(null);
+
+  const handleSelectVideo = (videoId, event) => {
+    event?.currentTarget?.blur?.();
+    setSelectedId(videoId);
+    setJustSelected(true);
+    setTimeout(() => setJustSelected(false), 700);
+
+    setTimeout(() => {
+      const targetEl = playerSectionRef.current;
+      if (!targetEl) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      const currentScrollY =
+        window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      const targetY = Math.max(0, targetEl.getBoundingClientRect().top + currentScrollY - 76);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+
+      // Also scroll any scrollable ancestor container (used by some mobile PWAs/simulators)
+      let parent = targetEl.parentElement;
+      while (parent && parent !== document.body && parent !== document.documentElement) {
+        const style = window.getComputedStyle(parent);
+        const overflowY = style.overflowY;
+        if (
+          (overflowY === 'auto' || overflowY === 'scroll') &&
+          parent.scrollHeight > parent.clientHeight
+        ) {
+          const offsetInside =
+            targetEl.getBoundingClientRect().top -
+            parent.getBoundingClientRect().top +
+            parent.scrollTop -
+            76;
+          parent.scrollTo({ top: Math.max(0, offsetInside), behavior: 'smooth' });
+        }
+        parent = parent.parentElement;
+      }
+
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
 
   const filteredVideos = videos.filter((v) => {
     const matchCat = category === 'All' || v.category === category;
@@ -134,10 +177,18 @@ export default function VideosPage() {
 
       {/* Featured Video Theater */}
       {activeVideo && (
-        <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-card grid lg:grid-cols-12 gap-6">
+        <section
+          ref={playerSectionRef}
+          className={`scroll-mt-20 rounded-3xl bg-white dark:bg-slate-900 border p-4 sm:p-6 shadow-card grid lg:grid-cols-12 gap-6 transition-all duration-300 ${
+            justSelected
+              ? 'border-[#1D35B3] ring-2 ring-[#1D35B3]/25 dark:border-[#FBBF24] dark:ring-[#FBBF24]/25'
+              : 'border-slate-200 dark:border-slate-800'
+          }`}
+        >
           <div className="min-w-0 lg:col-span-7 space-y-4">
             <div className="aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
               <iframe
+                key={activeVideo.id}
                 className="w-full h-full"
                 src={activeVideo.embedUrl}
                 title={activeVideo.title}
@@ -278,7 +329,7 @@ export default function VideosPage() {
             <button
               key={vid.id}
               type="button"
-              onClick={() => setSelectedId(vid.id)}
+              onClick={(e) => handleSelectVideo(vid.id, e)}
               className={`text-left rounded-3xl border p-5 transition flex flex-col justify-between space-y-3 ${
                 isSelected
                   ? 'bg-blue-50/60 dark:bg-blue-950/30 border-brand-primary shadow-soft'

@@ -28,7 +28,7 @@ import CommunityPage from './CommunityPage';
 import NotebookPage from './NotebookPage';
 
 export default function StudentDashboard() {
-  const { data, studentTab, setStudentTab, currentStudent, tr, isRtl } = useApp();
+  const { data, studentTab, setStudentTab, setExamsSubTab, currentStudent, tr, isRtl } = useApp();
 
   const pendingHomeworkCount = (data.assignments || []).filter(
     (a) => a.status === 'pending'
@@ -75,7 +75,12 @@ export default function StudentDashboard() {
         navItems={navItems}
         bottomNavIds={['overview', 'prep', 'practice', 'games', 'community']}
         activeTab={studentTab}
-        onTabChange={setStudentTab}
+        onTabChange={(nextTab) => {
+          if (nextTab === 'exams') {
+            setExamsSubTab('exams');
+          }
+          setStudentTab(nextTab);
+        }}
       >
         <AnimatePresence mode="wait">
           <PageTransition key={studentTab}>

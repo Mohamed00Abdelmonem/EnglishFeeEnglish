@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   Circle,
   ClipboardList,
+  Clock,
+  Flame,
   Gamepad2,
   ListChecks,
   Megaphone,
@@ -18,6 +20,7 @@ import {
   RefreshCw,
   Volume2,
   X,
+  Zap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -68,6 +71,7 @@ export default function StudentOverview() {
     studentAttendanceStats,
     studentExamAvg,
     setStudentTab,
+    setExamsSubTab,
     toggleChecklistItem,
     dismissedAnnouncementIds,
     dismissAnnouncement,
@@ -169,39 +173,67 @@ export default function StudentOverview() {
         </div>
       ))}
 
-      {/* Airy Ice-Blue Mist Student Hero Banner */}
-      <section className="rounded-2xl bg-efe-stage border border-[#DCE6F9] dark:border-slate-800 p-5 sm:p-7 shadow-elevated">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-2.5 min-w-0">
+      {/* Student Hero Bento Pair: Left Cobalt Progress Card + Right Visual Session Mission Card */}
+      <section className="grid lg:grid-cols-12 gap-4 sm:gap-5">
+        {/* Left Bento Card: Deep Slate-to-Cobalt Editorial Greeting + Weekly Streak Tracker */}
+        <div className="min-w-0 lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#152452] to-[#1D35B3] text-white p-5 sm:p-6 shadow-elevated relative overflow-hidden flex flex-col justify-between gap-5">
+          {/* Subtle Architectural Corner Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -end-20 w-64 h-64 rounded-full bg-blue-400/15 blur-2xl"
+          />
+
+          <div className="relative z-10 space-y-4">
+            {/* Top Pills Row */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-full bg-[#EEF2FF] text-[#1D35B3] border border-[#1D35B3]/20 dark:bg-blue-950/60 dark:text-[#FBBF24] dark:border-blue-400/30 font-extrabold">
-                CEFR {currentStudent?.level}
+              <span className="w-7 h-7 rounded-lg bg-[#FBBF24] text-[#0F172A] font-extrabold text-[11px] flex items-center justify-center shrink-0 shadow-xs">
+                {(currentStudent?.name || 'Omar Hassan')
+                  .split(' ')
+                  .map((p) => p[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase()}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-white/95 dark:bg-white/10 border border-[#DCE6F9] dark:border-white/15 text-slate-800 dark:text-slate-100 font-semibold tabular-nums">
-                {currentStudent?.streak} {tr.common.dayStreak}
+              <span className="px-2.5 py-1 rounded-full bg-[#FBBF24]/15 text-[#FBBF24] border border-[#FBBF24]/30 font-extrabold">
+                CEFR {currentStudent?.level || 'B1'}
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-white/95 dark:bg-white/10 border border-[#DCE6F9] dark:border-white/15 text-slate-900 dark:text-slate-100 font-bold tabular-nums">
-                {currentStudent?.xp?.toLocaleString()} XP
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white font-semibold tabular-nums">
+                <Flame className="w-3.5 h-3.5 text-[#FBBF24]" />
+                {currentStudent?.streak || 0} {tr.common.dayStreak}
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-white font-bold tabular-nums">
+                <Zap className="w-3.5 h-3.5 text-[#FBBF24]" />
+                {(currentStudent?.xp || 0).toLocaleString()} XP
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-              {tr.studentOverview.welcome}, {currentStudent?.name?.split(' ')[0]}
-            </h1>
-            <p className={`text-sm text-slate-600 dark:text-slate-300 ${lang === 'en' ? '' : 'font-arabic'}`}>
-              {tr.studentOverview.welcomeSub}
-            </p>
 
-            {/* Compact XP Rank Progress Bar */}
-            <div className="pt-1.5 max-w-md space-y-1.5">
+            {/* Personalized Greeting */}
+            <div className="space-y-1.5">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                {tr.studentOverview.welcome}, {currentStudent?.name?.split(' ')[0]}
+              </h1>
+              <p
+                className={`text-sm text-blue-100/85 max-w-xl leading-relaxed ${
+                  lang === 'en' ? '' : 'font-arabic'
+                }`}
+              >
+                {tr.studentOverview.welcomeSub}
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom Frosted Inset Strip: XP Rank Progress + 7-Day Weekly Streak */}
+          <div className="relative z-10 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex-1 min-w-0 space-y-1.5">
               <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                <span className="text-[#1D35B3] dark:text-[#FBBF24]">
+                <span className="text-[#FBBF24]">
                   {lang === 'sa'
                     ? `المستوى ${xpLevel}`
                     : lang === 'eg'
                     ? `ليفل ${xpLevel}`
                     : `Rank Level ${xpLevel}`}
                 </span>
-                <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="text-blue-100/80 tabular-nums">
                   {lang === 'sa'
                     ? `باقي ${xpRemaining} XP على المستوى ${xpLevel + 1}`
                     : lang === 'eg'
@@ -212,37 +244,114 @@ export default function StudentOverview() {
               <AnimatedProgressBar
                 percent={xpPercent}
                 heightClass="h-2"
-                trackClass="bg-[#DCE6F9] dark:bg-slate-800"
-                barClass="bg-gradient-to-r from-[#1D35B3] to-[#F59E0B]"
+                trackClass="bg-white/15"
+                barClass="bg-gradient-to-r from-[#FBBF24] to-[#F59E0B]"
               />
             </div>
+
+            {/* 7-Day Weekly Streak Strip */}
+            <div className="shrink-0 sm:ps-4 sm:border-s border-white/15 space-y-1.5">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-blue-100/80">
+                {lang === 'sa'
+                  ? 'التزام الأسبوع'
+                  : lang === 'eg'
+                  ? 'سلسلة الأسبوع'
+                  : 'Weekly Streak'}
+              </p>
+              <div className="flex items-center gap-1.5">
+                {(lang === 'en'
+                  ? ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+                  : ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج']
+                ).map((dayChar, idx) => {
+                  const activeDays = Math.min(7, currentStudent?.streak || 0);
+                  const lit = idx < activeDays;
+                  return (
+                    <span
+                      key={idx}
+                      className={`w-6 h-6 rounded-full text-[10px] font-extrabold flex items-center justify-center transition ${
+                        lit
+                          ? 'bg-emerald-400 text-[#0F172A] shadow-xs'
+                          : 'bg-white/10 text-blue-100/60 border border-white/15'
+                      }`}
+                    >
+                      {dayChar}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Bento Card: Visual Up Next / Continue Learning Mission */}
+        <div className="min-w-0 lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-[#DCE6F9] dark:border-slate-800 shadow-elevated overflow-hidden flex flex-col justify-between">
+          {/* Photographic Top Banner */}
+          <div className="relative h-28 sm:h-32 overflow-hidden bg-slate-900">
+            <img
+              src="/images/landing/slide-prep.png"
+              alt={prep.topic}
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/30 to-transparent" />
+
+            <span className="absolute top-2.5 start-3 px-2.5 py-0.5 rounded-full bg-[#0F172A]/80 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
+              Session #{prep.sessionNumber}
+            </span>
+            <span className="absolute top-2.5 end-3 px-2.5 py-0.5 rounded-full bg-[#FBBF24] text-[#0F172A] text-[11px] font-extrabold tabular-nums">
+              {prepReadiness}% {tr.studentOverview.ready}
+            </span>
+            <span className="absolute bottom-2.5 start-3 text-[11px] font-bold uppercase tracking-wider text-blue-100">
+              {tr.studentOverview.continueLabel}
+            </span>
           </div>
 
-          {/* High-Contrast Embedded Continue Card */}
-          <div className="md:w-80 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white p-4 shadow-soft border border-[#DCE6F9] dark:border-slate-800 space-y-3 shrink-0">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                {tr.studentOverview.continueLabel}
-              </span>
-              <span className="font-extrabold text-[#1D35B3] dark:text-[#FBBF24] tabular-nums">
-                {prepReadiness}% {tr.studentOverview.ready}
-              </span>
+          {/* Card Body */}
+          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5">
+            <div className="space-y-1.5">
+              <p className="text-base font-extrabold leading-snug text-slate-900 dark:text-white">
+                {prep.topic}
+              </p>
+              <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                <Clock className="w-3.5 h-3.5 text-[#1D35B3] dark:text-[#FBBF24] shrink-0" />
+                <span>{prep.dateLabel}</span>
+              </p>
             </div>
-            <p className="text-sm font-bold leading-snug text-slate-900 dark:text-white">{prep.topic}</p>
-            <AnimatedProgressBar
-              percent={prepReadiness}
-              heightClass="h-2"
-              trackClass="bg-slate-200 dark:bg-slate-700"
-              barClass="bg-[#1D35B3] dark:bg-[#FBBF24]"
-            />
+
+            {/* 4-Step Segmented Readiness Bar */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                <span>
+                  {lang === 'en' ? 'Pre-Class Prep Steps' : 'خطوات التحضير'}
+                </span>
+                <span className="text-[#1D35B3] dark:text-[#FBBF24] tabular-nums">
+                  {completedPrepCount}/4
+                </span>
+              </div>
+              <div className="grid grid-cols-4 gap-1.5">
+                {[0, 1, 2, 3].map((stepIdx) => {
+                  const done = Boolean((prep.completedSteps || [])[stepIdx]);
+                  return (
+                    <span
+                      key={stepIdx}
+                      className={`h-2 rounded-full transition-colors ${
+                        done
+                          ? 'bg-gradient-to-r from-[#1D35B3] to-emerald-500'
+                          : 'bg-slate-200 dark:bg-slate-700'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
             <motion.button
               type="button"
               whileTap={{ scale: 0.98 }}
               onClick={() => setStudentTab('prep')}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#0F172A] py-2.5 text-xs font-extrabold transition"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-efe-gold-btn hover:brightness-105 text-[#0F172A] py-2.5 text-xs sm:text-sm font-extrabold transition"
             >
               {tr.studentOverview.resumePrep}
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </motion.button>
           </div>
         </div>
@@ -253,7 +362,10 @@ export default function StudentOverview() {
         <StaggerItem>
           <button
             type="button"
-            onClick={() => setStudentTab('exams')}
+            onClick={() => {
+              setExamsSubTab('attendance');
+              setStudentTab('exams');
+            }}
             className="w-full text-start rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-t-2 border-t-emerald-500 p-4 sm:p-5 shadow-card hover:-translate-y-0.5 hover:shadow-elevated transition-all duration-200"
           >
             <div className="flex items-center justify-between gap-2">

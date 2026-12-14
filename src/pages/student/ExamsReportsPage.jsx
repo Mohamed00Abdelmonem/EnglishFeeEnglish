@@ -28,9 +28,18 @@ import { CURRENT_STUDENT_ID } from '../../data/mockData';
 import EfeLogo from '../../components/common/EfeLogo';
 
 export default function ExamsReportsPage() {
-  const { data, currentStudent, studentAttendanceStats, studentExamAvg, completeExam, lang, tr } = useApp();
+  const {
+    data,
+    currentStudent,
+    studentAttendanceStats,
+    studentExamAvg,
+    completeExam,
+    examsSubTab: subTab,
+    setExamsSubTab: setSubTab,
+    lang,
+    tr,
+  } = useApp();
 
-  const [subTab, setSubTab] = useState('exams'); // exams | attendance | report
   const [activeExamId, setActiveExamId] = useState(null);
   const [examSecondsLeft, setExamSecondsLeft] = useState(0);
   const [examAnswers, setExamAnswers] = useState({});

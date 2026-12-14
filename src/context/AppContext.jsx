@@ -136,6 +136,7 @@ export function AppProvider({ children }) {
   const [soundMuted, setSoundMuted] = useState(initialPrefs.soundMuted);
   const [lang, setLang] = useState(initialPrefs.lang || 'en');
   const [studentTab, setStudentTab] = useState('overview');
+  const [examsSubTab, setExamsSubTab] = useState('exams');
   const [instructorTab, setInstructorTab] = useState('overview');
   const [adminTab, setAdminTab] = useState('kpis');
   const [dismissedAnnouncementIds, setDismissedAnnouncementIds] = useState([]);
@@ -1041,6 +1042,8 @@ export function AppProvider({ children }) {
     tr,
     studentTab,
     setStudentTab,
+    examsSubTab,
+    setExamsSubTab,
     instructorTab,
     setInstructorTab,
     adminTab,
