@@ -75,6 +75,7 @@ export default function StudentOverview() {
     addXp,
     tr,
     lang,
+    isRtl,
   } = useApp();
 
   const [phraseIdx, setPhraseIdx] = useState(0);
@@ -109,7 +110,10 @@ export default function StudentOverview() {
       folder: 'Travel & Daily Life',
       tags: ['#Phrases', '#Vocabulary'],
       color: 'gold',
-      content: `${currentPhrase.meaning}\n${lang === 'sa' ? currentPhrase.sa : currentPhrase.eg}`,
+      content:
+        lang === 'en'
+          ? currentPhrase.meaning
+          : `${currentPhrase.meaning}\n${lang === 'sa' ? currentPhrase.sa : currentPhrase.eg}`,
     });
     addXp(10, 'Saved Phrase of the Day');
   };
